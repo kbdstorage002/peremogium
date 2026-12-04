@@ -1,6 +1,6 @@
 // Дані сторінки «НПЗдець». Оновлюються скриптом scripts/update-npz.mjs і вручну.
 window.NPZ_DATA = {
- "asOf": "2026-12-03",
+ "asOf": "2026-12-04",
  "_comment": "Удари по НПЗ рф. Щодня доповнюється скриптом scripts/update-npz.mjs з переліку атак БпЛА у Вікіпедії (додає лише нові удари, нічого не видаляє). Вручну можна додати/виправити рядок у strikes (date, id заводу, note, src). match — регулярний вираз, за яким назва об'єкта у Вікіпедії зіставляється із заводом (null — не шукати). Потужність заводів — проектна, млн т нафти на рік, округлено (Reuters, сайти компаній).",
  "russiaCapacityMt": 340,
  "russiaCapacityNote": "≈930 тис. т на добу первинної переробки (Reuters, листопад 2026) ≈ 340 млн т на рік",
@@ -1979,6 +1979,12 @@ window.NPZ_DATA = {
    "id": "novoshakhtinsk",
    "note": "ударні безпілотники атакували Новошахтинський нафтопереробний завод",
    "src": "https://militarnyi.com/uk/news/pislya-udaru-droniv-u-rosiyi-goryat-novoshahtynskyj-npz-i-naftostantsiya-samara/"
+  },
+  {
+   "date": "2026-12-03",
+   "id": "taneco",
+   "note": "сили оборони України уразили нафтопереробний завод «Танеко»",
+   "src": "https://militarnyi.com/uk/news/urazyly-odyn-iz-najbilshyh-npz-rosiyi-taneko/"
   }
  ]
 };
