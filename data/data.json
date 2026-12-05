@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:44:59.308Z",
+  "generatedAt": "2026-12-05T08:29:32.936Z",
   "years": [
     2022,
     2023,
@@ -84,12 +84,12 @@
     "partial": {
       "2026": {
         "month": 12,
-        "value": 6783,
-        "asOf": "2026-12-04"
+        "value": 9450,
+        "asOf": "2026-12-05"
       }
     },
-    "asOf": "2026-12-04",
-    "totalSinceInvasion": 1665157,
+    "asOf": "2026-12-05",
+    "totalSinceInvasion": 1667824,
     "daily": {
       "start": "2022-02-25",
       "values": [
@@ -1835,7 +1835,8 @@
         2031,
         1965,
         2367,
-        2451
+        2451,
+        2667
       ],
       "estimated": [
         0,
@@ -1920,15 +1921,15 @@
     "partial": {
       "2026": {
         "month": 12,
-        "value": 7.2,
-        "asOf": "2026-12-03"
+        "value": -163.3,
+        "asOf": "2026-12-04"
       }
     },
     "partialPrevYear": {
       "2025": {
         "month": 12,
-        "value": 28.9,
-        "asOf": "2025-12-02"
+        "value": 41.9,
+        "asOf": "2025-12-03"
       }
     },
     "gained": {
@@ -2076,19 +2077,19 @@
     "partialGained": {
       "2026": {
         "month": 12,
-        "value": 7.6,
-        "asOf": "2026-12-03"
+        "value": 8.9,
+        "asOf": "2026-12-04"
       }
     },
     "partialLiberated": {
       "2026": {
         "month": 12,
-        "value": 0.5,
-        "asOf": "2026-12-03"
+        "value": 172.2,
+        "asOf": "2026-12-04"
       }
     },
-    "occupiedNow": 116957.62,
-    "asOf": "2026-12-03",
+    "occupiedNow": 116787.14,
+    "asOf": "2026-12-04",
     "boundaries": {
       "2022-05": {
         "area": 120973.67,
@@ -2374,13 +2375,13 @@
     "weekly": [
       {
         "from": "2026-10-08",
-        "to": "2026-10-14",
-        "net": -48.6
+        "to": "2026-10-15",
+        "net": -40
       },
       {
-        "from": "2026-10-14",
+        "from": "2026-10-15",
         "to": "2026-10-22",
-        "net": 35.6
+        "net": 27
       },
       {
         "from": "2026-10-22",
@@ -2394,36 +2395,36 @@
       },
       {
         "from": "2026-11-04",
-        "to": "2026-11-10",
-        "net": 15.7
+        "to": "2026-11-12",
+        "net": 17.3
       },
       {
-        "from": "2026-11-10",
+        "from": "2026-11-12",
         "to": "2026-11-18",
-        "net": 31
+        "net": 29.4
       },
       {
         "from": "2026-11-18",
-        "to": "2026-11-25",
-        "net": 23.5
+        "to": "2026-11-26",
+        "net": 28.9
       },
       {
-        "from": "2026-11-25",
-        "to": "2026-12-03",
-        "net": 27.8
+        "from": "2026-11-26",
+        "to": "2026-12-04",
+        "net": -148.1
       }
     ],
     "lastWeek": {
-      "from": "2026-11-25",
-      "to": "2026-12-03",
-      "gained": 33.3,
-      "liberated": 5.5
+      "from": "2026-11-26",
+      "to": "2026-12-04",
+      "gained": 29.1,
+      "liberated": 177.2
     },
     "last4w": {
       "from": "2026-11-04",
-      "to": "2026-12-03",
-      "gained": 109.3,
-      "liberated": 11.3
+      "to": "2026-12-04",
+      "gained": 110.5,
+      "liberated": 183
     }
   },
   "equipment": {
@@ -3129,7 +3130,8 @@
       1563,
       1807,
       1754,
-      1293
+      1293,
+      659
     ],
     "start": "2025-01-01",
     "vehicles_fuel_tanks": [
@@ -3834,7 +3836,8 @@
       490,
       706,
       688,
-      453
+      453,
+      567
     ],
     "artillery_systems": [
       20,
@@ -4538,7 +4541,8 @@
       60,
       71,
       78,
-      67
+      67,
+      38
     ],
     "armoured_fighting_vehicles": [
       13,
@@ -5242,7 +5246,8 @@
       3,
       9,
       8,
-      8
+      8,
+      25
     ],
     "tanks": [
       4,
@@ -5946,7 +5951,8 @@
       1,
       2,
       3,
-      0
+      0,
+      9
     ],
     "mlrs": [
       0,
@@ -6650,6 +6656,7 @@
       3,
       2,
       6,
+      2,
       2
     ],
     "aa_warfare_systems": [
@@ -7354,7 +7361,8 @@
       1,
       3,
       3,
-      3
+      3,
+      1
     ],
     "special_military_equip": [
       3,
@@ -8058,17 +8066,18 @@
       8,
       3,
       3,
-      9
+      9,
+      1
     ],
     "totals": {
-      "uav_systems": 633005,
-      "vehicles_fuel_tanks": 184825,
-      "artillery_systems": 53255,
-      "armoured_fighting_vehicles": 26084,
-      "tanks": 12534,
-      "mlrs": 2328,
-      "aa_warfare_systems": 1796,
-      "special_military_equip": 4994
+      "uav_systems": 633664,
+      "vehicles_fuel_tanks": 185392,
+      "artillery_systems": 53293,
+      "armoured_fighting_vehicles": 26109,
+      "tanks": 12543,
+      "mlrs": 2330,
+      "aa_warfare_systems": 1797,
+      "special_military_equip": 4995
     }
   },
   "oilGas": {
