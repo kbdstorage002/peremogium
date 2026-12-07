@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поширити · Перемогіум</title>
+<meta name="description" content="Щодня свіжі картинки для сторіз: головна цифра кожного розділу Перемогіуму, 1080×1920.">
+<link rel="canonical" href="https://calmnessuniverse.art/peremogium/share.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Перемогіум">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://calmnessuniverse.art/peremogium/share.html">
+<meta property="og:title" content="Поширити · Перемогіум">
+<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="data/data.js"></script>
+<script src="data/npz.js"></script>
+<script src="data/recruit.js"></script>
+<script src="data/tyl.js"></script>
+<script src="data/nbu.js"></script>
+<script src="data/wallet.js"></script>
+<script src="assets/years.js"></script>
+<script src="assets/headlines.js"></script>
+<script src="assets/storycard.js"></script>
+<link rel="stylesheet" href="assets/section.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .story { display: flex; flex-direction: column; gap: 10px; }
+  .story canvas { width: 100%; aspect-ratio: 9 / 16; height: auto; border-radius: 14px; border: 1px solid var(--border-2); background: #080a0f; display: block; }
+  .story .row { display: flex; gap: 6px; }
+  .story button { flex: 1; font: 600 13px Inter, sans-serif; color: var(--text); background: var(--panel); border: 1px solid var(--border-2); border-radius: 10px; padding: 10px 8px; cursor: pointer; min-height: 44px; }
+  .story button:hover { border-color: #3a4660; }
+  .story button.main { background: rgba(201,133,0,.18); border-color: rgba(201,133,0,.55); }
+  .story .nm { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tools button { font: 600 13px Inter, sans-serif; color: var(--text); background: var(--panel); border: 1px solid var(--border-2); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+  .tools button.on { border-color: rgba(201,133,0,.6); background: rgba(201,133,0,.16); color: #f2c66d; }
+</style>
+<link rel="stylesheet" href="assets/nav.css">
+<script src="/analytics.js" defer></script>
+<script src="/home.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand-row">
+    <a class="logo" href="./" aria-label="Перемогіум — на головну"><!--logo:start--><svg viewBox="6.5 -76.7 903.9 78.4" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.50-75L87.80-75L87.80 0L64.50 0L64.50-54.40L29.80-54.40L29.80 0L6.50 0L6.50-75ZM129.20-45.70L170.30-45.70L170.30-29.30L129.20-29.30L127.40-18.60L173.80-18.60L173.80 0L102.70 0L108.30-37.50L102.70-75L173.30-75L173.30-56.40L127.40-56.40L129.20-45.70ZM189.10-75L232.00-75Q241.80-75 248.85-71.70Q255.90-68.40 259.60-62.45Q263.30-56.50 263.30-48.40L263.30-48.40Q263.30-40.40 259.60-34.40Q255.90-28.40 248.85-25.10Q241.80-21.80 232.00-21.80L232.00-21.80L212.40-21.80L212.40 0L189.10 0L189.10-75ZM212.40-56.60L212.40-40.20L230.50-40.20Q234.90-40.20 237.35-42.40Q239.80-44.60 239.80-48.40L239.80-48.40Q239.80-52.40 237.35-54.50Q234.90-56.60 230.50-56.60L230.50-56.60L212.40-56.60ZM300-45.70L341.10-45.70L341.10-29.30L300-29.30L298.20-18.60L344.60-18.60L344.60 0L273.50 0L279.10-37.50L273.50-75L344.10-75L344.10-56.40L298.20-56.40L300-45.70ZM436.50-75L472.50-75L472.50 0L450.30 0L450.30-54.70L427.80 0L404.60 0L382.00-54.60L382.00 0L359.90 0L359.90-75L395.80-75L416.20-23.10L436.50-75ZM531.40 1.70L531.40 1.70Q517.90 1.70 507.75-3.20Q497.60-8.10 491.95-16.90Q486.30-25.70 486.30-37.50L486.30-37.50Q486.30-49.30 491.95-58.10Q497.60-66.90 507.75-71.80Q517.90-76.70 531.40-76.70L531.40-76.70Q544.90-76.70 555.05-71.80Q565.20-66.90 570.85-58.10Q576.50-49.30 576.50-37.50L576.50-37.50Q576.50-25.70 570.85-16.90Q565.20-8.10 555.05-3.20Q544.90 1.70 531.40 1.70ZM531.40-19L531.40-19Q538.10-19 542.95-21.25Q547.80-23.50 550.40-27.65Q553-31.80 553-37.50L553-37.50Q553-43.20 550.40-47.35Q547.80-51.50 542.95-53.75Q538.10-56 531.40-56L531.40-56Q524.70-56 519.85-53.75Q515-51.50 512.40-47.35Q509.80-43.20 509.80-37.50L509.80-37.50Q509.80-31.80 512.40-27.65Q515-23.50 519.85-21.25Q524.70-19 531.40-19ZM590.40-75L648.90-75L648.90-54.30L613.70-54.30L613.70 0L590.40 0L590.40-75ZM661.40 0L661.40-75L684.70-75L684.70 0L661.40 0ZM744.60 0L719.50 0L728.90-16.50L695.30-75L720.90-75L741.70-38.50L762.30-75L787.40-75L744.60 0ZM874.40-75L910.40-75L910.40 0L888.20 0L888.20-54.70L865.70 0L842.50 0L819.90-54.60L819.90 0L797.80 0L797.80-75L833.70-75L854.10-23.10L874.40-75Z"/></svg><!--logo:end--></a>
+    <span class="pill">🧪 Експеримент. Не є офіційним джерелом.</span>
+    <nav class="tabs" aria-label="Розділи">
+      <a href="./">Головна</a>
+      <a href="year.html">Фронт</a>
+      <a href="tyl.html">Тил</a>
+      <a href="npz.html">НПЗдець</a>
+      <a href="recruit.html">срекрутинг</a>
+      <a href="wallet.html">Гаманець рф</a>
+    </nav>
+  </div>
+  <h1>Поширити</h1>
+  <p class="sub">Щодня нові: головна цифра кожного розділу з сьогоднішніх даних. Картинки для сторіз і постів. На телефоні «Поширити» відкриє Instagram, Telegram чи інший застосунок одразу, на комп'ютері — збережіть PNG.</p>
+</header>
+
+<section>
+  <div class="sec-head">
+    <div><div class="eyebrow" id="dateEyebrow">Сьогодні</div><h2>Одна цифра — одна сторіз</h2></div>
+    <div class="tools" role="group" aria-label="Формат">
+      <button type="button" data-f="story" class="on">Сторіз 1080×1920</button>
+      <button type="button" data-f="square">Пост 1080×1080</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+<footer id="footer"></footer>
+</div>
+
+<script>
+(() => {
+const HL = window.PEREMOGIUM_HEADLINES;
+const grid = document.getElementById('grid');
+if (!HL || !HL.list.length) { grid.innerHTML = '<div class="err">Дані тимчасово недоступні.</div>'; return; }
+const B = HL.byId;
+const MGEN = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const d0 = new Date((HL.asOf || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
+const DATE = `${d0.getUTCDate()} ${MGEN[d0.getUTCMonth()]} ${d0.getUTCFullYear()}`;
+document.getElementById('dateEyebrow').textContent = `Дані на ${DATE}`;
+
+// По одній цифрі на розділ (перша наявна з кожного рядка) + речення-висновок
+const PICK = [['price', 'pace'], ['losses'], ['npz'], ['recruit'], ['oil', 'fnb'], ['deficit', 'fnb'], ['hacc'], ['reserves', 'aid'], ['aid']];
+const seen = new Set();
+const items = [];
+if (HL.verdict) items.push({ id: 'verdict', section: 'Велика картина', verdict: HL.verdict, color: '#c98500', src: 'Генштаб ЗСУ, DeepState, Мінфін рф', file: 'velyka-kartyna' });
+for (const row of PICK) { const h = row.map(id => B[id]).find(x => x && !seen.has(x.id)); if (h) { seen.add(h.id); items.push({ ...h, file: h.id }); } }
+
+const ST = window.PEREMOGIUM_STORY;
+let FORMAT = 'story';
+const draw = (cv, it) => ST.draw(cv, it, { format: FORMAT, date: DATE });
+const flash = (btn, t) => { const o = btn.textContent; btn.textContent = t; setTimeout(() => btn.textContent = o, 1800); };
+
+function render() {
+  grid.innerHTML = items.map((it, k) => `<div class="story"><div class="nm">${it.section}</div><canvas data-k="${k}" role="img" aria-label="${(it.verdict || `${it.big} ${it.unit}. ${it.text}`).replace(/"/g, '&quot;')}"></canvas>
+    <div class="row"><button type="button" class="main" data-share="${k}">Поширити</button><button type="button" data-dl="${k}">PNG</button></div></div>`).join('');
+  grid.querySelectorAll('canvas').forEach(cv => draw(cv, items[+cv.dataset.k]));
+}
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = +(b.dataset.share ?? b.dataset.dl), cv = grid.querySelector(`canvas[data-k="${k}"]`);
+  const opts = { format: FORMAT, date: DATE };
+  if (b.dataset.share != null) ST.share(items[k], opts).then(r => r === 'saved' && flash(b, 'Збережено ✓'));
+  else ST.file(items[k], opts).then(f => ST.save(f, items[k])).then(() => flash(b, 'Збережено ✓'));
+});
+document.querySelector('.tools').addEventListener('click', e => {
+  const b = e.target.closest('button[data-f]'); if (!b) return;
+  FORMAT = b.dataset.f; document.querySelectorAll('.tools button').forEach(x => x.classList.toggle('on', x === b)); render();
+});
+ST.ready.then(render);   // чекаємо шрифти, інакше канва намалює системним
+document.getElementById('footer').textContent = `Перемогіум · картинки малюються у вашому браузері з даних на ${DATE}`;
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@ body {
 
 .brand-row {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px 16px;
   margin-bottom: 26px;
@@ -65,8 +65,44 @@ nav.tabs a.on {
   box-shadow: 0 0 0 1px rgba(201, 133, 0, .18), 0 6px 22px rgba(201, 133, 0, .14);
 }
 
+@media (min-width: 681px) and (max-width: 1000px) {
+  nav.tabs a { padding: 11px 8px; font-size: 14px; }
+  .logo svg { height: 20px; }
+  .calm-btn { padding: 8px 12px; font-size: 13px; }
+}
+
+/* Перемикач усередині «Фронту»: рік проти попереднього / вся війна / календар */
+nav.subtabs {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; gap: 4px;
+  margin-top: -8px; padding: 0 4px;
+}
+nav.subtabs a {
+  font: 500 13px Inter, system-ui, sans-serif; color: var(--text-2); text-decoration: none;
+  padding: 7px 12px; border-radius: 8px; border: 1px solid transparent;
+}
+nav.subtabs a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+nav.subtabs a.on { color: var(--text); background: var(--panel-2, #131824); border-color: var(--border-2); }
+nav.subtabs a:focus-visible { outline: 2px solid #e3b14f; outline-offset: 2px; }
+
+/* «Мене накрило» — тихий вихід на один екран */
+.calm-btn {
+  justify-self: end;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 999px;
+  font: 600 14px Inter, system-ui, sans-serif; color: #e8ecf3; text-decoration: none;
+  background: linear-gradient(120deg, rgba(57,135,229,.22), rgba(47,191,113,.16));
+  border: 1px solid rgba(120,170,230,.45);
+  transition: border-color .15s, background .15s;
+}
+.calm-btn:hover { border-color: rgba(160,200,245,.8); background: linear-gradient(120deg, rgba(57,135,229,.32), rgba(47,191,113,.24)); }
+.calm-btn:focus-visible { outline: 2px solid #e3b14f; outline-offset: 2px; }
+
 @media (max-width: 680px) {
   .brand-row { grid-template-columns: 1fr; }
+  .calm-btn { justify-self: stretch; justify-content: center; min-height: 44px; }
+  nav.subtabs { margin-top: -6px; }
+  nav.subtabs a { min-height: 40px; display: inline-flex; align-items: center; }
   nav.tabs a {
     flex: 1 1 calc(50% - 6px);
     font-size: 14px;

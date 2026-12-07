@@ -2,7 +2,7 @@ name: Оновлення даних і публікація
 
 on:
   schedule:
-    - cron: '30 7 * * *'   # щодня о 07:30 UTC (≈ 09:30–10:30 за Києвом), після ранкового зведення Генштабу
+    - cron: '0 6 * * *'     # щодня о 06:00 UTC = 08:00 за Києвом узимку (09:00 улітку), після ранкового зведення Генштабу
   workflow_dispatch: {}     # ручний запуск з вкладки Actions
   push:
     branches: [main]
@@ -13,10 +13,17 @@ on:
       - 'war.html'
       - 'npz.html'
       - 'recruit.html'
+      - 'tyl.html'
+      - 'wallet.html'
+      - 'nakrylo.html'
+      - 'share.html'
       - 'data/data.js'
       - 'data/data.json'
       - 'data/npz.js'
       - 'data/recruit.js'
+      - 'data/tyl.js'
+      - 'data/wallet.js'
+      - 'data/nbu.js'
       - 'assets/**'
       - '.github/workflows/update-data.yml'
 
@@ -48,6 +55,10 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true   # якщо Вікіпедія недоступна — решта сайту однаково оновиться
         run: npm run update:npz
+      - name: Оновити курс, інфляцію й резерви (НБУ)
+        if: github.event_name != 'push'
+        continue-on-error: true   # якщо НБУ недоступний — лишаються вчорашні цифри
+        run: npm run update:nbu
       - name: Закомітити оновлені дані
         if: github.event_name != 'push'
         run: |
@@ -65,12 +76,12 @@ jobs:
       - name: Зібрати файли сайту
         run: |
           mkdir -p dist/data
-          cp data/data.js data/data.json data/npz.js data/recruit.js dist/data/
+          cp data/data.js data/data.json data/npz.js data/recruit.js data/tyl.js data/wallet.js data/nbu.js dist/data/
           cp -r assets dist/
           # Мітка версії, щоб браузери не показували вчорашні цифри з кешу
-          for page in index.html year.html calendar.html war.html npz.html recruit.html; do
+          for page in index.html year.html calendar.html war.html npz.html recruit.html tyl.html wallet.html nakrylo.html share.html; do
             V=$(date -u +%Y%m%d%H%M)
-            sed -E "s#(data/data\.js|data/npz\.js|data/recruit\.js|assets/nav\.css|assets/nav\.js|assets/years\.js)\"#\1?v=$V\"#g" "$page" > "dist/$page"
+            sed -E "s#(data/data\.js|data/npz\.js|data/recruit\.js|data/tyl\.js|data/wallet\.js|data/nbu\.js|assets/nav\.css|assets/nav\.js|assets/years\.js|assets/section\.css|assets/headlines\.js|assets/storycard\.js)\"#\1?v=$V\"#g" "$page" > "dist/$page"
           done
           find dist -type f
 

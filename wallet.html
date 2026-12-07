@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гаманець рф · Перемогіум</title>
+<meta name="description" content="Скільки ще протягне бюджет рф: нафтогазові доходи, «подушка» ФНБ, дефіцит, ставка й ціни. Чесно: на рік-два війни грошей вистачить, але щороку дорожче.">
+<link rel="canonical" href="https://calmnessuniverse.art/peremogium/wallet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Перемогіум">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://calmnessuniverse.art/peremogium/wallet.html">
+<meta property="og:title" content="Гаманець рф · Перемогіум">
+<meta property="og:description" content="Нафтогаз, «подушка» ФНБ, дефіцит, ставка й ціни: скільки ще протягне бюджет рф.">
+<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Перемогіум — велика картина війни в цифрах">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="data/data.js"></script>
+<script src="data/wallet.js"></script>
+<script src="assets/years.js"></script>
+<link rel="stylesheet" href="assets/section.css">
+<link rel="stylesheet" href="assets/nav.css">
+<script src="/analytics.js" defer></script>
+<script src="/home.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand-row">
+    <a class="logo" href="./" aria-label="Перемогіум — на головну"><!--logo:start--><svg viewBox="6.5 -76.7 903.9 78.4" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.50-75L87.80-75L87.80 0L64.50 0L64.50-54.40L29.80-54.40L29.80 0L6.50 0L6.50-75ZM129.20-45.70L170.30-45.70L170.30-29.30L129.20-29.30L127.40-18.60L173.80-18.60L173.80 0L102.70 0L108.30-37.50L102.70-75L173.30-75L173.30-56.40L127.40-56.40L129.20-45.70ZM189.10-75L232.00-75Q241.80-75 248.85-71.70Q255.90-68.40 259.60-62.45Q263.30-56.50 263.30-48.40L263.30-48.40Q263.30-40.40 259.60-34.40Q255.90-28.40 248.85-25.10Q241.80-21.80 232.00-21.80L232.00-21.80L212.40-21.80L212.40 0L189.10 0L189.10-75ZM212.40-56.60L212.40-40.20L230.50-40.20Q234.90-40.20 237.35-42.40Q239.80-44.60 239.80-48.40L239.80-48.40Q239.80-52.40 237.35-54.50Q234.90-56.60 230.50-56.60L230.50-56.60L212.40-56.60ZM300-45.70L341.10-45.70L341.10-29.30L300-29.30L298.20-18.60L344.60-18.60L344.60 0L273.50 0L279.10-37.50L273.50-75L344.10-75L344.10-56.40L298.20-56.40L300-45.70ZM436.50-75L472.50-75L472.50 0L450.30 0L450.30-54.70L427.80 0L404.60 0L382.00-54.60L382.00 0L359.90 0L359.90-75L395.80-75L416.20-23.10L436.50-75ZM531.40 1.70L531.40 1.70Q517.90 1.70 507.75-3.20Q497.60-8.10 491.95-16.90Q486.30-25.70 486.30-37.50L486.30-37.50Q486.30-49.30 491.95-58.10Q497.60-66.90 507.75-71.80Q517.90-76.70 531.40-76.70L531.40-76.70Q544.90-76.70 555.05-71.80Q565.20-66.90 570.85-58.10Q576.50-49.30 576.50-37.50L576.50-37.50Q576.50-25.70 570.85-16.90Q565.20-8.10 555.05-3.20Q544.90 1.70 531.40 1.70ZM531.40-19L531.40-19Q538.10-19 542.95-21.25Q547.80-23.50 550.40-27.65Q553-31.80 553-37.50L553-37.50Q553-43.20 550.40-47.35Q547.80-51.50 542.95-53.75Q538.10-56 531.40-56L531.40-56Q524.70-56 519.85-53.75Q515-51.50 512.40-47.35Q509.80-43.20 509.80-37.50L509.80-37.50Q509.80-31.80 512.40-27.65Q515-23.50 519.85-21.25Q524.70-19 531.40-19ZM590.40-75L648.90-75L648.90-54.30L613.70-54.30L613.70 0L590.40 0L590.40-75ZM661.40 0L661.40-75L684.70-75L684.70 0L661.40 0ZM744.60 0L719.50 0L728.90-16.50L695.30-75L720.90-75L741.70-38.50L762.30-75L787.40-75L744.60 0ZM874.40-75L910.40-75L910.40 0L888.20 0L888.20-54.70L865.70 0L842.50 0L819.90-54.60L819.90 0L797.80 0L797.80-75L833.70-75L854.10-23.10L874.40-75Z"/></svg><!--logo:end--></a>
+    <span class="pill">🧪 Експеримент. Не є офіційним джерелом.</span>
+    <nav class="tabs" aria-label="Розділи">
+      <a href="./">Головна</a>
+      <a href="year.html">Фронт</a>
+      <a href="tyl.html">Тил</a>
+      <a href="npz.html">НПЗдець</a>
+      <a href="recruit.html">срекрутинг</a>
+      <a href="wallet.html" class="on" aria-current="page">Гаманець рф</a>
+    </nav>
+  </div>
+  <h1>Гаманець рф</h1>
+  <p class="sub">Скільки ще протягне бюджет рф. Нафта й газ приносять менше, «подушка» тоншає, діра в бюджеті росте, і платять за це звичайні росіяни — податками й цінами.
+    Але чесно: <b>грошей на війну в Кремля ще вистачить</b>, просто щороку дорожче. Деталі — внизу.</p>
+  <div class="osint">
+    <span class="ic">Звідки цифри</span>
+    <div>Мінфін рф, ЦБ рф і Росстат — тобто <b>їхні власні офіційні цифри</b>, через новини, що їх переказують. Їх можна підозрювати в прикрашанні, але навіть вони показують проблеми. Оновлюємо раз на місяць.
+      <div class="kinds"><span><span class="tagk">факт</span> опубліковано як є</span><span><span class="tagk der">розрахунок</span> наш, з їхніх цифр</span></div>
+    </div>
+  </div>
+  <div class="years-legend" id="yearsLegend"></div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <div><div class="eyebrow">Секція 01 • Головне</div><h2>Гаманець у чотирьох цифрах</h2></div>
+    <div class="sec-meta" id="kpiMeta"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div><div class="eyebrow">Секція 02 • Подушка</div><h2>ФНБ: «кубушка» тоншає</h2></div>
+    <div class="sec-meta">Фонд національного добробуту — заначка з нафтових грошей. Ліквідна частина (юані й золото на рахунках у ЦБ) — це те, що можна швидко витратити на дефіцит.</div>
+  </div>
+  <div class="charts">
+    <div class="panel">
+      <div class="ch-title">Графік А: Ліквідна частина ФНБ</div>
+      <div class="ch-sub">Трлн ₽ на 1-ше число <span class="tagk">факт</span> · Мінфін рф</div>
+      <div class="chart-box"><canvas id="chA"></canvas></div>
+      <div class="explain" id="explainA"></div>
+    </div>
+    <div class="panel">
+      <div class="ch-title">Графік Б: Нафтогазові доходи бюджету</div>
+      <div class="ch-sub">Трлн ₽ на місяць, у середньому за рік <span class="tagk">факт</span> · Мінфін рф</div>
+      <div class="chart-box"><canvas id="chB"></canvas></div>
+      <div class="explain" id="explainB"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div><div class="eyebrow">Секція 03 • Бюджет</div><h2>Діра росте, платять росіяни</h2></div>
+    <div class="sec-meta" id="defMeta"></div>
+  </div>
+  <div class="charts">
+    <div class="panel">
+      <div class="ch-title">Графік В: Дефіцит федерального бюджету</div>
+      <div class="ch-sub">Трлн ₽ за однакові місяці з початку року <span class="tagk">факт</span></div>
+      <div class="chart-box"><canvas id="chC"></canvas></div>
+      <div class="explain" id="explainC"></div>
+    </div>
+    <div class="panel">
+      <div class="ch-title">Графік Г: Що змінилося за рік</div>
+      <div class="ch-sub"><span class="per"></span> <span class="cy"></span> проти <span class="py"></span>, % <span class="tagk">факт</span></div>
+      <div class="chart-box"><canvas id="chD"></canvas></div>
+      <div class="explain" id="explainD"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div><div class="eyebrow">Секція 04 • Ціни й гроші</div><h2>Дорогі кредити, дорожчі ціни</h2></div>
+  </div>
+  <div class="charts">
+    <div class="panel">
+      <div class="ch-title">Ключова ставка ЦБ рф</div>
+      <div class="ch-sub">% річних <span class="tagk">факт</span></div>
+      <div class="life" id="rate"></div>
+      <div class="explain" id="explainRate"></div>
+    </div>
+    <div class="panel">
+      <div class="ch-title">Інфляція в рф</div>
+      <div class="ch-sub">% до того самого місяця торік <span class="tagk">факт</span> · Росстат</div>
+      <div class="life" id="infl"></div>
+      <div class="explain" id="explainInfl"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div><div class="eyebrow" style="color:var(--warn)">Секція 05 • Чесно</div><h2>Як читати ці цифри</h2></div>
+  </div>
+  <div class="notes" id="notes"></div>
+</section>
+
+<section class="sources">
+  <div class="sec-head"><div><div class="eyebrow">Секція 06 • Джерела</div><h2>Звідки цифри</h2></div></div>
+  <div class="panel"><ol id="sources"></ol></div>
+</section>
+
+<footer id="footer"></footer>
+</div>
+
+<script>
+(() => {
+const W = window.WALLET_DATA, D = window.PEREMOGIUM_DATA;
+if (!W) {
+  document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div class="err">Не вдалося завантажити дані (data/wallet.js).</div>');
+  return;
+}
+const MGEN = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const COLOR = y => css('--y' + y) || '#5ab0ff';
+const sp = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
+const dec = (n, d = 1) => (+n).toFixed(d).replace('.', ',');
+const sgn = p => (p >= 0 ? '+' : '−') + dec(Math.abs(p), 1) + '%';
+const dateUA = iso => { const [y, m, d] = iso.slice(0, 10).split('-').map(Number); return `${d} ${MGEN[m - 1]} ${y}`; };
+const CUR = W.cur, PREV = W.prev, F = W.fnb, DF = W.deficit, K = W.keyRate, I = W.inflation;
+const OG = D?.oilGas, OY = D?.oilGasYears?.years || {};
+document.querySelectorAll('.cy').forEach(e => e.textContent = CUR);
+document.querySelectorAll('.py').forEach(e => e.textContent = PREV);
+document.querySelectorAll('.per').forEach(e => e.textContent = DF.period[0].toUpperCase() + DF.period.slice(1));
+document.getElementById('yearsLegend').innerHTML = [PREV, CUR].map(y => `<span><i style="background:${COLOR(y)}"></i>${y}${y === CUR ? ' (поточний)' : ''}</span>`).join('');
+
+Chart.defaults.color = css('--muted');
+Chart.defaults.font.family = 'JetBrains Mono, ui-monospace, monospace';
+Chart.defaults.font.size = 11;
+const gridC = 'rgba(255,255,255,.05)';
+const tip = { backgroundColor: '#0b0f17', borderColor: '#273044', borderWidth: 1, padding: 10, cornerRadius: 8, titleColor: '#e8ecf3', bodyColor: '#a9b2c3',
+  titleFont: { family: 'Inter', weight: '600', size: 12 }, bodyFont: { family: 'JetBrains Mono', size: 12 }, boxPadding: 4 };
+const valueLabels = { id: 'valueLabels', afterDatasetsDraw(chart, _, opts) {
+  const { ctx } = chart; const horiz = chart.options.indexAxis === 'y';
+  chart.data.datasets.forEach((ds, di) => { const meta = chart.getDatasetMeta(di); if (meta.hidden || ds.noLabels) return;
+    meta.data.forEach((el, i) => { const v = ds.data[i]; if (v == null) return; const txt = (opts.fmt || (x => x))(v);
+      ctx.save(); ctx.font = '600 11px JetBrains Mono, monospace'; ctx.fillStyle = ds.labelColor || '#e8ecf3';
+      if (horiz) { ctx.textBaseline = 'middle'; ctx.textAlign = v >= 0 ? 'left' : 'right'; ctx.fillText(txt, el.x + (v >= 0 ? 6 : -6), el.y); }
+      else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(txt, el.x, el.y - 6); }
+      ctx.restore(); }); });
+} };
+const xAxis = { grid: { display: false }, border: { color: '#273044' } };
+const yAxis = extra => ({ grid: { color: gridC }, border: { display: false }, ticks: { maxTicksLimit: 6 }, ...extra });
+const explain = (id, html) => { document.getElementById(id).innerHTML = `<span class="lbl">Людською мовою</span>${html}`; };
+
+// ================= Похідні =================
+const L = F.liquid, l0 = L[0], lN = L.at(-1), lYearStart = L.find(x => x.d === `${CUR}-01-01`);
+const fnbDrop = (1 - lN.v / l0.v) * 100;
+const defMonth = DF.ytd[CUR] / 10;                       // трлн ₽ на місяць у середньому (січ–жов = 10 міс.)
+const monthsCover = lN.v / defMonth;                     // на скільки місяців поточного дефіциту вистачить «подушки»
+const defUp = (DF.ytd[CUR] / DF.ytd[PREV] - 1) * 100;
+const oilRows = Object.keys(OY).map(Number).filter(y => y < CUR).map(y => ({ y, v: OY[y] / 12 }));
+if (OG?.year === CUR) oilRows.push({ y: CUR, v: OG.value / OG.months });
+
+// ================= KPI =================
+function bars(rows, fmtV, curKey) {
+  const mx = Math.max(...rows.map(r => r.v), 1e-9);
+  return `<div class="ybars">${rows.map(r => `<div class="yb${r.k === curKey ? ' cur' : ''}"><span>${r.k}</span><div class="track"><div class="fill" style="width:${r.v / mx * 100}%;background:${r.c || COLOR(r.k)}"></div></div><b>${fmtV(r.v)}</b></div>`).join('')}</div>`;
+}
+function card({ label, badge, tone = 'good', val, unit, body, human }) {
+  return `<div class="panel">
+    <div class="kpi-top"><div class="kpi-label">${label}</div>${badge ? `<span class="badge ${tone}">${badge}</span>` : ''}</div>
+    <div class="kpi-val"><span class="v26">${val}</span><small>${unit}</small></div>
+    ${body}<div class="kpi-human">${human}</div></div>`;
+}
+const kpis = [];
+if (OG?.year === CUR) kpis.push(card({ label: `Нафтогаз, ${OG.period}`, badge: `${OG.changePct < 0 ? '−' : '+'}${Math.abs(OG.changePct)}% до торік`, tone: OG.changePct < 0 ? 'good' : 'bad',
+  val: dec(OG.value / OG.months, 2), unit: 'трлн ₽ на місяць',
+  body: bars(oilRows.slice(-3).map(r => ({ k: r.y, v: r.v })), v => dec(v, 2), CUR),
+  human: `У середньому за місяць; разом за ${OG.period} — ${dec(OG.value, 2)} трлн. План на рік урізали: ${dec(OG.planOld, 2)} → <b>${dec(OG.planNew, 2)}</b> трлн <span class="tagk">факт</span>` }));
+kpis.push(card({ label: `Ліквідний ФНБ, ${F.asOf}`, badge: `−${Math.round(fnbDrop)}% від 2022`,
+  val: dec(lN.v, 2), unit: 'трлн ₽',
+  body: bars([{ k: '2022', v: l0.v, c: COLOR(2022) }, { k: 'зараз', v: lN.v, c: COLOR(CUR) }], v => dec(v, 2), 'зараз'),
+  human: `Це <b>${dec(F.liquidPctGdp)}% ВВП</b> рф. На початку ${CUR}-го було ${dec(lYearStart.v, 2)} трлн <span class="tagk">факт</span>` }));
+kpis.push(card({ label: `Дефіцит, ${DF.period}`, badge: `+${Math.round(defUp)}% до торік`,
+  val: dec(DF.ytd[CUR], 2), unit: 'трлн ₽',
+  body: bars([PREV, CUR].map(y => ({ k: y, v: DF.ytd[y] })), v => dec(v, 2), CUR),
+  human: `<b>${dec(DF.ytdPctGdp[CUR])}% ВВП</b>, торік за той самий час — ${dec(DF.ytdPctGdp[PREV])}%. На рік Мінфін чекає ${dec(DF.expected2026PctGdp)}% <span class="tagk">факт</span>` }));
+kpis.push(card({ label: 'Ключова ставка ЦБ', badge: `пік — ${K.peak}%`, tone: 'good',
+  val: K.now + '%', unit: 'річних',
+  body: bars([{ k: 'пік', v: K.peak, c: '#d55181' }, { k: 'зараз', v: K.now, c: COLOR(CUR) }], v => v + '%', 'зараз'),
+  human: `Кредит для бізнесу в рф — ${K.now}% і вище. Інфляція — <b>${dec(I.last.v, 2)}%</b>, а ціль ЦБ — ${I.target}% <span class="tagk">факт</span>` }));
+document.getElementById('kpis').innerHTML = kpis.join('');
+document.getElementById('kpiMeta').textContent = `Станом на ${dateUA(W.asOf)}: бюджет — ${DF.period} ${CUR}, ФНБ — на ${F.asOf}, інфляція — ${I.last.m}`;
+
+// ================= А: ФНБ =================
+new Chart(document.getElementById('chA'), {
+  type: 'bar',
+  data: { labels: L.map(x => x.label), datasets: [{ data: L.map(x => x.v), backgroundColor: L.map(x => COLOR(+x.d.slice(0, 4))), borderRadius: 5, barPercentage: .62 }] },
+  options: { maintainAspectRatio: false, layout: { padding: { top: 22 } },
+    plugins: { legend: { display: false }, valueLabels: { fmt: v => dec(v, 2) }, tooltip: { ...tip, callbacks: { label: c => ` ${dec(c.raw, 2)} трлн ₽ на ${dateUA(L[c.dataIndex].d)}` } } },
+    scales: { x: { ...xAxis, ticks: { font: { size: 11, weight: '600' } } }, y: yAxis({ beginAtZero: true }) } },
+  plugins: [valueLabels],
+});
+explain('explainA', `З початку великої війни ліквідна «подушка» схудла з ${dec(l0.v, 2)} до <b>${dec(lN.v, 2)} трлн ₽</b> — на ${Math.round(fnbDrop)}%. З неї рф латала дефіцит у 2022–2024-му.
+  Якби весь нинішній дефіцит (≈${dec(defMonth, 2)} трлн на місяць) покривати лише з неї, її вистачило б на <b>≈${Math.round(monthsCover)} місяців</b> <span class="tagk der">розрахунок</span>.
+  Тому рф дедалі більше позичає і піднімає податки — див. секцію 03.`);
+
+// ================= Б: нафтогаз =================
+if (oilRows.length) {
+  new Chart(document.getElementById('chB'), {
+    type: 'bar',
+    data: { labels: oilRows.map(r => r.y === CUR ? `${r.y}*` : String(r.y)), datasets: [{ data: oilRows.map(r => +r.v.toFixed(2)), backgroundColor: oilRows.map(r => COLOR(r.y)), borderRadius: 5, barPercentage: .62 }] },
+    options: { maintainAspectRatio: false, layout: { padding: { top: 22 } },
+      plugins: { legend: { display: false }, valueLabels: { fmt: v => dec(v, 2) }, tooltip: { ...tip, callbacks: { label: c => ` ${dec(c.raw, 2)} трлн ₽ на місяць` } } },
+      scales: { x: { ...xAxis, ticks: { font: { size: 12, weight: '600' } } }, y: yAxis({ beginAtZero: true }) } },
+    plugins: [valueLabels],
+  });
+  const top = oilRows.reduce((a, r) => r.v > a.v ? r : a);
+  explain('explainB', `* ${CUR} — за ${OG.period}. У середньому рф отримує <b>${dec(OG.value / OG.months, 2)} трлн ₽ на місяць</b> — на ${Math.round((1 - (OG.value / OG.months) / top.v) * 100)}% менше, ніж у ${top.y}-му.
+    Мінфін рф пояснює це міцним рублем і доплатами нафтовикам (так званий демпфер); до цього додаються санкції й знижки на російську нафту. ${OG.lastMonthNote || ''}`);
+}
+
+// ================= В: дефіцит =================
+new Chart(document.getElementById('chC'), {
+  type: 'bar',
+  data: { labels: [`${DF.period} ${PREV}`, `${DF.period} ${CUR}`, `${PREV}: план`, `${PREV}: факт`], datasets: [{
+    data: [DF.ytd[PREV], DF.ytd[CUR], DF.year2025.planOriginal, DF.year2025.v],
+    backgroundColor: [COLOR(PREV), COLOR(CUR), 'rgba(57,135,229,.35)', COLOR(PREV)], borderRadius: 5, barPercentage: .62 }] },
+  options: { maintainAspectRatio: false, layout: { padding: { top: 22 } },
+    plugins: { legend: { display: false }, valueLabels: { fmt: v => dec(v, 2) }, tooltip: { ...tip, callbacks: { label: c => ` ${dec(c.raw, 2)} трлн ₽` } } },
+    scales: { x: { ...xAxis, ticks: { font: { size: 11, weight: '600' } } }, y: yAxis({ beginAtZero: true }) } },
+  plugins: [valueLabels],
+});
+document.getElementById('defMeta').textContent = `Дефіцит — коли витрачають більше, ніж заробляють. Його покривають позиками й «подушкою».`;
+explain('explainC', `За ${DF.period} ${CUR}-го дефіцит — <b>${dec(DF.ytd[CUR], 2)} трлн ₽</b>, на ${Math.round(defUp)}% більше, ніж торік (${dec(DF.ytd[PREV], 2)}).
+  Два праві стовпчики — як Мінфін рф помиляється: на ${PREV}-й планував дефіцит <b>${dec(DF.year2025.planOriginal, 2)} трлн</b> (${dec(DF.year2025.planOriginalPctGdp)}% ВВП), а вийшло ${dec(DF.year2025.v, 2)} — <b>у ${dec(DF.year2025.v / DF.year2025.planOriginal)} раза більше</b> <span class="tagk der">розрахунок</span>.`);
+
+// ================= Г: що змінилося =================
+const ch = [
+  { k: 'Нафтогазові доходи', v: DF.oilGasYtdChangePct },
+  { k: 'Інші доходи (податки)', v: DF.nonOilYtdChangePct },
+  { k: 'Усі доходи', v: DF.revenueYtdChangePct },
+  { k: 'Витрати', v: DF.spendingYtdChangePct },
+];
+new Chart(document.getElementById('chD'), {
+  type: 'bar',
+  data: { labels: ch.map(c => c.k), datasets: [{ data: ch.map(c => c.v), backgroundColor: ch.map(c => c.v < 0 ? 'rgba(57,135,229,.85)' : 'rgba(201,133,0,.85)'), borderRadius: 4, barPercentage: .7 }] },
+  options: { indexAxis: 'y', maintainAspectRatio: false, layout: { padding: { right: 52, left: 4 } },
+    plugins: { legend: { display: false }, valueLabels: { fmt: sgn }, tooltip: { ...tip, callbacks: { label: c => ` ${sgn(c.raw)} до ${DF.period} ${PREV}` } } },
+    scales: { x: { grid: { color: gridC }, border: { display: false }, suggestedMin: -20, ticks: { callback: v => v + '%' } }, y: { grid: { display: false }, border: { color: '#273044' }, ticks: { color: '#a9b2c3', font: { family: 'Inter', size: 12 } } } } },
+  plugins: [valueLabels],
+});
+explain('explainD', `Нафта й газ дають на ${dec(-DF.oilGasYtdChangePct, 1)}% менше, тож Кремль бере більше <b>з росіян</b>: інші податкові доходи виросли на ${dec(DF.nonOilYtdChangePct, 1)}%.
+  А витрати ростуть швидше за доходи (${sgn(DF.spendingYtdChangePct)} проти ${sgn(DF.revenueYtdChangePct)}) — звідси і діра в бюджеті.`);
+
+// ================= Ставка й інфляція =================
+const lrow = (nm, sub, v, max, c) => `<div class="lrow"><div class="nm">${nm}<span>${sub}</span></div>
+  <div class="bar" style="width:${v / max * 100}%"><div class="seg" style="flex:1;background:${c}"></div></div><div class="tot">${dec(v, v % 1 ? 2 : 0)}%</div></div>`;
+document.getElementById('rate').innerHTML = lrow('Пік', K.peakWhen, K.peak, K.peak, '#d55181') + lrow('Зараз', K.lastDecision, K.now, K.peak, COLOR(CUR));
+explain('explainRate', `Щоб стримати ціни, ЦБ тримає ставку високою: кредити дорогі, бізнес не інвестує, економіка гальмує. Зараз <b>${K.now}%</b> — менше за пік, але все ще дуже дорого.
+  Наступне засідання — ${K.next}. На 2027-й ЦБ сам прогнозує ${K.forecast2027}%.`);
+document.getElementById('infl').innerHTML = lrow(I.last.m[0].toUpperCase() + I.last.m.slice(1), 'Росстат', I.last.v, 8, '#e6a23c') + lrow(I.prevMonth.m[0].toUpperCase() + I.prevMonth.m.slice(1), 'Росстат', I.prevMonth.v, 8, 'rgba(230,162,60,.55)')
+  + lrow('Ціль ЦБ', 'щоб ставку можна було знизити', I.target, 8, '#6b7588');
+explain('explainInfl', `Ціни в рф знову прискорюються: з ${dec(I.prevMonth.v, 2)}% до <b>${dec(I.last.v, 2)}%</b> за місяць, а ${I.estimate.who} оцінює ${dec(I.estimate.v, 2)}% ${I.estimate.m} — далеко від цілі ${I.target}%.
+  Поки ціни не вгамуються, ставку не знизять, і кредити лишаться дорогими.`);
+
+// ================= Чесно =================
+const notes = [
+  { t: 'Грошей поки вистачає', h: 'Банкрутства завтра не буде',
+    p: `Держборг рф невеликий (≈16% ВВП у 2025-му, за Мінфіном рф), тож вона може ще довго позичати всередині країни, а податки вже підняла. Навіть офіційний прогноз дефіциту — ${dec(DF.expected2026PctGdp)}% ВВП — це не криза. Ці цифри не про «скоро все», а про те, що війна для Кремля щороку дорожча.` },
+  { t: 'Нафта може подорожчати', h: 'Один місяць може змінити картину',
+    p: `${OG?.lastMonthNote || 'Доходи від нафти залежать від світових цін.'} Якщо ціни на нафту ростуть, доходи рф відновлюються швидко. Тому дивимось на рік, а не на місяць.` },
+  { t: 'Це їхні цифри', h: 'Мінфін і Росстат рф',
+    p: 'Незалежної статистики бюджету рф немає. Частина економістів вважає, що реальна інфляція вища за офіційну. Ми беремо офіційні цифри навмисно: якщо навіть вони показують проблеми, проблеми справжні.' },
+];
+document.getElementById('notes').innerHTML = notes.map(n => `<div class="panel"><div class="h-tag">${n.t}</div><h3>${n.h}</h3><p>${n.p}</p></div>`).join('');
+
+document.getElementById('sources').innerHTML = W.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('')
+  + (D?.oilGas?.sources || []).map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">Нафтогазові доходи: ${s.title}</a></li>`).join('')
+  + '<li>Позначка <span class="tagk der">розрахунок</span> — наша арифметика з цифр Мінфіну рф: на скільки місяців вистачить «подушки», у скільки разів помилився план.</li>';
+document.getElementById('footer').textContent = `Перемогіум · Гаманець рф · офіційні дані рф станом на ${dateUA(W.asOf)}`;
+})();
+</script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

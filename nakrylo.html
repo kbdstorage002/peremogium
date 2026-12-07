@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мене накрило · Перемогіум</title>
+<meta name="description" content="Один екран, коли новина вибила з колії: три речення і одна цифра. А далі — по цифрі за раз, щоб побачити велику картину.">
+<link rel="canonical" href="https://calmnessuniverse.art/peremogium/nakrylo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Перемогіум">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://calmnessuniverse.art/peremogium/nakrylo.html">
+<meta property="og:title" content="Мене накрило · Перемогіум">
+<meta property="og:description" content="Три речення і одна цифра. Велика картина війни, коли новина вибила з колії.">
+<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="data/data.js"></script>
+<script src="data/npz.js"></script>
+<script src="data/recruit.js"></script>
+<script src="data/tyl.js"></script>
+<script src="data/nbu.js"></script>
+<script src="data/wallet.js"></script>
+<script src="assets/years.js"></script>
+<script src="assets/headlines.js"></script>
+<script src="assets/storycard.js"></script>
+<style>
+  :root { color-scheme: dark; --bg: #080a0f; --panel: #0e121a; --panel-2: #131824; --border: #1d2433; --border-2: #273044;
+    --text: #e8ecf3; --text-2: #a9b2c3; --muted: #7d879b; --good: #2fbf71; --warn: #e6a23c; --c: #c98500;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background:
+      radial-gradient(900px 600px at 50% -10%, color-mix(in srgb, var(--c) 16%, transparent), transparent 65%),
+      radial-gradient(1100px 700px at 50% 120%, rgba(57,135,229,.14), transparent 60%), var(--bg);
+    color: var(--text); font: 17px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+    min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; transition: background .6s; }
+  a { color: inherit; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; max-width: 900px; width: 100%; margin: 0 auto; }
+  .logo { display: inline-flex; color: var(--text-2); text-decoration: none; }
+  .logo svg { height: 16px; width: auto; display: block; }
+  .close { font: 500 14px Inter, sans-serif; color: var(--text-2); text-decoration: none; padding: 10px 6px; }
+  .close:hover { color: var(--text); }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px 24px 24px; }
+  .card { width: 100%; max-width: 680px; text-align: center; }
+  .card.go { animation: in .45s ease both; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .sec { font: 500 12px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+  .big { font: 600 clamp(64px, 15vw, 128px)/1 var(--mono); letter-spacing: -.04em; margin: 18px 0 6px; color: color-mix(in srgb, var(--c) 82%, #fff); font-variant-numeric: tabular-nums; }
+  .unit { font: 500 18px Inter, sans-serif; color: var(--text-2); }
+  .text { font-size: clamp(18px, 2.6vw, 22px); line-height: 1.5; margin: 26px auto 0; max-width: 600px; text-wrap: pretty; }
+  .lines { list-style: none; padding: 0; margin: 28px auto 0; max-width: 600px; display: grid; gap: 14px; text-align: left; }
+  .lines li { font-size: clamp(17px, 2.4vw, 20px); line-height: 1.45; padding-left: 26px; position: relative; }
+  .lines li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .src { margin-top: 18px; font: 12px var(--mono); color: var(--muted); }
+  .src a { color: #8cbcf3; text-decoration: none; }
+  .src a:hover { text-decoration: underline; }
+  .honest-tag { display: inline-block; font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--warn); border: 1px solid rgba(230,162,60,.45); border-radius: 6px; padding: 3px 8px; margin-bottom: 4px; }
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 38px; }
+  .btn { font: 600 16px Inter, sans-serif; padding: 14px 28px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--panel); color: var(--text); cursor: pointer; text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; gap: 8px; }
+  .btn:hover { border-color: #3a4660; }
+  .btn.main { background: color-mix(in srgb, var(--c) 22%, var(--panel)); border-color: color-mix(in srgb, var(--c) 65%, transparent); color: #fff; }
+  .btn.main:hover { background: color-mix(in srgb, var(--c) 32%, var(--panel)); }
+  .btn:focus-visible { outline: 2px solid #e3b14f; outline-offset: 3px; }
+  .btn.ghost { border-color: transparent; background: none; color: var(--text-2); }
+  .btn.share { font-size: 14px; padding: 10px 18px; min-height: 44px; color: var(--text-2); }
+  .btn.share:hover { color: var(--text); }
+  .shared { margin-top: 10px; font: 12px var(--mono); color: var(--good); min-height: 1.4em; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 26px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-2); transition: background .3s, width .3s; }
+  .dots i.on { width: 18px; border-radius: 3px; background: var(--c); }
+  .dots i.done { background: color-mix(in srgb, var(--c) 45%, var(--border-2)); }
+  .hint { margin-top: 12px; font: 11px var(--mono); color: var(--muted); }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 30px auto 0; max-width: 600px; }
+  .links a { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border-2); background: var(--panel); text-decoration: none; font: 600 14px Inter, sans-serif; }
+  .links a:hover { border-color: #3a4660; }
+  footer { text-align: center; padding: 12px 24px 22px; font: 11px var(--mono); color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .card.go { animation: none; } body { transition: none; } }
+  @media (max-width: 560px) { .actions .btn { flex: 1 1 100%; justify-content: center; } .top { padding: 12px 16px; } main { padding: 4px 18px 18px; } }
+</style>
+<script src="/analytics.js" defer></script>
+<script src="/home.js" defer></script>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="./" aria-label="Перемогіум — на головну"><!--logo:start--><svg viewBox="6.5 -76.7 903.9 78.4" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.50-75L87.80-75L87.80 0L64.50 0L64.50-54.40L29.80-54.40L29.80 0L6.50 0L6.50-75ZM129.20-45.70L170.30-45.70L170.30-29.30L129.20-29.30L127.40-18.60L173.80-18.60L173.80 0L102.70 0L108.30-37.50L102.70-75L173.30-75L173.30-56.40L127.40-56.40L129.20-45.70ZM189.10-75L232.00-75Q241.80-75 248.85-71.70Q255.90-68.40 259.60-62.45Q263.30-56.50 263.30-48.40L263.30-48.40Q263.30-40.40 259.60-34.40Q255.90-28.40 248.85-25.10Q241.80-21.80 232.00-21.80L232.00-21.80L212.40-21.80L212.40 0L189.10 0L189.10-75ZM212.40-56.60L212.40-40.20L230.50-40.20Q234.90-40.20 237.35-42.40Q239.80-44.60 239.80-48.40L239.80-48.40Q239.80-52.40 237.35-54.50Q234.90-56.60 230.50-56.60L230.50-56.60L212.40-56.60ZM300-45.70L341.10-45.70L341.10-29.30L300-29.30L298.20-18.60L344.60-18.60L344.60 0L273.50 0L279.10-37.50L273.50-75L344.10-75L344.10-56.40L298.20-56.40L300-45.70ZM436.50-75L472.50-75L472.50 0L450.30 0L450.30-54.70L427.80 0L404.60 0L382.00-54.60L382.00 0L359.90 0L359.90-75L395.80-75L416.20-23.10L436.50-75ZM531.40 1.70L531.40 1.70Q517.90 1.70 507.75-3.20Q497.60-8.10 491.95-16.90Q486.30-25.70 486.30-37.50L486.30-37.50Q486.30-49.30 491.95-58.10Q497.60-66.90 507.75-71.80Q517.90-76.70 531.40-76.70L531.40-76.70Q544.90-76.70 555.05-71.80Q565.20-66.90 570.85-58.10Q576.50-49.30 576.50-37.50L576.50-37.50Q576.50-25.70 570.85-16.90Q565.20-8.10 555.05-3.20Q544.90 1.70 531.40 1.70ZM531.40-19L531.40-19Q538.10-19 542.95-21.25Q547.80-23.50 550.40-27.65Q553-31.80 553-37.50L553-37.50Q553-43.20 550.40-47.35Q547.80-51.50 542.95-53.75Q538.10-56 531.40-56L531.40-56Q524.70-56 519.85-53.75Q515-51.50 512.40-47.35Q509.80-43.20 509.80-37.50L509.80-37.50Q509.80-31.80 512.40-27.65Q515-23.50 519.85-21.25Q524.70-19 531.40-19ZM590.40-75L648.90-75L648.90-54.30L613.70-54.30L613.70 0L590.40 0L590.40-75ZM661.40 0L661.40-75L684.70-75L684.70 0L661.40 0ZM744.60 0L719.50 0L728.90-16.50L695.30-75L720.90-75L741.70-38.50L762.30-75L787.40-75L744.60 0ZM874.40-75L910.40-75L910.40 0L888.20 0L888.20-54.70L865.70 0L842.50 0L819.90-54.60L819.90 0L797.80 0L797.80-75L833.70-75L854.10-23.10L874.40-75Z"/></svg><!--logo:end--></a>
+  <a class="close" href="./">Закрити ✕</a>
+</div>
+<main><div class="card" id="card" aria-live="polite"></div></main>
+<footer id="footer"></footer>
+<script>
+(() => {
+const H = window.PEREMOGIUM_HEADLINES;
+const card = document.getElementById('card');
+if (!H || !H.list.length) { card.innerHTML = '<p class="text">Дані тимчасово недоступні. Спробуйте за хвилину.</p>'; return; }
+const B = H.byId;
+
+// Порядок кроків — як розповідь: фронт → ціна для рф → їхні гроші → наш тил → чесно → підсумок.
+const ORDER = ['price', 'pace', 'week', 'losses', 'recruit', 'npz', 'oil', 'fnb', 'deficit', 'hacc', 'reserves', 'aid', 'ports', 'honest-front'];
+const steps = ORDER.map(id => B[id]).filter(Boolean);
+
+// Крок 0: три речення й одна цифра
+const lead = B.price || steps[0];
+const three = [
+  H.verdict,
+  B.hacc && `Корупціонерів судять частіше, ніж будь-коли: ${B.hacc.big} вироків антикорупційного суду за рік. Скандал — це коли систему ловлять.`,
+  B.aid ? `Нас не покинули: партнери виділили вже ${B.aid.big.replace('≈', '≈ ')} млрд, і цієї осені більше, ніж торік.` : B.reserves && `Гривня тримається: резерви НБУ — ${B.reserves.big} млрд, більше, ніж перед вторгненням.`,
+].filter(Boolean).slice(0, 3);
+
+let i = -1;                                   // -1 — перший екран
+// Поділитися цифрою, яка зачепила: картинка-сторіз (assets/storycard.js) + текст із посиланням
+const shareBtn = `<div class="actions" style="margin-top:14px"><button class="btn share" id="share">Поширити цю цифру <span aria-hidden="true">↗</span></button></div><div class="shared" id="shared" aria-live="polite"></div>`;
+const MG = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const dd = H.asOf ? new Date(H.asOf + 'T00:00:00Z') : new Date();
+const DATE = `${dd.getUTCDate()} ${MG[dd.getUTCMonth()]} ${dd.getUTCFullYear()}`;
+const current = () => i < 0
+  ? { id: 'verdict', file: 'velyka-kartyna', section: 'Велика картина', verdict: H.verdict, color: lead.color, src: 'Генштаб ЗСУ, DeepState, Мінфін рф' }
+  : steps[i];
+async function doShare(btn) {
+  const ST = window.PEREMOGIUM_STORY, out = document.getElementById('shared');
+  if (!ST) return;
+  btn.disabled = true;
+  const r = await ST.share(current(), { format: 'story', date: DATE });
+  btn.disabled = false;
+  if (out) out.textContent = r === 'shared' ? 'Дякуємо, що поширили ✓' : r === 'saved' ? 'Картинку збережено, текст із посиланням скопійовано ✓' : '';
+}
+const setColor = c => document.body.style.setProperty('--c', c || '#c98500');
+const dots = () => `<div class="dots" aria-hidden="true">${steps.map((_, k) => `<i class="${k === i ? 'on' : k < i ? 'done' : ''}"></i>`).join('')}</div>`;
+const go = html => { card.classList.remove('go'); card.innerHTML = html; void card.offsetWidth; card.classList.add('go'); card.querySelector('.btn.main')?.focus({ preventScroll: true }); };
+
+function render() {
+  if (i < 0) {
+    setColor(lead.color);
+    go(`<div class="sec">Вдих. Ось велика картина</div>
+      <div class="big">${lead.big}</div><div class="unit">${lead.unit}</div>
+      <ul class="lines">${three.map(t => `<li>${t}</li>`).join('')}</ul>
+      <div class="actions"><button class="btn main" id="next">Ще <span aria-hidden="true">→</span></button><a class="btn" href="./">А тепер детальніше</a></div>
+      ${shareBtn}
+      <div class="hint">Пробіл або → — наступна цифра</div>`);
+  } else if (i < steps.length) {
+    const s = steps[i];
+    setColor(s.color);
+    go(`${s.tone === 'honest' ? '<span class="honest-tag">А тепер чесно</span><br>' : ''}<div class="sec">${s.section}</div>
+      <div class="big">${s.big}</div><div class="unit">${s.unit}</div>
+      <p class="text">${s.text}</p>
+      <div class="src">${s.src} · <a href="${s.href}">детальніше в розділі →</a></div>
+      <div class="actions"><button class="btn ghost" id="prev"><span aria-hidden="true">←</span> Назад</button><button class="btn main" id="next">Ще <span aria-hidden="true">→</span></button></div>
+      ${shareBtn}
+      ${dots()}`);
+  } else {
+    setColor('#2fbf71');
+    const good = steps.filter(s => s.tone === 'good').length;
+    go(`<div class="sec">Підсумок</div>
+      <div class="big">${good} з ${steps.length}</div><div class="unit">цифр сьогодні — на нашу користь</div>
+      <p class="text">Ми на правильному шляху: не тому, що легко, а тому, що так кажуть цифри. Одна новина не змінює велику картину. Решту чесно показали теж.</p>
+      <div class="links"><a href="year.html">Фронт</a><a href="wallet.html">Гаманець рф</a><a href="tyl.html">Тил</a><a href="npz.html">НПЗдець</a><a href="recruit.html">срекрутинг</a><a href="share.html">Поширити</a></div>
+      <div class="actions"><button class="btn ghost" id="restart">Почати спочатку</button><a class="btn main" href="./">На головну</a></div>`);
+  }
+}
+const next = () => { if (i < steps.length) { i++; render(); } };
+const prev = () => { if (i >= 0) { i--; render(); } };
+card.addEventListener('click', e => {
+  if (e.target.closest('#next')) next();
+  else if (e.target.closest('#prev')) prev();
+  else if (e.target.closest('#restart')) { i = -1; render(); }
+  else if (e.target.closest('#share')) doShare(e.target.closest('#share'));
+});
+addEventListener('keydown', e => {
+  if (e.target.closest('a, input, textarea')) return;
+  if (e.key === 'ArrowRight' || (e.key === ' ' && !e.target.closest('button'))) { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft') prev();
+});
+render();
+const MGEN = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const d = H.asOf ? new Date(H.asOf + 'T00:00:00Z') : null;
+document.getElementById('footer').textContent = `Перемогіум${d ? ` · дані на ${d.getUTCDate()} ${MGEN[d.getUTCMonth()]} ${d.getUTCFullYear()}` : ''} · Генштаб ЗСУ, DeepState, Мінфін рф, НБУ, ВАКС, Kiel Institute`;
+})();
+</script>
+</body>
+</html>

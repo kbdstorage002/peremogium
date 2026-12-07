@@ -5,21 +5,32 @@
   const nav = document.querySelector('nav.tabs');
   if (!nav) return;
 
-  // Вкладки «рік проти попереднього» будуються з років у даних (assets/years.js):
+  // «Фронт» — одна вкладка на три погляди на ті самі дані (рік проти попереднього, рік проти всієї війни, календар).
+  // На цих сторінках під меню з'являється перемикач. Пари років будуються з даних (assets/years.js):
   // у 2027-му з'явиться «2027 проти 2026», а «2026 проти 2025» залишиться поруч.
   const Y = window.PEREMOGIUM_YEARS;
-  const home = nav.querySelector('a[href="year.html"]');
-  if (Y && home && Y.pairs.length) {
-    const onHome = home.classList.contains('on');
-    const sel = window.PEREMOGIUM_PAIR ?? null;            // яку пару показує головна (задає index.html)
-    home.insertAdjacentHTML('beforebegin', Y.pairs.map((y, i) => {
-      const on = onHome && y === sel;
-      return `<a href="${i === 0 ? 'year.html' : 'year.html?y=' + y}"${on ? ' class="on" aria-current="page"' : ''}>${y} проти ${y - 1}</a>`;
-    }).join(''));
-    home.remove();
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const FRONT = ['year.html', 'war.html', 'calendar.html'];
+  const front = nav.querySelector('a[href="year.html"]');
+  if (front && FRONT.includes(page)) {
+    front.classList.add('on');
+    const pairs = Y?.pairs?.length ? Y.pairs : [new Date().getFullYear()];
+    const qy = +new URLSearchParams(location.search).get('y') || pairs[0];
+    const subs = [
+      ...pairs.map((y, i) => ({ href: i === 0 ? 'year.html' : 'year.html?y=' + y, text: `${y} проти ${y - 1}`, on: page === 'year.html' && y === qy })),
+      { href: 'war.html', text: `${window.PEREMOGIUM_WAR_YEAR ?? Y?.latest ?? pairs[0]} проти всієї війни`, on: page === 'war.html' },
+      { href: 'calendar.html', text: 'Календар втрат', on: page === 'calendar.html' },
+    ];
+    nav.insertAdjacentHTML('afterend', `<nav class="subtabs" aria-label="Фронт: оберіть погляд">${subs.map(s =>
+      `<a href="${s.href}"${s.on ? ' class="on" aria-current="page"' : ''}>${s.text}</a>`).join('')}</nav>`);
   }
-  const war = nav.querySelector('a[href="war.html"]');
-  if (Y && war) war.textContent = `${window.PEREMOGIUM_WAR_YEAR ?? Y.latest} проти всієї війни`;
+
+  // Кнопка «Мене накрило» — на кожній сторінці, поруч із плашкою «Експеримент»
+  const row = nav.closest('.brand-row');
+  // На головній вона вже є в блоці «Велика картина» — другу не ставимо
+  if (row && page !== 'nakrylo.html' && !document.querySelector('.verdict:not([hidden])')) {
+    row.querySelector('.pill')?.insertAdjacentHTML('afterend', '<a class="calm-btn" href="nakrylo.html">Мене накрило <span aria-hidden="true">→</span></a>');
+  }
 
   const bar = document.createElement('div');
   bar.className = 'stickybar';

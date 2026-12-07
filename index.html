@@ -27,7 +27,11 @@
 <script src="data/data.js"></script>
 <script src="data/npz.js"></script>
 <script src="data/recruit.js"></script>
+<script src="data/tyl.js"></script>
+<script src="data/nbu.js"></script>
+<script src="data/wallet.js"></script>
 <script src="assets/years.js"></script>
+<script src="assets/headlines.js"></script>
 <style>
   :root {
     color-scheme: dark;
@@ -85,6 +89,17 @@
   .line b { color: var(--text); font-weight: 600; }
 
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---------- Речення-висновок ---------- */
+  .verdict { margin: 4px 0 6px; padding: 26px 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center;
+    border-color: rgba(201,133,0,.32); background: linear-gradient(115deg, rgba(201,133,0,.12), var(--panel) 55%); }
+  .verdict .tag { color: color-mix(in srgb, var(--cur) 80%, #fff); }
+  .verdict p { margin: 8px 0 0; font: 600 clamp(21px, 2.5vw, 28px)/1.3 Inter, sans-serif; letter-spacing: -.015em; text-wrap: pretty; }
+  .verdict .acts { display: flex; flex-direction: column; gap: 8px; }
+  .verdict .acts a { text-align: center; }
+  .btn.big { font-size: 14px; padding: 11px 18px; border-radius: 999px; }
+  .btn.big.main { color: #fff; background: color-mix(in srgb, var(--cur) 24%, var(--panel)); border-color: color-mix(in srgb, var(--cur) 60%, transparent); }
+  @media (max-width: 860px) { .verdict { grid-template-columns: minmax(0, 1fr); padding: 20px; } .verdict .acts { flex-direction: row; flex-wrap: wrap; } .verdict .acts a { flex: 1 1 160px; } }
 
   /* ---------- Три щоденні картки ---------- */
   .today-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 26px 2px 10px; }
@@ -216,15 +231,16 @@
     <span class="pill">🧪 Експеримент. Не є офіційним джерелом.</span>
     <nav class="tabs" aria-label="Розділи">
       <a href="./" class="on" aria-current="page">Головна</a>
-      <a href="year.html">2026 проти 2025</a>
-      <a href="war.html">2026 проти всієї війни</a>
-      <a href="calendar.html">Календар втрат</a>
+      <a href="year.html">Фронт</a>
+      <a href="tyl.html">Тил</a>
       <a href="npz.html">НПЗдець</a>
       <a href="recruit.html">срекрутинг</a>
+      <a href="wallet.html">Гаманець рф</a>
     </nav>
   </div>
 </header>
 
+<section class="panel verdict" id="verdict" hidden></section>
 <div class="today-head"><h2>Перемогіум за добу</h2><span id="todayAsOf"></span></div>
 <div class="panel cal" id="cal"></div>
 <div class="today" id="today"></div>
@@ -607,6 +623,16 @@ if (HAS_RC) {
   recLine = `Набір покриває втрати на <b>${Math.round(rv[1] / lossK(CUR) * 100)}%</b> (торік — ${Math.round(rv[0] / lossK(CUR - 1) * 100)}%), а середній бонус уже ${String(RC.bonus.avg.at(-1).v).replace('.', ',')} млн ₽.`;
 }
 
+// д) Гаманець рф: «подушка» ФНБ; е) Тил: вироки ВАКС
+const WL = window.WALLET_DATA, TY = window.TYL_DATA, NB = window.NBU_DATA;
+const vizFnb = WL ? `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars(WL.fnb.liquid.map(x => x.v), {
+  colors: i => COL(+WL.fnb.liquid[i].d.slice(0, 4)), labels: WL.fnb.liquid.map(x => x.label.replace(' 20', ' ')), top: WL.fnb.liquid.map(x => dec(x.v, 1)), pad: 6, hl: WL.fnb.liquid.length - 1 })}</svg>` : '';
+const tyYears = TY ? Object.keys(TY.hacc.verdicts).map(Number).sort() : [], tyLast = tyYears.at(-1);
+const tyRows = TY ? [...tyYears.map(y => ({ v: TY.hacc.verdicts[y].total, l: String(y), c: COL(y) })),
+  { v: TY.hacc.h1[CUR - 1], l: `I пв ${String(CUR - 1).slice(2)}`, c: COL(CUR - 1) }, { v: TY.hacc.h1[CUR], l: `I пв ${String(CUR).slice(2)}`, c: COL(CUR) }] : [];
+const vizTyl = TY ? `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars(tyRows.map(r => r.v), {
+  colors: i => tyRows[i].c, labels: tyRows.map(r => r.l), top: tyRows.map(r => r.v), pad: 6, hl: -1 })}</svg>` : '';
+
 document.getElementById('cards').innerHTML = [
   HAS_RC && card({ href: 'recruit.html', tag: 'срекрутинг', num: { n: RC.kluge['y' + CUR] }, unit: `контрактів за ${RC.kluge.period} ${CUR}`,
     badge: `${Math.round((RC.kluge['y' + CUR] / RC.kluge['y' + (CUR - 1)] - 1) * 100)}% до торік`.replace('-', '−'), good: RC.kluge['y' + CUR] < RC.kluge['y' + (CUR - 1)], viz: vizRec,
@@ -617,9 +643,17 @@ document.getElementById('cards').innerHTML = [
   card({ href: 'npz.html', tag: 'Удари по НПЗ рф', num: { n: s26.length }, unit: `влучань у ${CUR}`,
     badge: s25.length && s26.length > s25.length ? `${dec(s26.length / s25.length)}× більше` : '', viz: vizNpz,
     line: `${plants26} ${plural(plants26, ['завод', 'заводи', 'заводів'])} уражено цього року.` }),
-  HAS_OIL && card({ href: YEAR_HREF, tag: 'Нафтогазові доходи рф', num: { n: OG.value / OG.months, d: 2 }, unit: `трлн ₽ на місяць у ${CUR}`,
+  HAS_OIL && card({ href: 'wallet.html', tag: 'Нафтогазові доходи рф', num: { n: OG.value / OG.months, d: 2 }, unit: `трлн ₽ на місяць у ${CUR}`,
     badge: `${OG.changePct < 0 ? '−' : '+'}${Math.abs(OG.changePct)}% до торік`, good: OG.changePct < 0, viz: vizOil, key: keyOil,
     line: OG.planNew < OG.planOld ? `Мінфін рф урізав план на рік: ${dec(OG.planOld, 2)} → <b>${dec(OG.planNew, 2)}</b> трлн ₽.` : `За ${OG.period} ${CUR}-го — ${dec(OG.value, 2)} трлн ₽.` }),
+  WL && card({ href: 'wallet.html', tag: 'Гаманець рф: «подушка» ФНБ', num: { n: WL.fnb.liquid.at(-1).v, d: 2 }, unit: `трлн ₽ на ${WL.fnb.asOf}`,
+    badge: `−${Math.round((1 - WL.fnb.liquid.at(-1).v / WL.fnb.liquid[0].v) * 100)}% від 2022`, viz: vizFnb,
+    key: `<div class="key"><span>ліквідна частина Фонду національного добробуту, трлн ₽ на 1-ше число · Мінфін рф</span></div>`,
+    line: `Дефіцит бюджету рф за ${WL.deficit.period} — <b>${dec(WL.deficit.ytd[WL.cur], 1)} трлн ₽</b>, на ${Math.round((WL.deficit.ytd[WL.cur] / WL.deficit.ytd[WL.prev] - 1) * 100)}% більше, ніж торік.` }),
+  TY && card({ href: 'tyl.html', tag: 'Тил: антикорупційний лічильник', num: { n: TY.hacc.verdicts[tyLast].total }, unit: `вироків ВАКС за ${tyLast}`,
+    badge: `I пів. ${CUR}: +${Math.round((TY.hacc.h1[CUR] / TY.hacc.h1[CUR - 1] - 1) * 100)}%`, viz: vizTyl,
+    key: `<div class="key"><span>вироки антикорупційного суду за рік і за перше півріччя · ВАКС</span></div>`,
+    line: `Скандал — це коли систему ловлять. ${NB ? `А резерви НБУ — <b>$${dec(Object.values(NB.reserves).at(-1) / 1000, 1)} млрд</b>, гривня тримається.` : ''}` }),
 ].filter(Boolean).join('');
 
 // ================= 3. ЦИФРА ДНЯ =================
@@ -651,6 +685,15 @@ const renderFact = () => {
   document.getElementById('nextFact').onclick = () => { fi = (fi + 1) % facts.length; renderFact(); };
 };
 renderFact();
+
+// ================= 3½. РЕЧЕННЯ-ВИСНОВОК (assets/headlines.js) =================
+const HL = window.PEREMOGIUM_HEADLINES;
+if (HL?.verdict) {
+  const v = document.getElementById('verdict');
+  v.innerHTML = `<div><span class="tag">Велика картина · ${dm(last.d)}</span><p>${HL.verdict}</p></div>
+    <div class="acts"><a class="btn big main" href="share.html">Поділитись з друзями</a><a class="btn big" href="nakrylo.html">Мене накрило →</a></div>`;
+  v.hidden = false;
+}
 
 // ================= 4. ЧЕСНО =================
 document.getElementById('honest').innerHTML = `<div class="card-top"><span class="tag">⚠ Чесно</span><span class="go">Детальніше →</span></div>
