@@ -181,6 +181,11 @@
   .rc .tl { width: 100%; height: auto; display: block; }
   .rc-last { display: flex; justify-content: space-between; gap: 8px; font: 12px var(--mono); color: var(--text-2); flex-wrap: wrap; }
   .rc-last b { color: var(--text); font-weight: 600; }
+  .trend { font: 600 12px var(--mono); padding: 2px 7px; border-radius: 6px; white-space: nowrap; cursor: help; }
+  .trend.up { color: #ff8a3d; background: rgba(255,138,61,.12); }
+  .trend.down { color: var(--muted); background: rgba(255,255,255,.05); }
+  .trend.flat { color: var(--text-2); background: rgba(255,255,255,.04); }
+  .ma-key { display: inline-block; width: 16px; height: 0; border-top: 2px solid #e8ecf3; vertical-align: 3px; margin-right: 6px; }
   .rc .note { font-size: 12.5px; color: var(--text-2); }
   .rc button.more { align-self: flex-start; font: 500 12px Inter, sans-serif; color: #8cbcf3; background: none; border: 1px solid rgba(140,188,243,.3); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
   .more-wrap { display: flex; justify-content: center; margin-top: 16px; }
@@ -278,13 +283,13 @@
   <div class="charts">
     <div class="panel">
       <div class="ch-title">Графік А: Скільки ударів по НПЗ щомісяця</div>
-      <div class="ch-sub">Удари з підтвердженими наслідками, по місяцях, від початку вторгнення</div>
+      <div class="ch-sub">Удари з підтвердженими наслідками, по місяцях, від початку вторгнення · <span class="ma-key"></span>середнє за 3 місяці</div>
       <div class="chart-box"><canvas id="chA"></canvas></div>
       <div class="explain" id="explainA"></div>
     </div>
     <div class="panel">
       <div class="ch-title">Графік Б: Яка частка переробки рф під ударом</div>
-      <div class="ch-sub">Сумарна потужність заводів, уражених за місяць, у % від усієї первинної переробки рф</div>
+      <div class="ch-sub">Сумарна потужність заводів, уражених за місяць, у % від усієї первинної переробки рф · <span class="ma-key"></span>середнє за 3 місяці</div>
       <div class="chart-box"><canvas id="chB"></canvas></div>
       <div class="explain" id="explainB"></div>
     </div>
@@ -437,15 +442,22 @@ for (const mo of months) {
 const mLabel = mo => `${MS[mo.m]} ${String(mo.y).slice(2)}`;
 const tickCb = (v, i) => months[i].m === 0 ? String(months[i].y) : (i === 0 ? 'лют 22' : '');
 const barColor = months.map(mo => mo.partial ? COLOR[mo.y] + '99' : COLOR[mo.y]);
+// Ковзне середнє за 3 повні місяці (поточний неповний місяць не рахуємо — він занизив би лінію)
+const ma3 = vals => vals.map((_, i) => i < 2 || months[i].partial ? null : +((vals[i] + vals[i - 1] + vals[i - 2]) / 3).toFixed(1));
+const maSet = data => ({ type: 'line', data, borderColor: 'rgba(232,236,243,.85)', borderWidth: 2, pointRadius: 0, pointHoverRadius: 3,
+  pointBackgroundColor: '#e8ecf3', cubicInterpolationMode: 'monotone', spanGaps: false, order: 0 });
+const isMA = c => c.dataset.type === 'line';
+const nA = months.map(mo => mo.n), maA = ma3(nA);
+const pB = months.map(mo => +(mo.cap / TOTAL * 100).toFixed(1)), maB = ma3(pB);
 new Chart(document.getElementById('chA'), {
   type: 'bar',
-  data: { labels: months.map(mLabel), datasets: [{ data: months.map(mo => mo.n), backgroundColor: barColor, borderRadius: 2, barPercentage: .9, categoryPercentage: .9 }] },
+  data: { labels: months.map(mLabel), datasets: [maSet(maA), { data: nA, backgroundColor: barColor, borderRadius: 2, barPercentage: .9, categoryPercentage: .9, order: 1 }] },
   options: {
     maintainAspectRatio: false,
     plugins: { legend: { display: false }, tooltip: { ...tip, callbacks: {
       title: it => { const mo = months[it[0].dataIndex]; return `${MS[mo.m]} ${mo.y}${mo.partial ? ` (по ${ad}-те)` : ''}`; },
-      label: c => ` ${c.raw} ${udar(c.raw)}`,
-      afterLabel: c => { const ids = months[c.dataIndex].ids; return ids.length ? ' ' + ids.map(id => byId[id].name.replace(/ \(.*/, '')).join(', ') : ''; },
+      label: c => isMA(c) ? ` середнє за 3 міс.: ${dec(c.raw)}` : ` ${c.raw} ${udar(c.raw)}`,
+      afterLabel: c => { if (isMA(c)) return ''; const ids = months[c.dataIndex].ids; return ids.length ? ' ' + ids.map(id => byId[id].name.replace(/ \(.*/, '')).join(', ') : ''; },
     } } },
     scales: {
       x: { grid: { display: false }, border: { color: '#273044' }, ticks: { autoSkip: false, maxRotation: 0, callback: tickCb } },
@@ -455,19 +467,27 @@ new Chart(document.getElementById('chA'), {
 });
 const peakM = months.reduce((a, b) => b.n > a.n ? b : a);
 const first10 = months.findIndex(mo => mo.n >= 5);
+// Тренд: останнє значення ковзного середнього проти значення трьома місяцями раніше
+function maTrend(ma, fmt) {
+  const i = ma.findLastIndex(v => v != null), j = i - 3;
+  if (i < 0 || j < 0 || ma[j] == null) return '';
+  const a = ma[j], b = ma[i], mo = months[i], mp = months[j];
+  const word = b > a * 1.1 ? 'зросло' : b < a * 0.9 ? 'знизилося' : 'майже не змінилося';
+  return ` Середнє за 3 місяці (біла лінія) ${word}: ${fmt(a)} на кінець ${MGEN[mp.m]} ${mp.y} → <b>${fmt(b)}</b> на кінець ${MGEN[mo.m]} ${mo.y}.`;
+}
 document.getElementById('explainA').innerHTML = `<span class="lbl">Людською мовою</span>
   Перші два роки війни удари по НПЗ були поодинокими (${yearCount[2022] + yearCount[2023]} за 2022–2023). Систематичною кампанія стала з 2024-го, а у 2026-му удари йдуть майже щодня.
-  Найбільше — <b>${peakM.n} ${udar(peakM.n)}</b> у ${MLOC[peakM.m]} ${peakM.y}. Блідий стовпчик — місяць ще не закінчився.`;
+  Найбільше — <b>${peakM.n} ${udar(peakM.n)}</b> у ${MLOC[peakM.m]} ${peakM.y}. Блідий стовпчик — місяць ще не закінчився.` + maTrend(maA, v => v % 1 ? `${dec(v)} удару на місяць` : `${v} ${udar(v)} на місяць`);
 
 new Chart(document.getElementById('chB'), {
   type: 'bar',
-  data: { labels: months.map(mLabel), datasets: [{ data: months.map(mo => +(mo.cap / TOTAL * 100).toFixed(1)), backgroundColor: barColor, borderRadius: 2, barPercentage: .9, categoryPercentage: .9 }] },
+  data: { labels: months.map(mLabel), datasets: [maSet(maB), { data: pB, backgroundColor: barColor, borderRadius: 2, barPercentage: .9, categoryPercentage: .9, order: 1 }] },
   options: {
     maintainAspectRatio: false,
     plugins: { legend: { display: false }, tooltip: { ...tip, callbacks: {
       title: it => { const mo = months[it[0].dataIndex]; return `${MS[mo.m]} ${mo.y}${mo.partial ? ` (по ${ad}-те)` : ''}`; },
-      label: c => ` ${dec(c.raw)}% переробки рф`,
-      afterLabel: c => ` ${months[c.dataIndex].ids.length} ${plural(months[c.dataIndex].ids.length, ['завод', 'заводи', 'заводів'])}`,
+      label: c => isMA(c) ? ` середнє за 3 міс.: ${dec(c.raw)}%` : ` ${dec(c.raw)}% переробки рф`,
+      afterLabel: c => isMA(c) ? '' : ` ${months[c.dataIndex].ids.length} ${plural(months[c.dataIndex].ids.length, ['завод', 'заводи', 'заводів'])}`,
     } } },
     scales: {
       x: { grid: { display: false }, border: { color: '#273044' }, ticks: { autoSkip: false, maxRotation: 0, callback: tickCb } },
@@ -481,7 +501,7 @@ const avg = (y) => { const ms = months.filter(mo => mo.y === y && !mo.partial); 
 const [avgA, avgB] = YEARS.filter(y => avg(y) != null).slice(-2);
 document.getElementById('explainB').innerHTML = `<span class="lbl">Людською мовою</span>
   Це не «скільки зупинено», а скільки переробки припадає на заводи, які за місяць хоча б раз отримали удар. У середньому за місяць ${avgA}-го — ${dec(avg(avgA), 0)}%, ${avgB}-го — <b>${dec(avg(avgB), 0)}%</b>.
-  Пік — у ${MLOC[peakB.m]} ${peakB.y}: під ударом були заводи з <b>${dec(peakB.cap / TOTAL * 100, 0)}%</b> усієї переробки рф.`;
+  Пік — у ${MLOC[peakB.m]} ${peakB.y}: під ударом були заводи з <b>${dec(peakB.cap / TOTAL * 100, 0)}%</b> усієї переробки рф.` + maTrend(maB, v => `${dec(v, 0)}%`);
 
 // ================= КАРТКИ ЗАВОДІВ =================
 const T0 = Date.UTC(2022, 1, 24), T1 = Date.UTC(ay, am - 1, ad);
@@ -490,6 +510,22 @@ function timeline(r) {
   const yt = YEARS.slice(1).map(y => { const xx = x(`${y}-01-01`); return `<line x1="${xx}" x2="${xx}" y1="3" y2="${H - 3}" stroke="#273044"/><text x="${xx + 3}" y="${H - 1}" font-size="8" fill="#6b7588" font-family="JetBrains Mono, monospace">${String(y).slice(2)}</text>`; }).join('');
   return `<svg class="tl" viewBox="0 0 ${W} ${H}" aria-label="${r.n} ${udar(r.n)} на часовій осі">${yt}<line x1="4" x2="${W - 4}" y1="${H / 2 - 2}" y2="${H / 2 - 2}" stroke="#1d2433"/>${
     r.hits.map(h => `<circle cx="${x(h.date).toFixed(1)}" cy="${H / 2 - 2}" r="3.2" fill="${COLOR[+h.date.slice(0, 4)]}" fill-opacity=".85"/>`).join('')}</svg>`;
+}
+// Тренд по заводу: удари за останні 3 місяці (≈91 доба до дати даних) проти 3 місяців перед тим
+const D91 = 91 * 864e5, tOf = d => Date.parse(d + 'T00:00:00Z');
+const trendOf = r => {
+  const now = r.hits.filter(h => T1 - tOf(h.date) < D91).length;
+  const before = r.hits.filter(h => { const a = T1 - tOf(h.date); return a >= D91 && a < 2 * D91; }).length;
+  return { now, before };
+};
+const fromTo = (a, b) => `${dateShort(new Date(a).toISOString().slice(0, 10))}–${dateShort(new Date(b).toISOString().slice(0, 10))}`;
+const W_NOW = fromTo(T1 - D91 + 864e5, T1), W_BEFORE = fromTo(T1 - 2 * D91 + 864e5, T1 - D91);
+function trendChip(r) {
+  const { now, before } = trendOf(r);
+  if (!now && !before) return '';
+  const cls = now > before ? 'up' : now < before ? 'down' : 'flat', arr = { up: '↑', down: '↓', flat: '→' }[cls];
+  const tip = `Останні 3 місяці (${W_NOW}): ${now} ${udar(now)}. Три місяці перед тим (${W_BEFORE}): ${before} ${udar(before)}.`;
+  return `<span class="trend ${cls}" title="${tip}">${arr} ${now} за 3 міс. <span style="opacity:.7">(було ${before})</span></span>`;
 }
 const PAGE = 9;
 let sortKey = 'cap', filterKey = 'all', shown = PAGE;
@@ -516,6 +552,7 @@ function rcard(r) {
     ${r.note ? `<div class="note">${esc(r.note)}</div>` : ''}
     ${r.n ? `${timeline(r)}
       <div class="rc-last"><span>Останній удар: <b>${dateShort(r.last)}</b></span><span>${r.byYear[CUR] ? `у ${CUR}: <b>${r.byYear[CUR]}</b>` : `перший: ${dateShort(r.first)}`}</span></div>
+      ${trendChip(r) ? `<div class="rc-last"><span>Тренд:</span>${trendChip(r)}</div>` : ''}
       <button class="more" type="button" aria-expanded="${isOpen}">${isOpen ? 'Сховати удари ▴' : `Усі удари й джерела (${r.n}) ▾`}</button>
       ${isOpen ? `<ul class="hits">${[...r.hits].reverse().map(s => `<li><span>${dateShort(s.date)}</span><span>${esc(s.note)} <a href="${esc(s.src)}" target="_blank" rel="noopener">джерело ↗</a></span></li>`).join('')}</ul>` : ''}`
     : `<div class="note">По заводу ще не було підтверджених влучань. ${r.dist > far.dist ? `Він на ${sp(Math.round((r.dist - far.dist) / 50) * 50)} км далі, ніж найдальший уражений (${esc(far.name)}).` : ''}</div>`}
