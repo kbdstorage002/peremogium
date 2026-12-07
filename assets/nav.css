@@ -8,13 +8,6 @@ body {
   background-attachment: fixed;
 }
 
-/* Зернистий шум на фоні сторінки (під картками): SVG-турбулентність, нерухома */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: .17;
-}
-
 /* Спільне меню розділів для всіх сторінок Перемогіуму.
    Підключається після стилів сторінки, тож має перевагу над ними. */
 
@@ -118,7 +111,7 @@ nav.tabs a.on {
   .stickybar-in { padding: 6px 12px; gap: 10px; }
   .stickybar-logo .word { display: none; }
   .stickybar-logo .mark { display: block; }
-  .stickybar-tabs a { font-size: 12.5px; padding: 7px 10px; }
+  .stickybar-tabs a { font-size: 12.5px; padding: 0 12px; min-height: 44px; display: flex; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) { .stickybar { transition: none; } }
 

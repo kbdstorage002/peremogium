@@ -38,7 +38,7 @@
     --border-2: #273044;
     --text: #e8ecf3;
     --text-2: #a9b2c3;
-    --muted: #6b7588;
+    --muted: #7d879b;
     --accent: #5ab0ff;
     --prev: #3987e5; --cur: #c98500;
     --good: #2fbf71;
@@ -91,6 +91,27 @@
   .today-head h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
   .today-head span { font: 12px var(--mono); color: var(--muted); }
   .today { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  /* Календар-стрічка: місяць в один рядок над картками */
+  .cal { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 18px; align-items: center; padding: 12px 16px; margin-bottom: 14px; }
+  .cal-side { display: flex; flex-direction: column; gap: 6px; }
+  .cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cal-nav button { width: 26px; height: 26px; padding: 0; border-radius: 7px; border: 1px solid var(--border-2); background: var(--panel); color: var(--text-2); font: 16px/1 Inter, sans-serif; cursor: pointer; }
+  .cal-nav button:hover:not(:disabled) { color: var(--text); border-color: #34405a; }
+  .cal-nav button:disabled { opacity: .3; cursor: default; }
+  .cal-title { font: 600 14px Inter, sans-serif; white-space: nowrap; }
+  .cal-note { font: 11px var(--mono); color: var(--muted); text-align: center; line-height: 1.4; }
+  .cal-days { position: relative; display: grid; gap: 3px; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .cal-days button, .cal-days .off { height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  .cal-days small { font: 10px var(--mono); color: var(--text-2); opacity: .75; }
+  .cal-days small.we { color: var(--warn); }
+  .cal-days b { font: 600 13px var(--mono); }
+  .cal-days button { border: 0; padding: 0; cursor: pointer; color: var(--text); background: color-mix(in srgb, var(--cur) var(--o), rgba(255,255,255,.04)); }
+  .cal-days button:hover { box-shadow: inset 0 0 0 1px var(--text-2); }
+  .cal-days button.last b { text-decoration: underline; text-underline-offset: 3px; }
+  .cal-days button.sel { box-shadow: 0 0 0 2px #fff; }
+  .cal-days .off { color: var(--muted); opacity: .35; }
+  .cal-back { border: 0; padding: 0; background: none; color: #8cbcf3; font: 500 12px Inter, sans-serif; cursor: pointer; }
+  .cal-back:hover { color: #b7d8fb; }
   .today .card { display: flex; flex-direction: column; gap: 10px; }
   .today .viz { height: 120px; }
   .today .num { font-size: 40px; }
@@ -120,13 +141,13 @@
   .card .num { color: color-mix(in srgb, var(--cur) 78%, #fff); }
   .viz { position: relative; height: 140px; }
   svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .axis { font: 10px var(--mono); fill: var(--muted); }
+  .axis { font: 11px var(--mono); fill: var(--muted); }
   .vlbl { font: 600 11px var(--mono); fill: var(--text-2); }
   .key { display: flex; gap: 14px; flex-wrap: wrap; font: 11px var(--mono); color: var(--muted); }
   .key i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 2px; }
 
   /* ---------- Цифра дня і «Чесно» ---------- */
-  .strip { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+  .strip { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
   .fact { display: flex; gap: 18px; align-items: center; border-color: rgba(201,133,0,.3); background: linear-gradient(120deg, rgba(201,133,0,.10), var(--panel) 60%); }
   .fact .num { color: color-mix(in srgb, var(--cur) 80%, #fff); white-space: nowrap; }
   .fact .line { flex: 1; color: var(--text); }
@@ -143,21 +164,17 @@
   .wipe { transform: scaleX(0); transform-origin: 0 0; transition: transform 1.8s cubic-bezier(.45,.05,.25,1); }
   .in .wipe { transform: scaleX(1); }
   .in .wipe.d2 { transition-delay: .35s; }
-  .bar { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.3,1.3,.5,1); transition-delay: calc(var(--i) * 60ms); }
+  .bar { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform .7s cubic-bezier(.3,1.3,.5,1); transition-delay: calc(var(--i) * 18ms); }
   .in .bar { transform: scaleY(1); }
-  .fadein { opacity: 0; transition: opacity .5s; transition-delay: calc(.8s + var(--i, 0) * 60ms); }
+  .fadein { opacity: 0; transition: opacity .5s; transition-delay: calc(.5s + var(--i, 0) * 18ms); }
   .in .fadein { opacity: 1; }
   .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; height: 100%; }
   .heat i { border-radius: 3px; background: var(--c); opacity: 0; transform: scale(.4); transition: opacity .4s, transform .4s; transition-delay: calc(var(--i) * 12ms); }
   .heat i.empty { background: rgba(255,255,255,.03); }
   .in .heat i { opacity: var(--o, 1); transform: scale(1); }
   .heat i.max { box-shadow: 0 0 0 1.5px #fff; }
-  .pulse { transform-box: fill-box; transform-origin: center; }
-  .in .pulse { animation: pulse 2.4s ease-out 1.6s infinite; }
-  @keyframes pulse { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .wipe, .bar, .fadein, .heat i { transition: none !important; }
-    .in .pulse { animation: none; }
+    .wipe, .bar, .fadein, .heat i, a.card { transition: none !important; }
   }
 
   @media (max-width: 1020px) {
@@ -166,9 +183,21 @@
   }
   @media (max-width: 860px) {
     .cards, .strip, .today { grid-template-columns: minmax(0, 1fr); }
+    /* Календар на телефоні: місяць зверху, дні — стрічкою, яку гортають пальцем (по 44 px на день) */
+    .cal { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; }
+    .cal-side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+    .cal-nav { gap: 6px; }
+    .cal-nav button { width: 44px; height: 44px; font-size: 20px; }
+    .cal-title { min-width: 118px; text-align: center; }
+    .cal-note { text-align: right; flex: 1 1 120px; }
+    .cal-back { min-height: 44px; }
+    .cal-days { grid-template-columns: repeat(var(--n), 44px); overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; scroll-snap-type: x proximity; }
+    .cal-days::-webkit-scrollbar { display: none; }
+    .cal-days > * { scroll-snap-align: end; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 16px; }
+    .btn { min-height: 44px; min-width: 44px; }
     .fact { flex-wrap: wrap; }
     .num { font-size: 28px; }
   }
@@ -197,12 +226,13 @@
 </header>
 
 <div class="today-head"><h2>Перемогіум за добу</h2><span id="todayAsOf"></span></div>
+<div class="panel cal" id="cal"></div>
 <div class="today" id="today"></div>
-<div class="cards" id="cards"></div>
 <div class="strip">
   <div class="panel fact" id="fact"></div>
   <a class="panel honest" id="honest" href="year.html"></a>
 </div>
+<div class="cards" id="cards"></div>
 <footer id="footer"></footer>
 </div>
 
@@ -210,7 +240,7 @@
 (() => {
 const D = window.PEREMOGIUM_DATA, NPZ = window.NPZ_DATA, YRS = window.PEREMOGIUM_YEARS;
 if (!D) {
-  document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div class="err">Не вдалося завантажити дані (data/data.js). Запустіть <code>npm run update</code>.</div>');
+  document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div class="err">Дані тимчасово недоступні. Спробуйте оновити сторінку за хвилину.</div>');
   return;
 }
 
@@ -333,42 +363,60 @@ const signedBars = (vals, { color, hl = vals.length - 1, avgLine, ghost, labels 
   if (avgLine != null) out += `<line x1="0" x2="${W}" y1="${y(avgLine).toFixed(1)}" y2="${y(avgLine).toFixed(1)}" stroke="var(--text-2)" stroke-dasharray="3 3" stroke-opacity=".6"/>`;
   return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${out}</svg>`;
 };
-const todayCard = ({ href, tag, num, unit, delta, viz, line, key = '' }) => `
-  <${href ? `a href="${href}"` : 'div'} class="panel card">
+const todayCard = ({ href, tag, num, unit, delta, viz, line, key = '', cls = '' }) => `
+  <${href ? `a href="${href}"` : 'div'} class="panel card ${cls}">
     <div class="card-top"><span class="tag">${tag}</span>${href ? '<span class="go">Детальніше →</span>' : ''}</div>
     <div class="card-num"><div class="num">${num}<small>${unit}</small></div>${delta}</div>
     <div class="viz">${viz}</div>${key}
     <p class="line">${line}</p>
   </${href ? 'a' : 'div'}>`;
 
-// а) Втрати рф за останню добу — проти того самого дня торік (і 30 днів проти тих самих днів торік)
-const lossVals = daily.map(x => x.v), last30 = daily.slice(-30), d30 = last30.map(x => x.v), lossAvg = avg(d30);
+// Перші дві картки малюються за вибраною в календарі добою (за замовчуванням — остання).
+// Усе рахуємо так, ніби вибрана доба — остання відома: ряди обрізаємо по неї, рік — рік цієї доби.
+// а) Втрати рф за добу — проти того самого дня торік (і 30 днів проти тих самих днів торік)
+const lossVals = daily.map(x => x.v);
+const lossIdx = new Map(daily.map((x, i) => [x.d, i]));
 const lyOf = d => `${+d.slice(0, 4) - 1}${d.slice(4)}`;
-const lyD = lyOf(last.d), lyV = dayVal.get(lyD), ly30 = last30.map(x => dayVal.get(lyOf(x.d)) ?? null);
 const cmpTxt = (cur, base) => cur >= base ? more(cur / base) : base / cur >= 1.95 ? `у ${dec(base / cur)} раза менше` : `на ${Math.round((1 - cur / base) * 100)}% менше`;
-const lossPlaque = lyV ? { good: last.v >= lyV, text: `${cmpTxt(last.v, lyV)}, ніж ${dm(lyD)} ${PREV}` }
-  : { good: last.v >= avgPerDay(PREV), text: `${cmpTxt(last.v, avgPerDay(PREV))} за середню добу ${PREV}-го` };
-const s30 = sum(d30), sLy30 = sum(ly30.filter(v => v != null));
-const hiN = streak(lossVals, (a, b) => a > b);
-const pm = milestone(D.personnel.totalSinceInvasion, last.v, lossAvg, 10000);
-const lossLine = (hiN >= 3 ? `<b>Найбільше за ${days(hiN)}.</b> ` : '')
-  + (sLy30 ? `За 30 днів — <b>${cmpTxt(s30, sLy30)}</b>, ніж за ті самі дні ${PREV}-го. ` : '')
-  + (pm.crossed ? `Загалом <b>перейшли позначку ${sp(pm.crossed)}</b> 🎉` : `До ${sp(pm.next)} загалом — ще ${sp(pm.left)}.`);
-const cardLoss = todayCard({ href: 'calendar.html', tag: `Втрати рф · ${dm(last.d)}`,
-  num: sp(last.v), unit: 'свинособак', delta: plaque(lossPlaque),
-  key: `<div class="eq-key"><span><i style="background:${C_CUR}"></i>${CUR}</span><span><i style="height:2px;background:${C_PREV}"></i>ті самі дні ${PREV}-го</span></div>`,
-  viz: signedBars(d30, { color: C_CUR, ghost: ly30, labels: last30.map((x, i, a) => i === 0 || i === a.length - 1 ? ddmm(x.d) : '') }),
-  line: lossLine });
+// 🥇🥈🥉 над трьома найбільшими стовпчиками (за рівності — раніший день)
+const medals = vals => {
+  const out = vals.map(() => null);
+  vals.map((v, i) => [v, i]).filter(([v]) => v > 0).sort((a, b) => b[0] - a[0]).slice(0, 3)
+    .forEach(([, i], k) => { out[i] = `<tspan font-size="14">${['🥇', '🥈', '🥉'][k]}</tspan>`; });
+  return out;
+};
+const lossCard = day => {
+  const i = lossIdx.get(day), cur = daily[i], Y = +day.slice(0, 4), P = Y - 1;
+  const win = daily.slice(Math.max(0, i - 29), i + 1), dW = win.map(x => x.v), lossAvg = avg(dW);
+  const lyD = lyOf(day), lyV = dayVal.get(lyD), lyW = win.map(x => dayVal.get(lyOf(x.d)) ?? null);
+  const lossPlaque = lyV ? { good: cur.v >= lyV, text: `${cmpTxt(cur.v, lyV)}, ніж ${dm(lyD)} ${P}` }
+    : { good: cur.v >= avgPerDay(P), text: `${cmpTxt(cur.v, avgPerDay(P))} за середню добу ${P}-го` };
+  const sW = sum(dW), sLyW = sum(lyW.filter(v => v != null));
+  const hiN = streak(lossVals.slice(0, i + 1), (a, b) => a > b);
+  const totalThen = D.personnel.totalSinceInvasion - sum(lossVals.slice(i + 1));
+  const pm = milestone(totalThen, cur.v, lossAvg, 10000);
+  const lossLine = (hiN >= 3 ? `<b>Найбільше за ${days(hiN)}.</b> ` : '')
+    + (sLyW ? `За 30 днів — <b>${cmpTxt(sW, sLyW)}</b>, ніж за ті самі дні ${P}-го. ` : '')
+    + (pm.crossed ? `Загалом <b>перейшли позначку ${sp(pm.crossed)}</b> 🎉` : `До ${sp(pm.next)} загалом — ще ${sp(pm.left)}.`);
+  return todayCard({ href: 'calendar.html', cls: 'by-day', tag: `Втрати рф · ${dm(day)}`,
+    num: sp(cur.v), unit: 'свинособак', delta: plaque(lossPlaque),
+    key: `<div class="eq-key"><span><i style="background:${C_CUR}"></i>${Y}</span><span><i style="height:2px;background:${C_PREV}"></i>ті самі дні ${P}-го</span></div>`,
+    viz: signedBars(dW, { color: C_CUR, ghost: lyW, top: medals(dW), labels: win.map((x, k, a) => k === 0 || k === a.length - 1 ? ddmm(x.d) : '') }),
+    line: lossLine });
+};
 
 // б) Техніка рф за останню добу. Велика цифра — категорія, яка найбільше перевищила своє середнє.
 const EQ = D.equipment;
 const EQ_ROWS = [['uav_systems', 'БпЛА', 'БпЛА'], ['vehicles_fuel_tanks', 'Автотехніка', 'одиниць автотехніки'], ['artillery_systems', 'Артсистеми', 'артсистем'],
   ['armoured_fighting_vehicles', 'ББМ', 'ББМ'], ['tanks', 'Танки', 'танків']];
 const EQ_EXTRA = [['mlrs', 'РСЗВ', 'РСЗВ'], ['aa_warfare_systems', 'ППО', 'засобів ППО']];
-let cardEq = '';
-if (EQ?.uav_systems?.length > 2) {
-  const eqDay = iso(Date.parse(EQ.start + 'T00:00:00Z') + (EQ.uav_systems.length - 1) * 864e5);
-  const st = ([k, name, gen]) => { const a = EQ[k], av = avg(a.slice(-30)); return { k, name, gen, a, v: a.at(-1), y: a.at(-2), av, m: Math.max(...a.slice(-30), 1), r: av >= 3 ? a.at(-1) / av : 0 }; };
+const HAS_EQ = EQ?.uav_systems?.length > 2;
+const t0eq = HAS_EQ ? Date.parse(EQ.start + 'T00:00:00Z') : 0, idxOf = d => Math.round((Date.parse(d + 'T00:00:00Z') - t0eq) / 864e5);
+const eqCard = eqDay => {
+  const eIdx = HAS_EQ ? idxOf(eqDay) : -1;
+  if (eIdx < 2 || eIdx >= EQ.uav_systems.length) return '';
+  const Y = +eqDay.slice(0, 4), P = Y - 1;
+  const st = ([k, name, gen]) => { const a = EQ[k].slice(0, eIdx + 1), av = avg(a.slice(-30)); return { k, name, gen, a, v: a.at(-1), y: a.at(-2), av, m: Math.max(...a.slice(-30), 1), r: av >= 3 ? a.at(-1) / av : 0 }; };
   const S = EQ_ROWS.map(st);
   const top = S.reduce((b, s) => s.r > b.r ? s : b, { r: 1 });
   const head = top.k ? top : S[0];
@@ -383,40 +431,56 @@ if (EQ?.uav_systems?.length > 2) {
   // Підпис. Свято, якщо воно є (щойно перейдена кругла позначка або рекорд року).
   // Інакше — один із добрих фактів; щодня інший (по черзі за номером дня), щоб підпис не повторювався.
   const ALL = [...S, ...EQ_EXTRA.filter(([k]) => EQ[k]).map(st)];
-  const t0eq = Date.parse(EQ.start + 'T00:00:00Z'), idxOf = d => Math.round((Date.parse(d + 'T00:00:00Z') - t0eq) / 864e5);
-  const nEq = EQ.uav_systems.length, curFrom = idxOf(`${CUR}-01-01`), prevFrom = Math.max(0, idxOf(`${PREV}-01-01`)), lyIdx = idxOf(lyOf(eqDay));
+  const nEq = eIdx + 1, curFrom = idxOf(`${Y}-01-01`), prevFrom = idxOf(`${P}-01-01`), lyIdx = idxOf(lyOf(eqDay));
   const best = (arr, key) => arr.filter(Boolean).sort((a, b) => b[key] - a[key])[0];
+  const totalOf = k => EQ.totals[k] - sum(EQ[k].slice(eIdx + 1));        // накопичено на кінець вибраної доби
   const ms = ALL.filter(s => EQ.totals?.[s.k])
-    .map(s => ({ ...s, ...milestone(EQ.totals[s.k], s.v, s.av, 10 ** Math.max(1, Math.floor(Math.log10(EQ.totals[s.k])) - 1)) }));
+    .map(s => ({ ...s, ...milestone(totalOf(s.k), s.v, s.av, 10 ** Math.max(1, Math.floor(Math.log10(totalOf(s.k))) - 1)) }));
   const msHit = ms.find(x => x.crossed), msNext = [...ms].sort((a, b) => a.days - b.days)[0];
   const daysInYear = nEq - 1 - curFrom;
   const streaks = ALL.filter(s => s.av >= 1 && s.v > 0).map(s => ({ ...s, n: streak(s.a, (a, b) => a > b) }));
   const record = daysInYear >= 14 && best(streaks.filter(s => s.n >= daysInYear), 'av');
   const longest = best(streaks.filter(s => s.n >= 7), 'n');
   const week = best(ALL.map(s => { const w1 = sum(s.a.slice(-7)), w0 = sum(s.a.slice(-14, -7)); return w0 > 0 && w1 >= 5 && w1 / w0 >= 1.15 && { ...s, w1, r: w1 / w0 }; }), 'r');
-  const ytd = curFrom > 0 && isFinite(lyIdx) && best(S.map(s => { const c = sum(s.a.slice(curFrom)), l = sum(s.a.slice(prevFrom, lyIdx + 1)); return l > 0 && c / l >= 1.1 && { ...s, c, r: c / l }; }), 'r');
+  const ytd = curFrom > 0 && prevFrom >= 0 && isFinite(lyIdx) && best(S.map(s => { const c = sum(s.a.slice(curFrom)), l = sum(s.a.slice(prevFrom, lyIdx + 1)); return l > 0 && c / l >= 1.1 && { ...s, c, r: c / l }; }), 'r');
   const soonMs = msNext && !msNext.crossed && msNext.days <= 1.5 && msNext;
   const good = [
     longest && `${longest.name}: <b>${sp(longest.v)}</b> за добу — найбільше за ${days(longest.n)}.`,
     week && `${week.name} за тиждень: <b>${sp(week.w1)}</b> — ${more(week.r)}, ніж тижнем раніше.`,
     soonMs && `🎯 До <b>${sp(soonMs.next)}</b> знищених ${soonMs.gen} — лише ${sp(soonMs.left)}. Схоже, вже завтра.`,
-    ytd && `${ytd.name} з 1 січня: <b>${sp(ytd.c)}</b> — ${more(ytd.r)}, ніж за той самий період ${PREV}-го.`,
+    ytd && `${ytd.name} з 1 січня: <b>${sp(ytd.c)}</b> — ${more(ytd.r)}, ніж за той самий період ${P}-го.`,
   ].filter(Boolean);
   const eqLine = msHit ? `🎉 Знищено вже <b>понад ${sp(msHit.crossed)} ${msHit.gen}</b> — цю позначку перейшли за останню добу.`
-    : record ? `🏆 ${record.name}: <b>${sp(record.v)} за добу — рекорд ${CUR} року</b>.`
+    : record ? `🏆 ${record.name}: <b>${sp(record.v)} за добу — рекорд ${Y} року</b>.`
     : good.length ? good[Math.floor(Date.parse(eqDay) / 864e5) % good.length]
     : msNext && isFinite(msNext.days) ? `До <b>${sp(msNext.next)}</b> знищених ${msNext.gen} — ще ${sp(msNext.left)}, ${soon(msNext.days)}.`
     : `Цифри Генштабу ЗСУ; праворуч — різниця з попередньою добою.`;
-  cardEq = todayCard({ tag: `Техніка рф · ${dm(eqDay)}`,
+  return todayCard({ cls: 'by-day', tag: `Техніка рф · ${dm(eqDay)}`,
     num: sp(head.v), unit: head.name, delta: plaque(eqPlaque),
     viz: `<div class="eq">${rows}</div>`,
     key: `<div class="eq-key"><span><i style="background:${C_CUR}"></i>ця доба</span><span><i style="box-shadow:inset 0 0 0 1px ${C_CUR}"></i>попередня</span><span><i style="width:2px;background:var(--text-2)"></i>середнє за 30 днів</span></div>`,
     line: eqLine });
-}
+};
 
 // в) Ціна 1 км² за останні 4 тижні: втрати рф за ці дні ÷ захоплене за ними (DeepState). Щодня вікно зсувається.
 // Рахуємо так само, як ціну по роках нижче (звільнене не віднімаємо), тож їх можна порівнювати.
 const L4 = D.territory.last4w;
+// Підпис щодня інший (по черзі за номером доби): лише правдиві факти на нашу користь, решта не потрапляє в набір.
+const priceLine = (lossW, price4) => {
+  const nD = Math.round((Date.parse(L4.to) - Date.parse(L4.from)) / 864e5) || 28, perDay = L4.gained / nD;
+  const gPrev = sum(D.territory.gained?.[PREV] || []), gPrevDay = gPrev / (sum(DAYS(PREV).slice(0, (D.territory.gained?.[PREV] || []).length)) || 1);
+  const LW = D.territory.lastWeek, lossLW = LW && sum(daily.filter(x => x.d > LW.from && x.d <= LW.to).map(x => x.v)), priceLW = LW?.gained > 0 ? lossLW / LW.gained : 0;
+  const top = warYears.filter(r => r.yr < CUR).sort((a, b) => b.price - a.price)[0];
+  const lines = [
+    `За 4 тижні рф поклала <b>${sp(lossW)}</b> свинособак заради ${dec(L4.gained)} км².`,
+    `Щодоби рф втрачала в середньому <b>${sp(lossW / nD)}</b> свинособак, а просувалась лише на ${dec(perDay)} км².`,
+    gPrevDay > 0 && perDay < gPrevDay && `Темп — ${dec(perDay)} км² на добу: <b>${less(perDay, gPrevDay)}</b>, ніж у середньому в ${PREV}-му.`,
+    L4.liberated >= 1 && `За ці 4 тижні сили оборони ще й звільнили <b>${dec(L4.liberated)} км²</b>.`,
+    priceLW > price4 && `Останній тиждень ще дорожчий: <b>${sp(priceLW)}</b> свинособак за км².`,
+    top && price4 > top.price && `Дорожче за середню ціну <b>кожного</b> року війни — навіть ${top.yr}-го (${sp(top.price)}).`,
+  ].filter(Boolean);
+  return lines[Math.floor(Date.parse(last.d) / 864e5) % lines.length];
+};
 let cardPrice = '';
 if (L4?.gained > 0) {
   const lossW = sum(daily.filter(x => x.d > L4.from && x.d <= L4.to).map(x => x.v)), price4 = lossW / L4.gained;
@@ -429,15 +493,66 @@ if (L4?.gained > 0) {
     num: sp(price4), unit: 'свинособак за км²', delta: plaque(pricePlaque),
     viz: `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars(rows.map(r => r.v), { colors: i => rows[i].c, labels: rows.map(r => r.l), top: rows.map(r => sp(r.v)), pad: 6, hl: rows.length - 1 })}</svg>`,
     key: `<div class="eq-key"><span>втрати (убиті й поранені) ÷ захоплене, по роках так само · * ${CUR} з 1 січня</span></div>`,
-    line: `За 4 тижні рф поклала <b>${sp(lossW)}</b> свинособак заради ${dec(L4.gained)} км².` });
+    line: priceLine(lossW, price4) });
 }
-document.getElementById('today').innerHTML = cardLoss + cardEq + cardPrice;
+// Календар-стрічка над картками: клік по дню — перші дві картки показують цю добу. Ціна км² завжди за останні 4 тижні.
+// Доступні дні — з початку ряду техніки (1 січня минулого року) до останньої доби.
+const MNOM = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+const calFrom = HAS_EQ ? EQ.start : daily[0].d, calTo = last.d;
+let sel = last.d, calM = last.d.slice(0, 7);                         // вибрана доба і показаний місяць (РРРР-ММ)
+const ym = (m, k) => iso(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 1 + k, 1)).slice(0, 7);
+const WD = ['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+const calEl = document.getElementById('cal');
+const renderCal = () => {
+  const y = +calM.slice(0, 4), m = +calM.slice(5, 7) - 1, n = dim(y, m);
+  const ds = Array.from({ length: n }, (_, k) => `${calM}-${String(k + 1).padStart(2, '0')}`);
+  const vs = ds.map(d => d >= calFrom && d <= calTo ? dayVal.get(d) : null), ok = vs.filter(v => v != null);
+  const lo = Math.min(...ok), hi = Math.max(...ok);
+  const cells = ds.map((d, k) => {
+    const w = new Date(d + 'T00:00:00Z').getUTCDay(), lbl = `<small${w % 6 ? '' : ' class="we"'}>${WD[w]}</small><b>${k + 1}</b>`;
+    return vs[k] == null ? `<span class="off">${lbl}</span>`
+      : `<button type="button" data-d="${d}" class="${d === sel ? 'sel' : ''}${d === calTo ? ' last' : ''}" style="--o:${Math.round(12 + 58 * (vs[k] - lo) / (hi - lo || 1))}%"
+          title="${dm(d)}: ${sp(vs[k])}" aria-label="${dm(d)} ${y}: ${sp(vs[k])} свинособак" aria-pressed="${d === sel}">${lbl}</button>`;
+  }).join('');
+  calEl.innerHTML = `<div class="cal-side">
+      <div class="cal-nav"><button type="button" data-m="-1" aria-label="Попередній місяць"${ym(calM, -1) < calFrom.slice(0, 7) ? ' disabled' : ''}>‹</button>
+        <span class="cal-title">${MNOM[m]} ${y}</span>
+        <button type="button" data-m="1" aria-label="Наступний місяць"${ym(calM, 1) > calTo.slice(0, 7) ? ' disabled' : ''}>›</button></div>
+      <div class="cal-note">${sel === calTo ? 'Оберіть день — картки покажуть його цифри' : `<button type="button" class="cal-back">← До останньої доби</button>`}</div>
+    </div>
+    <div class="cal-days" style="--n:${n}">${cells}</div>`;
+  // На телефоні дні — стрічка з прокруткою: показуємо вибраний день (або останній доступний) біля правого краю
+  const strip = calEl.querySelector('.cal-days');
+  const t = strip.querySelector('.sel') || [...strip.querySelectorAll('button')].at(-1);
+  if (t && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = t.offsetLeft + t.offsetWidth - strip.clientWidth + 8;
+};
+
+const todayEl = document.getElementById('today');
+todayEl.innerHTML = lossCard(sel) + eqCard(sel) + cardPrice;
+renderCal();
+// Перемальовуємо лише картки втрат і техніки та сам календар
+const selectDay = d => {
+  sel = d; calM = d.slice(0, 7);
+  const old = todayEl.querySelectorAll('.by-day');
+  const tmp = document.createElement('div'); tmp.innerHTML = lossCard(sel) + eqCard(sel);
+  const fresh = [...tmp.children];
+  old.forEach(el => el.remove());
+  todayEl.prepend(...fresh);
+  renderCal();
+  void todayEl.offsetWidth; fresh.forEach(el => el.classList.add('in'));   // анімація стовпчиків заново
+};
+calEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.d) selectDay(b.dataset.d);
+  else if (b.dataset.m) { calM = ym(calM, +b.dataset.m); renderCal(); }
+  else if (b.classList.contains('cal-back')) selectDay(calTo);
+});
 document.getElementById('todayAsOf').textContent = `Генштаб ЗСУ на ${dm(D.personnel.asOf)} · DeepState на ${dm(D.territory.asOf)}`;
 
 // ================= 2. ЧОТИРИ КАРТКИ-РОЗДІЛИ =================
 const card = ({ href, tag, num, unit, badge, good = true, tone, viz, key = '', line }) => `
   <a class="panel card" href="${href}">
-    <div class="card-top"><span class="tag">${tag}</span><span class="go">Подивитись детальніше →</span></div>
+    <div class="card-top"><span class="tag">${tag}</span><span class="go">Детальніше →</span></div>
     <div class="card-num"><div class="num"><span class="count" data-to="${num.n}" data-d="${num.d || 0}">${num.d ? dec(num.n, num.d) : sp(num.n)}</span><small>${unit}</small></div>${badge ? `<span class="badge ${tone || (good ? '' : 'bad')}">${badge}</span>` : ''}</div>
     <div class="viz">${viz}</div>
     ${key}
@@ -457,7 +572,7 @@ const keyOil = `<div class="key"><span>трлн ₽ на місяць, у сер
 // б) Календар: остання доба проти попередньої
 const prevDay = daily.at(-2)?.v, dayUp = last.v >= prevDay;
 const dayPct = prevDay ? Math.round(Math.abs(pct(prevDay, last.v))) : 0;
-const dayBadge = prevDay ? `на ${dayPct}% ${dayUp ? 'більше' : 'менше'}, ніж учора` : '';
+const dayBadge = prevDay ? `доба: на ${dayPct}% ${dayUp ? 'більше' : 'менше'}, ніж учора` : '';
 // Календар: останні 10 тижнів по днях
 const WEEKS = 10, lastT = Date.parse(last.d + 'T00:00:00Z');
 const startT = lastT - (((new Date(lastT).getUTCDay() + 6) % 7) + (WEEKS - 1) * 7) * 864e5;
@@ -538,7 +653,7 @@ const renderFact = () => {
 renderFact();
 
 // ================= 4. ЧЕСНО =================
-document.getElementById('honest').innerHTML = `<span class="tag">⚠ Чесно</span>
+document.getElementById('honest').innerHTML = `<div class="card-top"><span class="tag">⚠ Чесно</span><span class="go">Детальніше →</span></div>
   <p class="line">Росія все одно просувається: <b>${sp(t26)} км²</b> з початку ${CUR}-го. Повільніше, але це більше за площу Києва.</p>`;
 
 document.getElementById('footer').textContent =
