@@ -136,6 +136,8 @@
 <link rel="stylesheet" href="assets/nav.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
+<script src="assets/blocks.js"></script>
+<link rel="stylesheet" href="assets/blocks.css">
 </head>
 <body>
 <div class="wrap">
@@ -171,17 +173,18 @@
     <div><div class="eyebrow">Секція 02 • Динаміка</div><h2>Як змінювалося з 2022 року</h2></div>
   </div>
   <div class="charts">
-    <div class="panel">
-      <div class="ch-title">Графік А: Скільки української землі окуповано</div>
-      <div class="ch-sub">Загальна площа під окупацією, разом із Кримом і ОРДЛО, тис. км² (карта DeepState)</div>
+    <div class="panel blk">
+      <h3 id="hA"></h3>
+      <div class="ch-sub">Окупована площа разом із Кримом і ОРДЛО, тис. км² · карта DeepState</div>
       <div class="chart-box"><canvas id="chA"></canvas></div>
-      <div class="explain" id="explainA"></div>
+      <p class="say" id="sayA"></p>
+      <div id="moreA"></div>
     </div>
-    <div class="panel">
-      <div class="ch-title">Графік Б: Скільки військових втрачає росія за добу</div>
-      <div class="ch-sub">Убиті та поранені, у середньому за добу в кожному місяці, осіб (Генштаб ЗСУ)</div>
-      <div class="chart-box"><canvas id="chB"></canvas></div>
-      <div class="explain" id="explainB"></div>
+    <div class="panel blk">
+      <h3 id="hB"></h3>
+      <div class="ch-sub">Убиті й поранені рф, у середньому за добу, по місяцях · Генштаб ЗСУ</div>
+      <div class="grow" id="lossHeat"></div>
+      <p class="say" id="sayB"></p>
     </div>
   </div>
 </section>
@@ -203,7 +206,7 @@
 
 <section class="sources">
   <div class="sec-head"><div><div class="eyebrow">Секція 05 • Джерела</div><h2>Звідки цифри</h2></div></div>
-  <div class="panel"><ol id="sources"></ol></div>
+  <div class="panel" id="sourcesBox"></div>
 </section>
 
 <footer id="footer"></footer>
@@ -417,37 +420,24 @@ new Chart(document.getElementById('chA'), {
   },
 });
 const peakA = ptsA.reduce((a, b) => b.a > a.a ? b : a), lowA = ptsA.reduce((a, b) => b.a < a.a ? b : a);
-document.getElementById('explainA').innerHTML = `<span class="lbl">Людською мовою</span>
-  Найбільше окупації було ${labelA(peakA)} — ${sp(peakA.a)} км². Після звільнень (Харківщина, Херсон, контрнаступ 2023-го) площа впала до мінімуму — ${sp(lowA.a)} км² (${labelA(lowA)}).
-  Відтоді росія повернула ${sp(D.territory.occupiedNow - lowA.a)} км² — це <b>${dec((D.territory.occupiedNow - lowA.a) / (peakA.a - lowA.a) * 100, 0)}% звільненого</b>.
-  За ${CUR} рік — лише ${sp(C.t)} км².`;
+const backPct = (D.territory.occupiedNow - lowA.a) / (peakA.a - lowA.a) * 100;
+document.getElementById('hA').textContent = `Росія повернула ${dec(backPct, 0)}% звільненого`;
+document.getElementById('sayA').innerHTML = `Після звільнень 2022–2023-го окупація впала до ${sp(lowA.a)} км². За ${CUR} рік окупована площа зросла лише на <b>${sp(C.t)} км²</b>.`;
+document.getElementById('moreA').innerHTML = PB.more(`<p>Найбільше окупації було ${labelA(peakA)} — ${sp(peakA.a)} км²; мінімум — ${labelA(lowA)}, ${sp(lowA.a)} км². Відтоді росія повернула ${sp(D.territory.occupiedNow - lowA.a)} км².</p>`);
 
 // B. Втрати за добу по місяцях, лінія на кожен рік
-new Chart(document.getElementById('chB'), {
-  type: 'line',
-  data: { labels: MS, datasets: YEARS.map(y => ({
-    label: String(y), data: Y[y].pm.map((v, m) => v == null ? null : +(v / Y[y].pdays[m]).toFixed(0)),
-    borderColor: y === CUR ? COLOR[y] : fade(COLOR[y], .7), backgroundColor: COLOR[y],
-    borderWidth: y === CUR ? 3 : 1.8, pointRadius: y === CUR ? 3.5 : 0, pointHoverRadius: 5, tension: .3, spanGaps: false,
-    order: y === CUR ? 0 : 1,
-  })) },
-  options: {
-    maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-    plugins: { legend: { position: 'top', align: 'start', labels: { color: css('--text-2'), usePointStyle: true, pointStyle: 'line', boxWidth: 18 } },
-      tooltip: { ...tip, callbacks: { label: c => c.raw == null ? null : ` ${c.dataset.label}: ${sp(c.raw)} осіб/добу` } } },
-    scales: {
-      x: { grid: { display: false }, border: { color: '#273044' } },
-      y: { grid: { color: gridC }, border: { display: false }, beginAtZero: true, ticks: { maxTicksLimit: 6 } },
-    },
-  },
-});
 // найважчий місяць для рф за всю війну (в середньому за добу)
 let worst = null;
 for (const y of YEARS) Y[y].pm.forEach((v, m) => { if (v == null || !Y[y].pdays[m]) return; const r = v / Y[y].pdays[m]; if (!worst || r > worst.r) worst = { y, m, r }; });
 const MLOC = ['січні','лютому','березні','квітні','травні','червні','липні','серпні','вересні','жовтні','листопаді','грудні'];
-document.getElementById('explainB').innerHTML = `<span class="lbl">Людською мовою</span>` +
-  (persRank === 1 ? `Лінія ${CUR} року — <b>найвища за всю війну</b>. ` : '') +
-  `Найважчий місяць для рф — у ${MLOC[worst.m]} ${worst.y}${worst.y === CUR && HAS_P && worst.m === NF ? ' (місяць ще триває)' : ''}: <b>${sp(worst.r)} осіб на добу</b>. У 2022-му в середньому було ${sp(Y[2022].pr)}.`;
+const cellsB = {}; let lMax = 0;
+for (const y of YEARS) Y[y].pm.forEach((v, m) => { if (v == null || !Y[y].pdays[m]) return; const r = v / Y[y].pdays[m]; cellsB[`${y}-${String(m + 1).padStart(2, '0')}`] = r; lMax = Math.max(lMax, r); });
+const lossColor = v => { const t = Math.min(1, v / lMax), a = [52, 40, 58], z = [255, 31, 61];
+  return `rgb(${a.map((x, i) => Math.round(x + (z[i] - x) * t ** 1.3))})`; };
+document.getElementById('hB').textContent = persRank === 1 ? `${CUR}-й — найкривавіший для рф рік` : `${CUR}-й — ${persRank}-й за втратами рф рік`;
+document.getElementById('lossHeat').innerHTML = PB.heat(cellsB, { years: YEARS, color: lossColor, fmt: v => v >= 1000 ? dec(v / 1000, 1) + 'k' : String(Math.round(v)), ink: v => v / lMax > .6 ? 'rgba(8,10,15,.88)' : '#e8ecf3' })
+  + `<div class="heat-key"><span>менше</span><span class="ramp" style="background:linear-gradient(90deg,${lossColor(lMax * .15)},${lossColor(lMax * .6)},${lossColor(lMax)})"></span><span>${sp(lMax)} на добу</span></div>`;
+document.getElementById('sayB').innerHTML = `Найважче рф було у ${MLOC[worst.m]} ${worst.y}${worst.y === CUR && HAS_P && worst.m === NF ? ' (ще триває)' : ''}: <b>${sp(worst.r)} на добу</b>. У 2022-му в середньому було ${sp(Y[2022].pr)}.`;
 
 // ================= ТАБЛИЦЯ =================
 const MSL = m => MS[m].toLowerCase();
@@ -471,17 +461,17 @@ document.getElementById('tbl').innerHTML = tb;
 // ================= ВАЖЛИВО ЗНАТИ =================
 const note = (tag, ttl, text) => `<div class="panel"><div class="h-tag">⚠ ${tag}</div><h3>${ttl}</h3><p>${text}</p></div>`;
 document.getElementById('notes').innerHTML = [
-  note('2022 рік', 'Територія — лише з травня', `Архів карти DeepState починається у квітні 2022. Перші тижні вторгнення, коли росія захопила найбільше, у підрахунок не потрапили. Зате видно звільнення Харківщини й Херсона. Карта 2022 року була менш детальною, тож «захоплене» тих місяців — приблизне.`),
-  note('Звільнення', '2022 і 2023 — у плюс для України', `У ці роки Україна звільнила більше, ніж росія захопила, тому «темп наступу» для них не рахуємо. «Ціна км²» рахується від того, що рф захопила, — звільнене не віднімаємо.`),
-  note('Дані', 'Неповний ' + CUR + ' рік', `${CUR} ще триває, тому всі порівняння — в середньому за добу. Втрати рф — оцінка Генштабу ЗСУ; методика однакова для всіх років.`),
+  note('2022 рік', 'Територія — лише з травня', `Архів DeepState починається у квітні 2022, тож перші тижні вторгнення не враховано, а «захоплене» 2022-го — приблизне.`),
+  note('Звільнення', '2022 і 2023 — у плюс для України', `Україна звільнила більше, ніж росія захопила, тому «темп наступу» для них не рахуємо. «Ціна км²» — від захопленого, звільнене не віднімаємо.`),
+  note('Дані', 'Неповний ' + CUR + ' рік', `Тому порівнюємо в середньому за добу. Втрати — оцінка Генштабу ЗСУ, методика однакова для всіх років.`),
 ].join('');
 
 // ================= ДЖЕРЕЛА =================
 const og = D.oilGasYears?.sources || [];
-document.getElementById('sources').innerHTML = `
+document.getElementById('sourcesBox').innerHTML = PB.more(`<ol>
   <li><b>Втрати рф</b> — щоденні зведення <a href="https://www.facebook.com/GeneralStaff.ua" target="_blank" rel="noopener">Генштабу ЗСУ</a>, архів <a href="https://russianwarship.rip/" target="_blank" rel="noopener">russianwarship.rip</a>, з 24 лютого 2022 до ${dateUA(D.personnel.asOf)}.</li>
   <li><b>Територія</b> — знімки карти <a href="https://deepstatemap.live/" target="_blank" rel="noopener">DeepState</a> на 1-ше число кожного місяця, з травня 2022. Рахуємо окуповане з 2022 року разом із Кримом і ОРДЛО; жартівливі позначки на карті (Курили тощо) не враховуємо. «Захопила» і «звільнила» рахуємо, накладаючи сусідні знімки карти один на одного.</li>
-  <li><b>Нафтогазові доходи рф</b> — Мінфін рф через ${og.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(', ')}; ${D.oilGas.year} — ${D.oilGas.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(', ')}. ${D.oilGasYears?.notes?.[2022] ? '2022: ' + D.oilGasYears.notes[2022] + '.' : ''}</li>`;
+  <li><b>Нафтогазові доходи рф</b> — Мінфін рф через ${og.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(', ')}; ${D.oilGas.year} — ${D.oilGas.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(', ')}. ${D.oilGasYears?.notes?.[2022] ? '2022: ' + D.oilGasYears.notes[2022] + '.' : ''}</li></ol>`, 'Показати джерела й методику (3)');
 document.getElementById('footer').textContent = `Перемогіум · ${CUR} проти всієї війни · дані оновлено ${dateUA(D.generatedAt)}`;
 })();
 </script>

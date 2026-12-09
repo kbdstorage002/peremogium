@@ -1,0 +1,95 @@
+/* Блоки v2: висновок → візуалізація → 1–2 речення → нюанси. Спільне для всіх розділів; розмітку будує assets/blocks.js. */
+/* ---------- Блоки v2: висновок → візуалізація → 1–2 речення → нюанси ---------- */
+.sub.short { font-size: 16px; }
+.grid-2-1 { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 14px; }
+.grid-1-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 14px; }
+.grid-2-1 + .grid-2-1, .grid-2-1 + .grid-1-2, .grid-1-2 + .grid-2-1 { margin-top: 14px; }
+.blk { display: flex; flex-direction: column; }
+.blk h3 { font-size: 17px; font-weight: 650; margin: 0; letter-spacing: -.01em; line-height: 1.3; }
+.blk .ch-sub { margin: 4px 0 14px; }
+.blk .grow { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.say { margin: 14px 0 0; font-size: 14px; color: var(--text-2); line-height: 1.5; }
+.say b { color: var(--text); font-weight: 600; }
+.say a, details.more a { color: #8cbcf3; text-decoration: none; border-bottom: 1px solid rgba(140,188,243,.3); }
+details.more { margin-top: 10px; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+details.more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 7px; font: 500 11.5px var(--mono); letter-spacing: .04em; color: var(--muted); user-select: none; }
+details.more summary:hover { color: var(--accent); }
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "+"; display: inline-grid; place-items: center; width: 16px; height: 16px; border: 1px solid var(--border-2); border-radius: 4px; font-size: 12px; line-height: 1; }
+details.more[open] summary::before { content: "−"; }
+details.more > div { margin-top: 8px; padding: 2px 0 2px 12px; border-left: 2px solid var(--border-2); }
+details.more > div p { margin: 0 0 6px; }
+details.more b { color: var(--text); }
+details.osint { display: block; }
+details.osint summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+details.osint summary::-webkit-details-marker { display: none; }
+details.osint summary .tog { font: 500 11.5px var(--mono); color: var(--muted); margin-left: auto; }
+details.osint[open] summary .tog::after { content: " ▴"; }
+details.osint:not([open]) summary .tog::after { content: " ▾"; }
+details.osint > div { margin-top: 10px; }
+.sources details.more { margin: 0; }
+
+/* Великий показник з міні-графіком */
+.bignum { font: 600 40px var(--mono); letter-spacing: -.02em; line-height: 1.1; margin-top: 2px; }
+.bignum small { font: 400 14px Inter, sans-serif; color: var(--text-2); margin-left: 8px; letter-spacing: 0; }
+.vs { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 12px var(--mono); color: var(--muted); margin: 8px 0 14px; }
+.vs b { color: var(--text-2); font-weight: 600; }
+.spark { width: 100%; height: 90px; display: block; }
+.spark-x { display: flex; justify-content: space-between; font: 10.5px var(--mono); color: var(--muted); margin-top: 4px; }
+
+/* Крапкова діаграма: одна крапка — одна одиниця */
+.dots { display: grid; gap: 12px; }
+.dotrow { display: grid; grid-template-columns: 92px minmax(0, 1fr) 36px; gap: 12px; align-items: center; font: 12px var(--mono); }
+.dotrow > span { color: var(--text-2); white-space: nowrap; }
+.dotrow .ds { display: flex; flex-wrap: wrap; gap: 5px; }
+.dotrow .ten { display: grid; grid-template-columns: repeat(5, 7px); gap: 2px; }
+.dotrow .ten i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.dotrow b { text-align: right; font-size: 14px; color: currentColor; }
+.dotrow.dim { opacity: .55; }
+.dots-sep { border-top: 1px dashed var(--border-2); margin: 2px 0; }
+
+/* Теплокарта рік × місяць */
+.heat { display: grid; grid-template-columns: 38px repeat(12, minmax(0, 1fr)); gap: 3px; font: 10.5px var(--mono); }
+.heat .mh { color: var(--muted); text-align: center; padding-bottom: 2px; }
+.heat .yl { color: var(--text-2); align-self: center; }
+.heat .c { height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: rgba(8,10,15,.88); font-weight: 600; }
+.heat .c.empty { background: rgba(255,255,255,.03); }
+.heat-key { display: flex; align-items: center; gap: 8px; margin-top: 10px; font: 11px var(--mono); color: var(--muted); }
+.heat-key .ramp { flex: 0 0 160px; height: 8px; border-radius: 4px; }
+
+/* Розбіжні стовпці навколо нуля */
+.dv { display: grid; gap: 7px; }
+.dvr { display: grid; grid-template-columns: 112px minmax(0, 1fr) 54px; gap: 10px; align-items: center; font: 12px var(--mono); color: var(--text-2); }
+.dvr .ax { position: relative; height: 18px; }
+.dvr .ax::before { content: ""; position: absolute; left: var(--z); top: -4px; bottom: -4px; width: 1px; background: var(--border-2); }
+.dvr .ax i { position: absolute; top: 3px; height: 12px; border-radius: 3px; }
+.dvr b { text-align: right; font-weight: 600; }
+
+@media (max-width: 1050px) { .grid-2-1, .grid-1-2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 680px) {
+  .heat { grid-template-columns: 30px repeat(12, minmax(0, 1fr)); gap: 2px; font-size: 9px; }
+  .heat .c { height: 26px; font-size: 0; }
+  .bignum { font-size: 34px; }
+  .dotrow { grid-template-columns: 52px minmax(0, 1fr) 30px; gap: 8px; }
+  .dotrow > span { white-space: normal; line-height: 1.25; }
+}
+
+/* Сходинки значень */
+.steps { display: flex; align-items: flex-end; gap: 10px; }
+.steps .st { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.steps .st b { font: 600 18px var(--mono); color: var(--c); }
+.steps .st .col { width: 100%; max-width: 74px; height: 120px; display: flex; align-items: flex-end; }
+.steps .st .col i { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: var(--c); }
+.steps .st > span { font: 11px var(--mono); color: var(--muted); text-align: center; }
+.steps .st.dim { opacity: .55; }
+.steps .arr { align-self: center; color: var(--muted); font-size: 16px; padding-bottom: 10px; }
+.chart-box.sm { height: 240px; }
+
+/* Батарейка */
+.batt { display: flex; align-items: center; gap: 4px; margin: 20px 0 40px; }
+.batt-body { position: relative; flex: 1; height: 64px; border: 2px solid var(--border-2); border-radius: 10px; padding: 4px; }
+.batt-body > i { display: block; height: 100%; border-radius: 6px; }
+.batt-body > b { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font: 600 18px var(--mono); color: rgba(8,10,15,.9); white-space: nowrap; }
+.batt-body > em { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 1px dashed var(--muted); font-style: normal; }
+.batt-body > em span { position: absolute; top: calc(100% + 4px); transform: translateX(-50%); font: 10.5px/1.25 var(--mono); color: var(--muted); white-space: nowrap; text-align: center; }
+.batt-cap { width: 8px; height: 26px; border-radius: 0 4px 4px 0; background: var(--border-2); }

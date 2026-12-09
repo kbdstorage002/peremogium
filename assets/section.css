@@ -155,3 +155,4 @@
 .mini { font-size: 12.5px; color: var(--text-2); }
 .mini b { color: var(--text); }
 @media (max-width: 1050px) { .charts.three { grid-template-columns: minmax(0, 1fr); } }
+

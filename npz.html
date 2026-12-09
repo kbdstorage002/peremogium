@@ -212,6 +212,8 @@
 <link rel="stylesheet" href="assets/nav.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
+<script src="assets/blocks.js"></script>
+<link rel="stylesheet" href="assets/blocks.css">
 </head>
 <body>
 <div class="wrap">
@@ -230,7 +232,7 @@
     </nav>
   </div>
   <h1>НПЗдець</h1>
-  <p class="sub">Усі нафтопереробні заводи рф, по яких влучали українські дрони й ракети: скільки разів, коли і наскільки важливий кожен завод для російського бензину й дизелю.</p>
+  <p class="sub short">Кожен НПЗ рф: скільки разів по ньому влучали, коли і наскільки він важливий для російського бензину й дизелю.</p>
   <div class="years-legend" id="yearsLegend"></div>
 </header>
 
@@ -281,17 +283,19 @@
     <div><div class="eyebrow">Секція 04 • Динаміка</div><h2>Як розгорталася кампанія</h2></div>
   </div>
   <div class="charts">
-    <div class="panel">
-      <div class="ch-title">Графік А: Скільки ударів по НПЗ щомісяця</div>
-      <div class="ch-sub">Удари з підтвердженими наслідками, по місяцях, від початку вторгнення · <span class="ma-key"></span>середнє за 3 місяці</div>
-      <div class="chart-box"><canvas id="chA"></canvas></div>
-      <div class="explain" id="explainA"></div>
+    <div class="panel blk">
+      <h3 id="hA"></h3>
+      <div class="ch-sub">Удари з підтвердженими наслідками за місяць · колір — скільки</div>
+      <div class="grow" id="strikeHeat"></div>
+      <p class="say" id="sayA"></p>
+      <div id="moreA"></div>
     </div>
-    <div class="panel">
-      <div class="ch-title">Графік Б: Яка частка переробки рф під ударом</div>
-      <div class="ch-sub">Сумарна потужність заводів, уражених за місяць, у % від усієї первинної переробки рф · <span class="ma-key"></span>середнє за 3 місяці</div>
-      <div class="chart-box"><canvas id="chB"></canvas></div>
-      <div class="explain" id="explainB"></div>
+    <div class="panel blk">
+      <h3 id="hB"></h3>
+      <div class="ch-sub">Потужність уражених за місяць заводів, % від усієї переробки рф · <span class="ma-key"></span>середнє за 3 місяці</div>
+      <div class="chart-box sm"><canvas id="chB"></canvas></div>
+      <p class="say" id="sayB"></p>
+      <div id="moreB"></div>
     </div>
   </div>
 </section>
@@ -302,17 +306,20 @@
   </div>
   <div class="notes">
     <div class="panel"><div class="h-tag">Удар ≠ знищення</div><h3>Більшість заводів ремонтують за тижні</h3>
-      <p>Влучання зазвичай виводить з ладу одну установку (найчастіше колону первинної переробки), а не весь завод. Ремонт триває від кількох днів до кількох місяців. Тому важливі <b>повторні</b> удари: вони не дають заводу відновитися.</p></div>
+      <p>Влучання виводить з ладу одну установку, а не весь завод. Тому важливі <b>повторні</b> удари: вони не дають відновитися.</p>
+      <details class="more"><summary>Нюанси</summary><div><p>Найчастіше страждає колона первинної переробки. Ремонт триває від кількох днів до кількох місяців.</p></div></details></div>
     <div class="panel"><div class="h-tag">Що рахуємо</div><h3>Лише удари з наслідками</h3>
-      <p>Беремо удари, після яких є підтвердження: пожежа, пошкоджена установка, зупинка заводу. Збиті на підльоті дрони й «невдалі спроби» не рахуємо. Кілька заводів Уфи за одну ніч — це один удар по групі. Справжніх ударів, найімовірніше, більше: Bloomberg нарахував за 2025 рік близько 120.</p></div>
+      <p>Пожежа, пошкоджена установка чи зупинка. Справжніх ударів, найімовірніше, більше.</p>
+      <details class="more"><summary>Нюанси</summary><div><p>Збиті на підльоті дрони й «невдалі спроби» не рахуємо. Кілька заводів Уфи за одну ніч — один удар по групі. Bloomberg нарахував за 2025 рік близько 120 ударів.</p></div></details></div>
     <div class="panel"><div class="h-tag">Частка ринку</div><h3>Від проектної потужності</h3>
-      <p>Частка заводу — його проектна потужність (млн т нафти на рік) від усієї первинної переробки рф, ≈340 млн т. Реально заводи працюють на 75–85% потужності. Газопереробні заводи (Астрахань) і малі заводи без відомої потужності в частку не входять.</p></div>
+      <p>Частка заводу — його потужність від усієї переробки рф (≈340 млн т на рік).</p>
+      <details class="more"><summary>Нюанси</summary><div><p>Реально заводи працюють на 75–85% потужності. Газопереробні (Астрахань) і малі заводи без відомої потужності в частку не входять.</p></div></details></div>
   </div>
 </section>
 
 <section class="sources">
   <div class="sec-head"><div><div class="eyebrow">Секція 06 • Джерела</div><h2>Звідки цифри</h2></div></div>
-  <div class="panel"><ol id="sources"></ol></div>
+  <div class="panel" id="sourcesBox"></div>
 </section>
 
 <footer id="footer"></footer>
@@ -321,6 +328,7 @@
 <script>
 (() => {
 const N = window.NPZ_DATA;
+const $ = id => document.getElementById(id);
 if (!N) {
   document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div class="err">Не вдалося завантажити дані (data/npz.js).</div>');
   return;
@@ -449,22 +457,6 @@ const maSet = data => ({ type: 'line', data, borderColor: 'rgba(232,236,243,.85)
 const isMA = c => c.dataset.type === 'line';
 const nA = months.map(mo => mo.n), maA = ma3(nA);
 const pB = months.map(mo => +(mo.cap / TOTAL * 100).toFixed(1)), maB = ma3(pB);
-new Chart(document.getElementById('chA'), {
-  type: 'bar',
-  data: { labels: months.map(mLabel), datasets: [maSet(maA), { data: nA, backgroundColor: barColor, borderRadius: 2, barPercentage: .9, categoryPercentage: .9, order: 1 }] },
-  options: {
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false }, tooltip: { ...tip, callbacks: {
-      title: it => { const mo = months[it[0].dataIndex]; return `${MS[mo.m]} ${mo.y}${mo.partial ? ` (по ${ad}-те)` : ''}`; },
-      label: c => isMA(c) ? ` середнє за 3 міс.: ${dec(c.raw)}` : ` ${c.raw} ${udar(c.raw)}`,
-      afterLabel: c => { if (isMA(c)) return ''; const ids = months[c.dataIndex].ids; return ids.length ? ' ' + ids.map(id => byId[id].name.replace(/ \(.*/, '')).join(', ') : ''; },
-    } } },
-    scales: {
-      x: { grid: { display: false }, border: { color: '#273044' }, ticks: { autoSkip: false, maxRotation: 0, callback: tickCb } },
-      y: { grid: { color: gridC }, border: { display: false }, ticks: { precision: 0, maxTicksLimit: 6 } },
-    },
-  },
-});
 const peakM = months.reduce((a, b) => b.n > a.n ? b : a);
 const first10 = months.findIndex(mo => mo.n >= 5);
 // Тренд: останнє значення ковзного середнього проти значення трьома місяцями раніше
@@ -475,9 +467,17 @@ function maTrend(ma, fmt) {
   const word = b > a * 1.1 ? 'зросло' : b < a * 0.9 ? 'знизилося' : 'майже не змінилося';
   return ` Середнє за 3 місяці (біла лінія) ${word}: ${fmt(a)} на кінець ${MGEN[mp.m]} ${mp.y} → <b>${fmt(b)}</b> на кінець ${MGEN[mo.m]} ${mo.y}.`;
 }
-document.getElementById('explainA').innerHTML = `<span class="lbl">Людською мовою</span>
-  Перші два роки війни удари по НПЗ були поодинокими (${yearCount[2022] + yearCount[2023]} за 2022–2023). Систематичною кампанія стала з 2024-го, а у 2026-му удари йдуть майже щодня.
-  Найбільше — <b>${peakM.n} ${udar(peakM.n)}</b> у ${MLOC[peakM.m]} ${peakM.y}. Блідий стовпчик — місяць ще не закінчився.` + maTrend(maA, v => v % 1 ? `${dec(v)} удару на місяць` : `${v} ${udar(v)} на місяць`);
+const cellsA = Object.fromEntries(months.map(mo => [mo.key, mo.n]));
+const sMax = Math.max(...nA, 1);
+const strikeColor = v => { if (!v) return 'rgba(255,255,255,.04)'; const t = Math.min(1, v / sMax);
+  const a = [120, 72, 40], m = [255, 138, 61], z = [240, 70, 80];
+  const c = t < .5 ? a.map((x, i) => Math.round(x + (m[i] - x) * t * 2)) : m.map((x, i) => Math.round(x + (z[i] - x) * (t - .5) * 2)); return `rgb(${c})`; };
+$('hA').innerHTML = `З поодиноких — до ${peakM.n} ${udar(peakM.n)} на місяць`;
+$('strikeHeat').innerHTML = PB.heat(cellsA, { years: YEARS, color: strikeColor, fmt: v => v ? String(v) : '', ink: v => v / sMax < .25 ? '#e8ecf3' : 'rgba(8,10,15,.88)' })
+  + `<div class="heat-key"><span>0</span><span class="ramp" style="background:linear-gradient(90deg,${strikeColor(1)},${strikeColor(sMax / 2)},${strikeColor(sMax)})"></span><span>${sMax}</span></div>`;
+const yc = y => months.filter(mo => mo.y === y).reduce((a, mo) => a + mo.n, 0);
+$('sayA').innerHTML = `За 2022–2023 — лише ${yc(2022) + yc(2023)} ${udar(yc(2022) + yc(2023))}. Систематичною кампанія стала з 2024-го, а найбільше — <b>${peakM.n}</b> у ${MLOC[peakM.m]} ${peakM.y}.`;
+$('moreA').innerHTML = PB.more(`<p>Поточний місяць ще не закінчився (дані по ${ad}-те).${maTrend(maA, v => v % 1 ? `${dec(v)} удару на місяць` : `${v} ${udar(v)} на місяць`).replace('(біла лінія) ', '')}</p>`);
 
 new Chart(document.getElementById('chB'), {
   type: 'bar',
@@ -499,9 +499,9 @@ const peakB = months.reduce((a, b) => b.cap > a.cap ? b : a);
 const avg = (y) => { const ms = months.filter(mo => mo.y === y && !mo.partial); return ms.length ? ms.reduce((a, mo) => a + mo.cap, 0) / ms.length / TOTAL * 100 : null; };
 // два останні роки, в яких уже є повні місяці (на початку січня поточний рік ще порожній)
 const [avgA, avgB] = YEARS.filter(y => avg(y) != null).slice(-2);
-document.getElementById('explainB').innerHTML = `<span class="lbl">Людською мовою</span>
-  Це не «скільки зупинено», а скільки переробки припадає на заводи, які за місяць хоча б раз отримали удар. У середньому за місяць ${avgA}-го — ${dec(avg(avgA), 0)}%, ${avgB}-го — <b>${dec(avg(avgB), 0)}%</b>.
-  Пік — у ${MLOC[peakB.m]} ${peakB.y}: під ударом були заводи з <b>${dec(peakB.cap / TOTAL * 100, 0)}%</b> усієї переробки рф.` + maTrend(maB, v => `${dec(v, 0)}%`);
+$('hB').innerHTML = `Під ударом — заводи з ${dec(avg(avgB), 0)}% переробки рф щомісяця`;
+$('sayB').innerHTML = `У середньому за місяць ${avgA}-го — ${dec(avg(avgA), 0)}%, ${avgB}-го — <b>${dec(avg(avgB), 0)}%</b>. Пік — <b>${dec(peakB.cap / TOTAL * 100, 0)}%</b> у ${MLOC[peakB.m]} ${peakB.y}.`;
+$('moreB').innerHTML = PB.more(`<p>Це не «скільки зупинено», а скільки переробки припадає на заводи, які за місяць хоча б раз отримали удар.${maTrend(maB, v => `${dec(v, 0)}%`)}</p>`);
 
 // ================= КАРТКИ ЗАВОДІВ =================
 const T0 = Date.UTC(2022, 1, 24), T1 = Date.UTC(ay, am - 1, ad);
@@ -566,8 +566,7 @@ function renderCards() {
   btn.textContent = `Показати ще ${Math.min(PAGE, rest)} з ${rest} ▾`;
 }
 const safeBig = untouched.filter(r => r.cap);
-document.getElementById('cardsIntro').innerHTML = `У переліку ${REF.length} заводів. По <b>${struck.length}</b> із них уже влучали — на них припадає ${dec(capStruck / TOTAL * 100, 0)}% потужностей переробки рф.
-  Ще не уражені ${safeBig.length} великі НПЗ (${dec(safeBig.reduce((a, r) => a + r.share, 0), 0)}% переробки) — усі за Уралом, за ${sp(Math.round(Math.min(...safeBig.map(r => r.dist)) / 50) * 50)}+ км від ДКУ.`;
+document.getElementById('cardsIntro').innerHTML = `Уражено <b>${struck.length} з ${REF.length}</b> заводів — це ${dec(capStruck / TOTAL * 100, 0)}% переробки рф. Ще цілі ${safeBig.length} великі НПЗ — усі за Уралом, за ${sp(Math.round(Math.min(...safeBig.map(r => r.dist)) / 50) * 50)}+ км від ДКУ.`;
 renderCards();
 document.getElementById('rcards').addEventListener('click', e => {
   const b = e.target.closest('button.more'); if (!b) return;
@@ -617,9 +616,9 @@ document.getElementById('mapLegend').innerHTML = [[0, 'не уражений'], 
   `<span><i style="background:#5ab0ff;border-radius:2px;height:3px;width:16px;vertical-align:3px"></i>ДКУ з рф</span>`;
 
 // ================= ДЖЕРЕЛА =================
-document.getElementById('sources').innerHTML = N.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('') +
-  `<li>Загальна потужність переробки рф: ${N.russiaCapacityNote}. Потужність окремих заводів — проектна, округлено (Reuters, сайти компаній).</li>
-   <li>Відстань — по прямій від найближчої точки державного кордону України (Сумщина, Харківщина, Луганщина, Донеччина, Крим).</li>`;
+$('sourcesBox').innerHTML = PB.more(`<ol>${N.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('')}
+  <li>Загальна потужність переробки рф: ${N.russiaCapacityNote}. Потужність окремих заводів — проектна, округлено (Reuters, сайти компаній).</li>
+  <li>Відстань — по прямій від найближчої точки державного кордону України (Сумщина, Харківщина, Луганщина, Донеччина, Крим).</li></ol>`, `Показати всі джерела (${N.sources.length + 2})`);
 document.getElementById('footer').textContent = `Перемогіум · НПЗдець · дані станом на ${dateUA(asOf)}`;
 })();
 </script>

@@ -207,6 +207,8 @@
 <link rel="stylesheet" href="assets/nav.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
+<script src="assets/blocks.js"></script>
+<link rel="stylesheet" href="assets/blocks.css">
 </head>
 <body>
 <div class="wrap">
@@ -257,22 +259,23 @@
   </div>
   <div class="charts">
     <div class="panel">
-      <div class="ch-title"><span class="sq" style="background:var(--cur)"></span>Графік А: Скільки землі захоплює росія за добу</div>
+      <div class="ch-title"><span class="sq" style="background:var(--cur)"></span><span id="hA">Скільки землі захоплює росія за добу</span></div>
       <div class="ch-sub">Середня площа за добу в кожному місяці, км² (карта DeepState)</div>
       <div class="chips" id="chipsA"></div>
       <div class="legend" id="legA"></div>
       <div class="chart-box"><canvas id="chA"></canvas></div>
       <div class="ch-foot" id="footA"></div>
-      <div class="explain" id="explainA"></div>
+      <p class="say" id="sayA"></p>
+      <div id="moreA"></div>
     </div>
     <div class="panel">
-      <div class="ch-title"><span class="sq" style="background:var(--prev)"></span>Графік Б: Скільки військових втрачає росія за добу</div>
+      <div class="ch-title"><span class="sq" style="background:var(--prev)"></span><span id="hB">Скільки військових втрачає росія за добу</span></div>
       <div class="ch-sub">Убиті та поранені, у середньому за добу в кожному місяці, осіб (Генштаб ЗСУ)</div>
       <div class="chips" id="chipsB"></div>
       <div class="legend" id="legB"></div>
       <div class="chart-box"><canvas id="chB"></canvas></div>
       <div class="ch-foot" id="footB"></div>
-      <div class="explain" id="explainB"></div>
+      <p class="say" id="sayB"></p>
     </div>
   </div>
 </section>
@@ -281,7 +284,6 @@
 <section>
   <div class="sec-head">
     <div><div class="eyebrow">Секція 03 • Висновки</div><h2>Що з цього випливає</h2></div>
-    <div class="sec-meta">Факти — зверху, висновок людською мовою — внизу картки</div>
   </div>
   <div class="insights" id="insights"></div>
 </section>
@@ -290,7 +292,6 @@
 <section>
   <div class="sec-head">
     <div><div class="eyebrow" style="color:var(--warn)">Секція 04 • Чесно</div><h2>Що не так добре</h2></div>
-    <div class="sec-meta">Картина без цього була б неповною</div>
   </div>
   <div class="honest" id="honest"></div>
 </section>
@@ -315,7 +316,7 @@
   <div class="sec-head">
     <div><div class="eyebrow">Секція 06 • Джерела та методика</div><h2>Звідки цифри</h2></div>
   </div>
-  <div class="panel"><ol id="sources"></ol></div>
+  <div class="panel" id="sourcesBox"></div>
 </section>
 
 <footer id="footer"></footer>
@@ -569,12 +570,14 @@ document.getElementById('footB').innerHTML = !NF ? `Повних місяців 
   `Пік ${CUR}: ${MF[maxB]} (${sp(full26[maxB])} осіб за місяць)${allTimeRecord ? ' — більше, ніж будь-коли у ' + PREV + '-му' : ''}` + partialFoot(pDaysP);
 
 const dir = k => isNaN(k) ? 'поки замало місяців для тренду' : k >= 0 ? '<b>дедалі більше</b> (тренд іде вгору)' : '<b>дедалі менше</b> (тренд іде вниз)';
-document.getElementById('explainA').innerHTML = `<span class="lbl">Людською мовою</span>
-  У ${PREV}-му росія з кожним місяцем захоплювала ${dir(regA25.k)}. У ${CUR}-му — ${dir(regA26.k)}.
-  Найшвидше ${PREV}-го: ${MF[maxA25]}, ${dec(pd25[maxA25])} км² на добу. Найшвидше ${CUR}-го: ${MF[maxA26]}, ${dec(pd26[maxA26])} км² на добу.`;
-document.getElementById('explainB').innerHTML = `<span class="lbl">Людською мовою</span>` + (regB26.k > 0
-  ? `Втрати рф у ${CUR}-му <b>ростуть</b>. Разом із графіком А це означає: росія штурмує ${persMore ? 'сильніше, ніж торік' : 'так само'}, але просувається ${terrLess ? '<b>значно повільніше</b>' : 'не швидше'}.`
-  : `Втрати рф у ${CUR}-му <b>знижуються</b>. Порівнюйте з графіком А: важливо, скільки землі росія отримує за ці втрати.`);
+document.getElementById('hA').textContent = isNaN(regA26.k) ? 'Скільки землі захоплює росія за добу'
+  : terrLess ? `Росія захоплює повільніше, ніж у ${PREV}-му` : `Росія захоплює не повільніше, ніж у ${PREV}-му`;
+document.getElementById('hB').textContent = regB26.k > 0 ? `Втрати рф у ${CUR}-му ростуть` : `Втрати рф у ${CUR}-му знижуються`;
+document.getElementById('sayA').innerHTML = `Тренд ${PREV}-го ${regA25.k >= 0 ? 'йшов угору' : 'йшов униз'}, ${CUR}-го — ${isNaN(regA26.k) ? 'поки замало місяців' : regA26.k >= 0 ? '<b>іде вгору</b>' : '<b>іде вниз</b>'}. Пунктир — тренд.`;
+document.getElementById('moreA').innerHTML = PB.more(`<p>Тренд ${PREV}-го: ${dir(regA25.k)}. Найшвидше ${PREV}-го — ${MF[maxA25]}, ${dec(pd25[maxA25])} км² на добу; ${CUR}-го — ${MF[maxA26]}, ${dec(pd26[maxA26])} км² на добу.</p>`);
+document.getElementById('sayB').innerHTML = regB26.k > 0
+  ? `Разом із графіком ліворуч: росія штурмує ${persMore ? 'сильніше, ніж торік' : 'так само'}, а просувається ${terrLess ? '<b>значно повільніше</b>' : 'не швидше'}.`
+  : `Порівнюйте з графіком ліворуч: важливо, скільки землі росія отримує за ці втрати.`;
 
 // synced hover
 function syncHover(src, dst) {
@@ -702,10 +705,10 @@ for (let i = 0; i < NM; i++) {
 document.getElementById('monthTbl').innerHTML = mt;
 
 // ================= SOURCES =================
-document.getElementById('sources').innerHTML = `
+document.getElementById('sourcesBox').innerHTML = PB.more(`<ol>
   <li><b>Втрати рф</b> — щоденні зведення <a href="https://www.facebook.com/GeneralStaff.ua" target="_blank" rel="noopener">Генштабу ЗСУ</a>, машиночитний архів <a href="https://russianwarship.rip/" target="_blank" rel="noopener">russianwarship.rip</a>. Дані станом на ${dateUA(D.personnel.asOf)}. Місяць = накопичений підсумок на 1-ше число наступного місяця мінус підсумок на 1-ше число цього. Це оцінка української сторони; методика однакова для обох років.</li>
   <li><b>Територія</b> — карта <a href="https://deepstatemap.live/" target="_blank" rel="noopener">DeepState</a>. Беремо знімок карти на 1-ше число кожного місяця й рахуємо площу окупованого (разом із Кримом і ОРДЛО); приріст за місяць — різниця двох знімків. Зараз окуповано ${sp(D.territory.occupiedNow)} км² (станом на ${dateUA(D.territory.asOf)}). Цифри збігаються з першими місячними підсумками DeepState; пізніші уточнення потрапляють у місяць, коли їх нанесли на карту. Детальніше — <a href="https://fakty.com.ua/ua/ukraine/20261008-skilky-terytoriyi-okupuvala-rosiya-u-veresni-2026-roku-statystyka-deepstate/" target="_blank" rel="noopener">про уточнення DeepState</a>.</li>
-  <li><b>Нафтогазові доходи рф</b> — дані Мінфіну рф через ${oil.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(' і ')}. ${OIL_CUR ? `Значення ${PREV} року за той самий період розраховане з опублікованої зміни (${oil.changePct}%).` : 'Значення за повні роки.'} Оновлюється вручну.</li>`;
+  <li><b>Нафтогазові доходи рф</b> — дані Мінфіну рф через ${oil.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(' і ')}. ${OIL_CUR ? `Значення ${PREV} року за той самий період розраховане з опублікованої зміни (${oil.changePct}%).` : 'Значення за повні роки.'} Оновлюється вручну.</li></ol>`, 'Показати джерела й методику (3)');
 document.getElementById('footer').textContent =
   `Перемогіум · прототип · дані згенеровано ${dateUA(D.generatedAt)}, ${new Date(D.generatedAt).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })}`;
 })();

@@ -25,10 +25,12 @@
 <script src="data/tyl.js"></script>
 <script src="data/nbu.js"></script>
 <script src="assets/years.js"></script>
+<script src="assets/blocks.js"></script>
 <link rel="stylesheet" href="assets/section.css">
 <link rel="stylesheet" href="assets/nav.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
+<link rel="stylesheet" href="assets/blocks.css">
 </head>
 <body>
 <div class="wrap">
@@ -47,14 +49,11 @@
     </nav>
   </div>
   <h1>Тил</h1>
-  <p class="sub">Наш бік: чи працює те, що має працювати. Сюди варто зазирнути, коли вибиває новина про корупцію чи гроші.
-    Головне тут — антикорупційний лічильник: <b>скандал означає, що систему ловлять, а не що все пропало</b>. А що не так добре — чесно внизу.</p>
-  <div class="osint">
-    <span class="ic">Звідки цифри</span>
-    <div>Курс, інфляція й резерви — <b>щодня з відкритих даних НБУ</b>. Решта — зі звітів ВАКС, НАБУ, Держстату, АМПУ та Kiel Institute, оновлюємо, коли виходять нові. Позначаємо, чия це цифра:
-      <div class="kinds"><span><span class="tagk">факт</span> опубліковано як є</span><span><span class="tagk est">оцінка</span> дослідників</span><span><span class="tagk der">розрахунок</span> наш, з чужих цифр</span></div>
-    </div>
-  </div>
+  <p class="sub short">Наш бік: чи працює те, що має працювати. <b>Скандал означає, що систему ловлять, а не що все пропало.</b></p>
+  <details class="osint">
+    <summary><span class="ic">Звідки цифри</span><span>Курс, інфляція й резерви — щодня від НБУ, решта — зі звітів ВАКС, НАБУ, Держстату, АМПУ й Kiel.</span><span class="tog">позначки</span></summary>
+    <div class="kinds"><span><span class="tagk">факт</span> опубліковано як є</span><span><span class="tagk est">оцінка</span> дослідників</span><span><span class="tagk der">розрахунок</span> наш, з чужих цифр</span></div>
+  </details>
 </header>
 
 <section>
@@ -68,33 +67,33 @@
 <section id="aid">
   <div class="sec-head">
     <div><div class="eyebrow">Секція 02 • Партнери</div><h2>Нас не покинули</h2></div>
-    <div class="sec-meta" id="aidMeta"></div>
   </div>
-  <div class="panel">
+  <div class="panel blk">
     <div class="big-row"><div class="kpi-val"><span class="v26" id="aidBig"></span><small>млрд виділено з 2022 року</small></div><span class="tagk est">оцінка Kiel Institute</span></div>
     <div class="stack" id="aidStack"></div>
-    <div class="lkey" id="aidKey"></div>
-    <div class="explain" id="explainAid"></div>
+    <p class="say" id="sayAid"></p>
+    <div id="moreAid"></div>
   </div>
 </section>
 
 <section id="anticorruption">
   <div class="sec-head">
     <div><div class="eyebrow">Секція 03 • Антикорупційний лічильник</div><h2>Корупціонерів ловлять і судять дедалі частіше</h2></div>
-    <div class="sec-meta">Вищий антикорупційний суд (ВАКС) працює з вересня 2019-го. Справи йому передають НАБУ і САП.</div>
   </div>
-  <div class="charts">
-    <div class="panel">
-      <div class="ch-title">Графік А: Вироки ВАКС за рік</div>
-      <div class="ch-sub">Обвинувальні й виправдувальні разом <span class="tagk">факт</span> · аналіз судочинства ВАКС</div>
-      <div class="chart-box"><canvas id="chA"></canvas></div>
-      <div class="explain" id="explainA"></div>
+  <div class="grid-2-1">
+    <div class="panel blk">
+      <h3 id="hVerd"></h3>
+      <div class="ch-sub">Кожна крапка — один вирок Вищого антикорупційного суду <span class="tagk">факт</span></div>
+      <div class="grow" id="verdDots"></div>
+      <p class="say" id="sayVerd"></p>
+      <div id="moreVerd"></div>
     </div>
-    <div class="panel">
-      <div class="ch-title">Графік Б: Від розслідування до вироку</div>
+    <div class="panel blk">
+      <h3>Скандал у новинах — це поки лише підозра</h3>
       <div class="ch-sub" id="fnSub"></div>
-      <div class="funnel" id="funnel"></div>
-      <div class="explain" id="explainB"></div>
+      <div class="funnel grow" id="funnel"></div>
+      <p class="say" id="sayFunnel"></p>
+      <div id="moreFunnel"></div>
     </div>
   </div>
 </section>
@@ -104,34 +103,38 @@
     <div><div class="eyebrow">Секція 04 • Економіка</div><h2>Гривня, резерви, ціни й ВВП</h2></div>
     <div class="sec-meta" id="nbuMeta"></div>
   </div>
-  <div class="charts">
-    <div class="panel">
-      <div class="ch-title">Графік В: Міжнародні резерви України</div>
-      <div class="ch-sub">Млрд дол., на 1-ше число місяця <span class="tagk">факт</span> · НБУ, оновлюється само</div>
-      <div class="chart-box"><canvas id="chRes"></canvas></div>
-      <div class="explain" id="explainRes"></div>
+  <div class="grid-2-1">
+    <div class="panel blk">
+      <h3 id="hRes"></h3>
+      <div class="ch-sub">Міжнародні резерви, млрд дол., на 1-ше число місяця <span class="tagk">факт</span> · НБУ</div>
+      <div class="chart-box sm"><canvas id="chRes"></canvas></div>
+      <p class="say" id="sayRes"></p>
+      <div id="moreRes"></div>
     </div>
-    <div class="panel">
-      <div class="ch-title">Графік Г: Курс гривні</div>
-      <div class="ch-sub">Грн за 1 дол., офіційний курс НБУ, у середньому за місяць <span class="tagk">факт</span></div>
-      <div class="chart-box"><canvas id="chUsd"></canvas></div>
-      <div class="explain" id="explainUsd"></div>
+    <div class="panel blk">
+      <h3>Гривня без обвалів</h3>
+      <div class="ch-sub">Офіційний курс НБУ, грн за $1 <span class="tagk">факт</span></div>
+      <div class="grow" id="usdTile"></div>
+      <p class="say" id="sayUsd"></p>
+      <div id="moreUsd"></div>
     </div>
-    <div class="panel">
-      <div class="ch-title">Графік Ґ: Інфляція</div>
-      <div class="ch-sub">% до того самого місяця торік <span class="tagk">факт</span> · Держстат через НБУ</div>
-      <div class="chart-box"><canvas id="chCpi"></canvas></div>
-      <div class="explain" id="explainCpi"></div>
+  </div>
+  <div class="grid-2-1">
+    <div class="panel blk">
+      <h3 id="hCpi"></h3>
+      <div class="ch-sub">Інфляція, % до того самого місяця торік <span class="tagk">факт</span> · Держстат через НБУ</div>
+      <div class="grow" id="cpiHeat"></div>
+      <p class="say" id="sayCpi"></p>
     </div>
-    <div class="panel">
-      <div class="ch-title">Графік Д: ВВП і порти</div>
+    <div class="panel blk">
+      <h3>Економіка тримається біля нуля</h3>
       <div class="ch-sub">Реальний ВВП, % до того самого кварталу торік <span class="tagk">факт</span> · Держстат</div>
-      <div class="chart-box"><canvas id="chGdp"></canvas></div>
-      <div class="explain" id="explainGdp"></div>
+      <div class="grow" id="gdpDiv"></div>
+      <p class="say" id="sayGdp"></p>
+      <div id="moreGdp"></div>
     </div>
   </div>
 </section>
-
 
 <section>
   <div class="sec-head">
@@ -142,7 +145,7 @@
 
 <section class="sources">
   <div class="sec-head"><div><div class="eyebrow">Секція 06 • Джерела</div><h2>Звідки цифри</h2></div></div>
-  <div class="panel"><ol id="sources"></ol></div>
+  <div class="panel" id="sourcesBox"></div>
 </section>
 
 <footer id="footer"></footer>
@@ -157,6 +160,7 @@ if (!T) {
 }
 const MGEN = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const MS = ['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const MLOC = ['січні','лютому','березні','квітні','травні','червні','липні','серпні','вересні','жовтні','листопаді','грудні'];
 const MNOM = ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const COLOR = y => css('--y' + y) || '#5ab0ff';
@@ -182,7 +186,9 @@ const valueLabels = { id: 'valueLabels', afterDatasetsDraw(chart, _, opts) {
 } };
 const xAxis = { grid: { display: false }, border: { color: '#273044' } };
 const yAxis = extra => ({ grid: { color: gridC }, border: { display: false }, ticks: { maxTicksLimit: 6 }, ...extra });
-const explain = (id, html) => { document.getElementById(id).innerHTML = `<span class="lbl">Людською мовою</span>${html}`; };
+const $ = id => document.getElementById(id);
+const put = (id, html) => { $(id).innerHTML = html; };
+const pct = (a, b) => Math.round((a / b - 1) * 100);
 
 // ================= KPI =================
 function bars(rows, fmtV, curKey) {
@@ -196,155 +202,128 @@ function card({ label, badge, tone = 'good', val, unit, body, human }) {
     ${body}<div class="kpi-human">${human}</div></div>`;
 }
 const vy = Object.keys(H.verdicts).map(Number).sort(), lastVY = vy.at(-1), firstVY = vy[0];
-const R = N?.reserves || {}, rk = Object.keys(R), rLast = rk.at(-1);
+const R = N?.reserves || {}, rk = Object.keys(R), rLast = rk.at(-1), rPre = R['2022-02-01'];
 const rAt = y => R[`${y}-01-01`];
 const resYears = [2022, 2023, 2024, 2025, 2026].filter(rAt);
 const kpis = [
-  card({ label: `Вироки ВАКС, ${lastVY}`, badge: `+${Math.round((H.verdicts[lastVY].total / H.verdicts[firstVY].total - 1) * 100)}% до ${firstVY}`,
+  card({ label: `Вироки ВАКС, ${lastVY}`, badge: `+${pct(H.verdicts[lastVY].total, H.verdicts[firstVY].total)}% до ${firstVY}`,
     val: H.verdicts[lastVY].total, unit: 'вироків — рекорд',
     body: bars(vy.map(y => ({ k: y, v: H.verdicts[y].total })), v => v, lastVY),
-    human: `У I півріччі ${CUR}-го — <b>${H.h1[CUR]}</b> проти ${H.h1[PREV]} торік. Засуджено ${H.h1.convicted2026} осіб, виправдано ${H.h1.acquitted2026} <span class="tagk">факт</span>` }),
+    human: `I пів. ${CUR}-го — <b>${H.h1[CUR]}</b> проти ${H.h1[PREV]} торік` }),
 ];
 if (rLast) {
   const d = new Date(rLast + 'T00:00:00Z');
-  kpis.push(card({ label: `Резерви НБУ на ${d.getUTCDate()} ${MGEN[d.getUTCMonth()]}`, badge: rAt(2022) ? `×${dec(R[rLast] / R['2022-02-01'])} до вторгнення` : '',
+  kpis.push(card({ label: `Резерви НБУ на ${d.getUTCDate()} ${MGEN[d.getUTCMonth()]}`, badge: rPre ? `×${dec(R[rLast] / rPre)} до вторгнення` : '',
     val: '$' + dec(R[rLast] / 1000, 1), unit: 'млрд',
     body: bars([...resYears.map(y => ({ k: y, v: rAt(y) / 1000 })), { k: 'зараз', v: R[rLast] / 1000, c: '#2fbf71' }], v => dec(v, 1), 'зараз'),
-    human: `Подушка, яка тримає курс гривні. Перед вторгненням (1 лютого 2022) було <b>$${dec(R['2022-02-01'] / 1000, 1)} млрд</b> · на 1 січня кожного року <span class="tagk">факт</span>` }));
+    human: `Перед вторгненням було <b>$${dec(rPre / 1000, 1)} млрд</b>` }));
 }
 kpis.splice(1, 0, card({ label: 'Допомога партнерів', badge: `+€${A.total - A.prevRelease.total} млрд за 2 місяці`,
   val: '≈€' + A.total, unit: 'млрд з 2022',
   body: bars([{ k: 'військ.', v: A.military, c: '#3987e5' }, { k: 'інша', v: A.total - A.military, c: '#9085e9' }], v => '€' + v, ''),
-  human: `Військова — <b>€${A.military} млрд</b>, решта — фінансова й гуманітарна. ${A.release} <span class="tagk est">оцінка</span>` }));
+  human: `Майже половина — <b>військова</b> <span class="tagk est">оцінка</span>` }));
 kpis.push(card({ label: `Морські порти, I пів. ${CUR}`, badge: `+${P.h1.changePct}% до торік`,
   val: dec(P.h1[CUR], 1), unit: 'млн т вантажів',
-  body: `<div class="mini" style="margin-bottom:4px">Зерно й агро — <b>${dec(P.grainH1_2026, 1)} млн т</b> (+${P.grainH1ChangePct}%). Морським коридором з ${P.corridorSince} — <b>${P.corridorTotal} млн т</b>.</div>`,
-  human: `Порти атакують у середньому <b>раз на ${P.attacksEveryDays} днів</b>, а вони працюють більше, ніж торік <span class="tagk">факт</span> АМПУ` }));
-document.getElementById('kpis').innerHTML = kpis.join('');
-document.getElementById('kpiMeta').textContent = `Резерви — НБУ на ${rLast ? dateUA(rLast) : '—'}; суд — звіти ВАКС; допомога — ${A.release}`;
+  body: `<div class="mini" style="margin-bottom:4px">Зерно й агро — <b>${dec(P.grainH1_2026, 1)} млн т</b> (+${P.grainH1ChangePct}%)</div>`,
+  human: `Атакують <b>раз на ${P.attacksEveryDays} днів</b> — а вантажів більше` }));
+put('kpis', kpis.join(''));
+$('kpiMeta').textContent = `Резерви — НБУ на ${rLast ? dateUA(rLast) : '—'}; суд — звіти ВАКС; допомога — Kiel Institute`;
 
-// ================= А: вироки за рік =================
-const vRows = [...vy.map(y => ({ l: String(y), v: H.verdicts[y].total, c: COLOR(y) })),
-  { l: `I пів. ${PREV}`, v: H.h1[PREV], c: COLOR(PREV) + '88' }, { l: `I пів. ${CUR}`, v: H.h1[CUR], c: COLOR(CUR) }];
-new Chart(document.getElementById('chA'), {
-  type: 'bar',
-  data: { labels: vRows.map(r => r.l), datasets: [{ data: vRows.map(r => r.v), backgroundColor: vRows.map(r => r.c), borderRadius: 5, barPercentage: .62 }] },
-  options: { maintainAspectRatio: false, layout: { padding: { top: 22 } },
-    plugins: { legend: { display: false }, valueLabels: {}, tooltip: { ...tip, callbacks: { label: c => ` ${c.raw} вироків` } } },
-    scales: { x: { ...xAxis, ticks: { font: { size: 12, weight: '600' } } }, y: yAxis({ beginAtZero: true }) } },
-  plugins: [valueLabels],
-});
+// ================= Партнери =================
+const other = A.total - A.military;
+$('aidBig').textContent = '≈€' + A.total;
+put('aidStack', `<div style="flex:${A.military};background:#3987e5">військова · €${A.military} млрд</div><div style="flex:${other};background:#9085e9">фінансова й гуманітарна · €${other} млрд</div>`);
+put('sayAid', `У вересні–жовтні партнери виділили <b>на дві третини більше</b>, ніж торік, з них рекордні <b>€${dec(A.energyRecord, 1)} млрд</b> — на енергетику перед зимою.`);
+put('moreAid', PB.more(`<p>Kiel Institute рахує лише те, що уряди виділили під конкретні поставки чи виплати, а не обіцянки. ${A.release}; попередній випуск (${A.prevRelease.label}) — ≈€${A.prevRelease.total} млрд.</p><p>${A.chooseOwnWeapons}</p>`));
+
+// ================= Вироки: крапки =================
+put('hVerd', `Вироків щороку більше: ${H.verdicts[firstVY].total} → ${H.verdicts[lastVY].total}`);
+put('verdDots', PB.dots([...vy.map(y => ({ l: String(y), v: H.verdicts[y].total, c: COLOR(y) }))])
+  + '<div class="dots-sep" style="margin:12px 0"></div>'
+  + PB.dots([{ l: `I пів. ${PREV}`, v: H.h1[PREV], c: COLOR(PREV), dim: true }, { l: `I пів. ${CUR}`, v: H.h1[CUR], c: COLOR(CUR) }]));
+put('sayVerd', `${CUR}-й іде ще швидше: <b>${H.h1[CUR]} вироків</b> за пів року, на ${pct(H.h1[CUR], H.h1[PREV])}% більше, ніж торік.`);
 const S = H.sinceStart;
-explain('explainA', `За ${firstVY}–${lastVY} кількість вироків зросла з ${H.verdicts[firstVY].total} до <b>${H.verdicts[lastVY].total} на рік</b>, а ${CUR}-й іде ще швидше: за пів року ${H.h1[CUR]} вироків, на ${Math.round((H.h1[CUR] / H.h1[PREV] - 1) * 100)}% більше, ніж торік.
-  Від початку роботи суду — <b>${S.verdicts} вироків щодо ${S.persons} осіб</b>: ${S.guilty} обвинувальних і ${S.acquit} виправдувальних (${S.asOf}).
-  Серед засуджених — ${H.topConvicted.slice(0, 4).join(', ')}.`);
+put('moreVerd', PB.more(`<p>Від початку роботи суду (вересень 2019) — <b>${S.verdicts} вироків щодо ${S.persons} осіб</b>: ${S.guilty} обвинувальних і ${S.acquit} виправдувальних (${S.asOf}).</p><p>Серед засуджених — ${H.topConvicted.slice(0, 4).join(', ')}.</p>`));
 
-// ================= Б: від розслідування до вироку =================
+// ================= Від розслідування до вироку =================
 const fn = [
-  { k: 'Нові розслідування', v: NB.investigations, n: 'НАБУ відкрило справ за пів року' },
-  { k: 'Підозри', v: NB.suspects, n: 'особам повідомили про підозру' },
-  { k: 'Обвинувачені, справи в суді', v: NB.indictedPersons, n: `${NB.indictments} обвинувальних актів, серед обвинувачених — ${NB.mps} нардепи` },
+  { k: 'Нові розслідування', v: NB.investigations, n: 'справ відкрило НАБУ' },
+  { k: 'Підозри', v: NB.suspects, n: 'тут зазвичай з’являється новина', hl: true },
+  { k: 'Обвинувачені, справи в суді', v: NB.indictedPersons, n: `серед них ${NB.mps} нардепи` },
   { k: 'Засуджені остаточно', v: NB.finalPersons, n: `${NB.finalVerdicts} вироків набрали законної сили` },
 ];
-document.getElementById('fnSub').innerHTML = `НАБУ і САП, ${NB.period} <span class="tagk">факт</span> · кількість осіб, крім першого рядка`;
-document.getElementById('funnel').innerHTML = fn.map(r => `<div class="fn"><div class="fn-h"><span>${r.k}</span><b>${sp(r.v)}</b></div>
-  <div class="track"><div class="fill" style="width:${r.v / fn[0].v * 100}%"></div></div><div class="fn-n">${r.n}</div></div>`).join('')
-  + `<div class="fn"><div class="fn-h"><span>Позови про цивільну конфіскацію</span><b>${Object.entries(H.civilConfiscation).map(([y, v]) => `${v}`).join(' → ')}</b></div>
-  <div class="fn-n">${Object.keys(H.civilConfiscation).join(' → ')}: стільки разів держава через суд вимагала забрати необґрунтовані статки <span class="tagk est">TI Ukraine</span></div></div>`;
-explain('explainB', `Це конвеєр: щопівроку НАБУ відкриває сотні справ, і за пів року ${NB.finalPersons} людей отримали остаточні вироки.
-  Справа, про яку ви читаєте в новинах, — це зазвичай <b>підозра</b>, другий рядок. До вироку вона йде роками, але доходить дедалі частіше.
-  За рішеннями суду в ${H.civilConfiscationTotal.persons} посадовців уже забрали майно на ≈${sp(H.civilConfiscationTotal.uah / 1e6)} млн грн.`);
+put('fnSub', `НАБУ і САП, ${NB.period} <span class="tagk">факт</span> · кількість осіб, крім першого рядка`);
+put('funnel', fn.map(r => `<div class="fn"><div class="fn-h"><span>${r.hl ? `<b style="font:inherit;color:var(--warn)">${r.k}</b>` : r.k}</span><b>${sp(r.v)}</b></div>
+  <div class="track"><div class="fill" style="width:${r.v / fn[0].v * 100}%${r.hl ? ';background:var(--warn)' : ''}"></div></div><div class="fn-n">${r.n}</div></div>`).join(''));
+put('sayFunnel', `До вироку справа йде роками, але доходить: за пів року — <b>${NB.finalPersons} остаточно засуджених</b>.`);
+const cc = Object.entries(H.civilConfiscation);
+put('moreFunnel', PB.more(`<p>Позовів про цивільну конфіскацію необґрунтованих статків дедалі більше: ${cc.map(([y, v]) => `${v} у ${y}-му`).join(', ')} <span class="tagk est">TI Ukraine</span>. За рішеннями суду в ${H.civilConfiscationTotal.persons} посадовців уже забрали майно на ≈${sp(H.civilConfiscationTotal.uah / 1e6)} млн грн.</p>`));
 
-// ================= В: резерви =================
+// ================= Резерви =================
 if (N) {
   const rKeys = rk.filter(k => k >= '2022-01-01');
-  new Chart(document.getElementById('chRes'), {
+  const minK = rKeys.reduce((a, k) => R[k] < R[a] ? k : a, rKeys[0]);
+  put('hRes', `Резерви — ×${dec(R[rLast] / rPre)} до рівня перед вторгненням`);
+  new Chart($('chRes'), {
     type: 'line',
     data: { labels: rKeys.map(k => `${MS[+k.slice(5, 7) - 1]} ${k.slice(2, 4)}`), datasets: [{ data: rKeys.map(k => +(R[k] / 1000).toFixed(1)), borderColor: '#2fbf71',
       backgroundColor: 'rgba(47,191,113,.12)', fill: true, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: .25,
       labelIdx: [rKeys.length - 1], labelColor: '#2fbf71' }] },
-    options: { maintainAspectRatio: false, layout: { padding: { top: 22, right: 10 } },
-      plugins: { legend: { display: false }, valueLabels: { fmt: v => '$' + dec(v, 1) }, tooltip: { ...tip, callbacks: { label: c => ` $${dec(c.raw, 1)} млрд` } } },
-      scales: { x: { ...xAxis, ticks: { maxTicksLimit: 9, autoSkip: true } }, y: yAxis({ beginAtZero: true, ticks: { maxTicksLimit: 6, callback: v => '$' + v } }) } },
-    plugins: [valueLabels],
+    options: { maintainAspectRatio: false, layout: { padding: { top: 22, right: 30 } },
+      plugins: { legend: { display: false }, valueLabels: { fmt: v => '$' + dec(v, 1) }, refLine: { y: rPre / 1000, label: `перед вторгненням · $${dec(rPre / 1000, 1)}` },
+        tooltip: { ...tip, callbacks: { label: c => ` $${dec(c.raw, 1)} млрд` } } },
+      scales: { x: { ...xAxis, ticks: { maxTicksLimit: 8, autoSkip: true } }, y: yAxis({ beginAtZero: true, ticks: { maxTicksLimit: 5, callback: v => '$' + v } }) } },
+    plugins: [valueLabels, PB.refLine],
   });
-  const minK = rKeys.reduce((a, k) => R[k] < R[a] ? k : a, rKeys[0]);
-  explain('explainRes', `Після шоку 2022-го резерви впали до <b>$${dec(R[minK] / 1000, 1)} млрд</b> (${dateUA(minK)}), а тепер — <b>$${dec(R[rLast] / 1000, 1)} млрд</b>, майже вдвічі більше, ніж перед вторгненням.
-    Значна частина — гроші партнерів, які надходять на рахунки уряду в НБУ. Саме з цієї подушки НБУ гасить паніку на валютному ринку.`);
+  put('sayRes', `<b>$${dec(R[rLast] / 1000, 1)} млрд</b> — подушка, з якої НБУ гасить паніку на валютному ринку.`);
+  put('moreRes', PB.more(`<p>Після шоку 2022-го резерви падали до $${dec(R[minK] / 1000, 1)} млрд (${dateUA(minK)}). Значна частина нинішніх — гроші партнерів, які надходять на рахунки уряду в НБУ.</p>`));
 
-  // ================= Г: курс =================
+  // ================= Курс: велике число + міні-графік =================
   const U = N.usd, um = Object.keys(U.monthly);
-  new Chart(document.getElementById('chUsd'), {
-    type: 'line',
-    data: { labels: um.map(k => `${MS[+k.slice(5, 7) - 1]} ${k.slice(2, 4)}`), datasets: [{ data: um.map(k => U.monthly[k]), borderColor: '#5ab0ff', borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: .2, stepped: false,
-      labelIdx: [um.length - 1], labelColor: '#8cbcf3' }] },
-    options: { maintainAspectRatio: false, layout: { padding: { top: 22, right: 10 } },
-      plugins: { legend: { display: false }, valueLabels: { fmt: v => dec(v, 2) }, tooltip: { ...tip, callbacks: { label: c => ` ${dec(c.raw, 2)} грн за $1` } } },
-      scales: { x: { ...xAxis, ticks: { maxTicksLimit: 9 } }, y: yAxis({ suggestedMin: 25 }) } },
-    plugins: [valueLabels],
-  });
   const ych = (U.last.v / U.yearAgo.v - 1) * 100;
-  explain('explainUsd', `Сьогодні <b>${dec(U.last.v, 2)} грн</b> за долар (${dateUA(U.last.d)}), рік тому — ${dec(U.yearAgo.v, 2)}: гривня ${ych >= 0 ? `подешевшала на ${dec(ych, 1)}%` : `подорожчала на ${dec(-ych, 1)}%`} за рік.
-    Жодних обвалів, як у 2014–2015-му: НБУ з 2023-го тримає «керовану гнучкість» — курс плавно рухається, а резерви згладжують стрибки. Євро — ${dec(N.eur.last.v, 2)} грн.`);
+  const ui = um.filter(k => k >= '2022-01');
+  put('usdTile', `<div class="bignum">${dec(U.last.v, 2)}<small>грн за $1</small></div>
+    <div class="vs"><span>рік тому <b>${dec(U.yearAgo.v, 2)}</b></span><span>за рік <b>${ych >= 0 ? '+' : '−'}${dec(Math.abs(ych), 1)}%</b></span><span>євро <b>${dec(N.eur.last.v, 2)}</b></span></div>
+    ${PB.spark(ui.map(k => U.monthly[k]), { color: '#5ab0ff', labels: [ui[0].slice(0, 4), ui.at(-1).slice(0, 4)] })}`);
+  put('sayUsd', `Курс рухається плавно: жодних стрибків, як у 2014–2015-му.`);
+  put('moreUsd', PB.more(`<p>З 2023-го НБУ тримає «керовану гнучкість»: курс може змінюватися, а резерви згладжують різкі коливання. Дані на ${dateUA(U.last.d)}.</p>`));
 
-  // ================= Ґ: інфляція =================
+  // ================= Інфляція: теплокарта =================
   const C = N.cpi, cm = Object.keys(C).filter(k => k >= '2022-01');
   const cLast = cm.at(-1), cMax = cm.reduce((a, k) => C[k] > C[a] ? k : a, cm[0]);
-  new Chart(document.getElementById('chCpi'), {
-    type: 'line',
-    data: { labels: cm.map(k => `${MS[+k.slice(5, 7) - 1]} ${k.slice(2, 4)}`), datasets: [
-      { data: cm.map(k => C[k]), borderColor: '#e6a23c', backgroundColor: 'rgba(230,162,60,.10)', fill: true, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, tension: .25,
-        labelIdx: [cm.indexOf(cMax), cm.length - 1], labelColor: '#e6a23c' },
-      { data: cm.map(() => 5), borderColor: '#6b7588', borderDash: [5, 5], borderWidth: 1.5, pointRadius: 0, noLabels: true },
-    ] },
-    options: { maintainAspectRatio: false, layout: { padding: { top: 22, right: 10 } },
-      plugins: { legend: { display: false }, valueLabels: { fmt: v => dec(v, 1) + '%' }, tooltip: { ...tip, callbacks: { label: c => c.datasetIndex ? ' ціль НБУ: 5%' : ` ${dec(c.raw, 1)}% за рік` } } },
-      scales: { x: { ...xAxis, ticks: { maxTicksLimit: 9 } }, y: yAxis({ beginAtZero: true, ticks: { maxTicksLimit: 6, callback: v => v + '%' } }) } },
-    plugins: [valueLabels],
-  });
   const [cy, cmm] = cLast.split('-').map(Number);
-  explain('explainCpi', `Найвищою інфляція була <b>${dec(C[cMax], 1)}%</b> (${MNOM[+cMax.slice(5) - 1]} ${cMax.slice(0, 4)}). У ${MNOM[cmm - 1]} ${cy}-го — <b>${dec(C[cLast], 1)}%</b>, а ціль НБУ — 5% (пунктир).
-    ${C[cLast] > 8 ? 'Чесно: ціни знову ростуть швидше, ніж хотілося б, — тому це жовтим.' : 'Ціни ростуть повільніше, ніж у найважчі місяці.'} Як із цінами в рф — у «Гаманці рф».`);
+  const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+  const G0 = [47, 191, 113], W0 = [230, 162, 60], B0 = [240, 97, 109];
+  const cpiColor = v => { const c = v <= 5 ? G0 : v <= 10 ? mix(G0, W0, (v - 5) / 5) : mix(W0, B0, Math.min(1, (v - 10) / 12)); return `rgb(${c})`; };
+  put('hCpi', C[cLast] > 8 ? `Ціни знову прискорились: ${dec(C[cLast], 1)}% за рік` : `Ціни ростуть повільніше: ${dec(C[cLast], 1)}% за рік`);
+  put('cpiHeat', PB.heat(C, { years: [...new Set(cm.map(k => k.slice(0, 4)))], color: cpiColor, fmt: v => dec(v, v >= 10 ? 0 : 1) })
+    + `<div class="heat-key"><span>ціль НБУ 5%</span><span class="ramp" style="background:linear-gradient(90deg,${cpiColor(5)},${cpiColor(10)},${cpiColor(22)})"></span><span>22%+</span></div>`);
+  put('sayCpi', `Найгірше було <b>${dec(C[cMax], 1)}%</b> (${MNOM[+cMax.slice(5) - 1]} ${cMax.slice(0, 4)}), у ${MLOC[cmm - 1]} ${cy}-го — <b>${dec(C[cLast], 1)}%</b>. Як із цінами в рф — у <a href="wallet.html">«Гаманці рф»</a>.`);
 }
 
-// ================= Д: ВВП =================
+// ================= ВВП: розбіжні стовпці =================
 const G = T.gdp;
-new Chart(document.getElementById('chGdp'), {
-  type: 'bar',
-  data: { labels: G.map(g => g.q.replace(' кв. ', ' кв ')), datasets: [{ data: G.map(g => g.v), backgroundColor: G.map(g => g.v >= 0 ? 'rgba(47,191,113,.85)' : 'rgba(230,162,60,.85)'), borderRadius: 4, barPercentage: .65 }] },
-  options: { maintainAspectRatio: false, layout: { padding: { top: 22, bottom: 6 } },
-    plugins: { legend: { display: false }, valueLabels: { fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + dec(Math.abs(v), 1) + '%' }, tooltip: { ...tip, callbacks: { label: c => ` ${dec(c.raw, 1)}% до того самого кварталу торік` } } },
-    scales: { x: { ...xAxis, ticks: { font: { size: 10 } } }, y: yAxis({ suggestedMin: -1.5, suggestedMax: 3.5, ticks: { callback: v => v + '%' } }) } },
-  plugins: [valueLabels],
-});
-explain('explainGdp', `У 2025-му економіка виросла на <b>${dec(T.gdpYear[2025], 1)}%</b>, а у ${CUR}-му топчеться біля нуля: удари по енергетиці й нестача людей.
-  Це не обвал — економіка воює і тримається на рівні торішнього. ${T.gdpNote}
-  Порти тим часом працюють більше: <b>${dec(P.h1[CUR], 1)} млн т</b> за пів року, +${P.h1.changePct}%.`);
-
-// ================= Партнери =================
-const other = A.total - A.military;
-document.getElementById('aidBig').textContent = '≈€' + A.total;
-document.getElementById('aidStack').innerHTML = `<div style="flex:${A.military};background:#3987e5">військова · €${A.military} млрд</div><div style="flex:${other};background:#9085e9">фінансова й гуманітарна · €${other} млрд</div>`;
-document.getElementById('aidKey').innerHTML = `<span>${A.release}; попередній випуск (${A.prevRelease.label}) — ≈€${A.prevRelease.total} млрд</span>`;
-document.getElementById('aidMeta').textContent = 'Kiel Institute рахує лише те, що уряди виділили під конкретні поставки чи виплати, а не обіцянки.';
-explain('explainAid', `За два місяці між випусками трекера сума виросла на <b>≈€${A.total - A.prevRelease.total} млрд</b>. У вересні–жовтні ${CUR}-го партнери виділили приблизно на дві третини більше, ніж за ті самі місяці торік,
-  з них рекордні <b>€${dec(A.energyRecord, 1)} млрд</b> — на енергосистему перед зимою. ${A.chooseOwnWeapons}`);
+put('gdpDiv', PB.diverge(G.map(g => ({ l: g.q.replace(/ кв\. 20(\d\d)$/, ' кв ’$1'), v: g.v })),
+  { min: -1.5, max: 3.5, fmt: v => (v > 0 ? '+' : v < 0 ? '−' : '') + dec(Math.abs(v), 1) + '%' }));
+put('sayGdp', `Після <b>+${dec(T.gdpYear[2025], 1)}%</b> у 2025-му — коливання біля нуля: удари по енергетиці й брак людей. Це не обвал.`);
+put('moreGdp', PB.more(`<p>${T.gdpNote}</p>`));
 
 // ================= Чесно =================
 const notes = [
   { t: 'Угоди замість тюрми', h: `Реальні строки — лише в ${H.realTermsInPleaCases} справах за угодами`,
-    p: `Близько ${H.plea12m.shareNow}% обвинувальних вироків ухвалюють за угодою зі слідством: швидко, але часто це штраф чи внесок на ЗСУ, а не тюрма. За опитуванням TI Ukraine, для 60% українців ефективність суду — це саме реальне покарання чи конфіскація.` },
+    p: `${H.plea12m.shareNow}% обвинувальних вироків — угоди зі слідством. Часто це штраф чи внесок на ЗСУ, а не тюрма.` },
   { t: 'Черга і строки давності', h: `${H.backlog.at(-1).v} справ чекають розгляду`,
-    p: `Черга росла з ${H.backlog[0].v} у ${H.backlog[0].label}-му до ${H.backlog[1].v} і лише цього року вперше трохи скоротилася. Колегія розглядає справу в середньому майже 4 роки, тож через строки давності від відповідальності звільнили вже ${H.statuteFreed.now} осіб за рік (торік — ${H.statuteFreed.before}).` },
-  { t: 'Економіка', h: `ВВП у ${CUR}-му біля нуля, ціни прискорились`,
-    p: `Після зростання у 2025-му економіка у ${CUR}-му вже ${G.filter(g => g.q.endsWith(CUR) && g.v < 0).length} рази за квартал скорочувалась${N ? `, а інфляція — ${dec(Object.values(N.cpi).at(-1), 1)}%` : ''}. Причини — удари по енергетиці й люди, яких бракує. Тил тримається, але йому важко, і це варто знати.` },
+    p: `Справу розглядають майже 4 роки, тож через строки давності за рік звільнили ${H.statuteFreed.now} осіб (торік — ${H.statuteFreed.before}).` },
+  { t: 'Економіка', h: `ВВП біля нуля, ціни прискорились`,
+    p: `Тил тримається, але йому важко — і це варто знати.` },
 ];
-document.getElementById('notes').innerHTML = notes.map(n => `<div class="panel"><div class="h-tag">${n.t}</div><h3>${n.h}</h3><p>${n.p}</p></div>`).join('');
+put('notes', notes.map(n => `<div class="panel"><div class="h-tag">${n.t}</div><h3>${n.h}</h3><p>${n.p}</p></div>`).join(''));
 
 // ================= Джерела =================
-document.getElementById('sources').innerHTML = T.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('')
-  + `<li>Курс, інфляція й резерви — відкриті дані НБУ (bank.gov.ua): <a href="https://bank.gov.ua/ua/open-data/api-dev" target="_blank" rel="noopener">API НБУ</a>, оновлюються на сайті щодня автоматично.</li>`;
-document.getElementById('nbuMeta').textContent = N ? `НБУ — оновлено ${dateUA(N.generatedAt)}; ВВП і порти — вручну, коли виходять нові дані` : '';
+put('sourcesBox', PB.more(`<ol>${T.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('')}
+  <li>Курс, інфляція й резерви — відкриті дані НБУ (bank.gov.ua): <a href="https://bank.gov.ua/ua/open-data/api-dev" target="_blank" rel="noopener">API НБУ</a>, оновлюються на сайті щодня автоматично.</li></ol>`,
+  `Показати всі джерела (${T.sources.length + 1})`));
+$('nbuMeta').textContent = N ? `НБУ — оновлено ${dateUA(N.generatedAt)}; ВВП — вручну` : '';
 document.getElementById('footer').textContent = `Перемогіум · Тил · звіти станом на ${dateUA(T.asOf)}${N ? ` · дані НБУ на ${dateUA(N.generatedAt)}` : ''}`;
 })();
 </script>

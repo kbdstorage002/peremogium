@@ -81,7 +81,7 @@ jobs:
           # Мітка версії, щоб браузери не показували вчорашні цифри з кешу
           for page in index.html year.html calendar.html war.html npz.html recruit.html tyl.html wallet.html nakrylo.html share.html; do
             V=$(date -u +%Y%m%d%H%M)
-            sed -E "s#(data/data\.js|data/npz\.js|data/recruit\.js|data/tyl\.js|data/wallet\.js|data/nbu\.js|assets/nav\.css|assets/nav\.js|assets/years\.js|assets/section\.css|assets/headlines\.js|assets/storycard\.js)\"#\1?v=$V\"#g" "$page" > "dist/$page"
+            sed -E "s#(data/data\.js|data/npz\.js|data/recruit\.js|data/tyl\.js|data/wallet\.js|data/nbu\.js|assets/nav\.css|assets/nav\.js|assets/years\.js|assets/section\.css|assets/blocks\.css|assets/blocks\.js|assets/headlines\.js|assets/storycard\.js)\"#\1?v=$V\"#g" "$page" > "dist/$page"
           done
           find dist -type f
 
