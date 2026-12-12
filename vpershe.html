@@ -79,8 +79,6 @@
   .ev h3 { font-size: 16px; margin: 8px 0 6px; line-height: 1.35; }
   .ev .big { font: 600 22px var(--mono); color: color-mix(in srgb, var(--c) 80%, #fff); margin-bottom: 6px; }
   .ev p { margin: 0 0 8px; font-size: 13.5px; color: var(--text-2); }
-  .ev .before { font-size: 13px; color: var(--text); padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.03); border: 1px dashed var(--border-2); margin-bottom: 10px; }
-  .ev .before::before { content: "До цього: "; font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
   .ev-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font: 11px var(--mono); color: var(--muted); }
   .ev-foot a { color: #8cbcf3; text-decoration: none; }
   .ev-foot a:hover { text-decoration: underline; }
@@ -269,7 +267,6 @@ function card(it) {
     <h3>${esc(it.title)}</h3>
     <div class="big">${esc(it.big)}</div>
     <p>${esc(it.text)}</p>
-    <div class="before">${esc(it.before)}</div>
     <div class="ev-foot"><span>${it.world ? '<span class="world">у світі</span> ' : ''}${KIND[it.kind]} · ${it.url ? `<a href="${it.url}" target="_blank" rel="noopener">${esc(it.src)}</a>` : esc(it.src)}</span>
       <button type="button" class="sh" data-share="${it.id}">Поширити ↗</button></div>
   </article>`;
