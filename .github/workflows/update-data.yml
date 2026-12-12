@@ -91,6 +91,7 @@ jobs:
           mkdir -p dist/data
           cp data/data.js data/data.json data/npz.js data/recruit.js data/tyl.js data/wallet.js data/nbu.js data/vpershe.js dist/data/
           cp -r assets dist/
+          cp .htaccess dist/   # HTML без кешу браузера — щоб після публікації одразу було видно нове
           # Мітка версії, щоб браузери не показували вчорашні цифри з кешу
           for page in index.html year.html calendar.html war.html npz.html recruit.html tyl.html wallet.html nakrylo.html share.html vpershe.html; do
             V=$(date -u +%Y%m%d%H%M)
