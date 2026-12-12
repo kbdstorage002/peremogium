@@ -233,6 +233,14 @@
   .verdict .tag { color: var(--grey); font-weight: 400; }
   .verdict p { margin-top: 16px; font: 600 39px/44px var(--serif); letter-spacing: -.02em; max-width: 22em; }
   .verdict .acts { gap: 8px; }
+  /* Текст у кнопках — по центру по обох осях; кнопки однакової ширини */
+  .btn, .btn.big { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; text-align: center; box-sizing: border-box; }
+  @media (max-width: 860px) {
+    .verdict { padding: 16px 0 0; }
+    .verdict .acts { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .verdict .acts .btn { min-width: 0; padding: 10px 12px; white-space: normal; }
+  }
+  @media (max-width: 560px) { .verdict .acts { grid-template-columns: minmax(0, 1fr); } .verdict .acts .btn { min-height: 44px; } }
   .btn, .btn.big { border-radius: 999px; border: 1px solid var(--ink); background: none; color: var(--ink); font: 600 13px/16px var(--sans); padding: 10px 20px; }
   .btn:hover { background: var(--ink); color: var(--paper); }
   .btn.big.main { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -283,6 +291,13 @@
   .honest { border-color: var(--ink); gap: 8px; }
   .honest .tag { color: var(--ink-2); }
   footer { font: 400 13px/20px var(--sans); }
+  /* Картки «за добу» ділять рядки сітки: число, графік, легенда й пояснення — на одному рівні */
+  .today { row-gap: 0; }
+  .today > .card { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 8px; align-content: start; padding-bottom: 48px; }
+  .today > .card > * { min-width: 0; }
+  .today .card-num { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .today .viz:has(.eq) { height: auto; }
+  .today .line { margin-top: 8px; }
   @media (max-width: 860px) { .verdict p { font-size: 28px; line-height: 32px; } }
   @media (max-width: 560px) { .num, .today .num, .card .num, .fact .num { font-size: 39px; line-height: 40px; } }
 </style>

@@ -104,7 +104,7 @@ document.getElementById('dateEyebrow').textContent = `Дані на ${DATE}`;
 const PICK = [['price', 'pace'], ['losses'], ['npz'], ['recruit'], ['oil', 'fnb'], ['deficit', 'fnb'], ['hacc'], ['reserves', 'aid'], ['aid']];
 const seen = new Set();
 const items = [];
-if (HL.verdict) items.push({ id: 'verdict', section: 'Велика картина', verdict: HL.verdict, color: '#1f4fd1', src: 'Генштаб ЗСУ, DeepState, Мінфін рф', file: 'velyka-kartyna' });
+if (HL.verdict) items.push({ id: 'verdict', section: 'Велика картина', verdict: HL.verdict, color: HL.byId?.[HL.verdictFrom]?.color || '#1f4fd1', src: HL.byId?.[HL.verdictFrom]?.src || 'Генштаб ЗСУ, DeepState, Мінфін рф', file: 'velyka-kartyna' });
 for (const row of PICK) { const h = row.map(id => B[id]).find(x => x && !seen.has(x.id)); if (h) { seen.add(h.id); items.push({ ...h, file: h.id }); } }
 
 const ST = window.PEREMOGIUM_STORY;

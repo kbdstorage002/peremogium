@@ -2,7 +2,7 @@
 // Спільні для головної (речення-висновок), «Мене накрило» (крок за кроком) і картинок для сторіз (share.html).
 //
 // Підключати після data/*.js, які потрібні (кожен необов'язковий: чого немає — того розділу й не буде).
-// Результат: window.PEREMOGIUM_HEADLINES = { list, byId, verdict, asOf }.
+// Результат: window.PEREMOGIUM_HEADLINES = { list, byId, verdict, verdictFrom: pick?.id, asOf }.
 //
 // Кожна цифра: { id, section, href, big, unit, text, tone, color, src }
 //   tone: 'good' — на нашу користь; 'honest' — правда, яка не тішить (показуємо однаково).
@@ -48,6 +48,7 @@
     const pc = price(CUR), pp = price(PREV);
     if (pc && pp) add({
       id: 'price', section: 'Фронт', href: 'war.html', color: C.front, tone: pc > pp ? 'good' : 'honest', ratio: pc / pp,
+      say: pc > pp ? `Цього року рф платить за кожен км² ${times(pc / pp)} дорожче, ніж торік.` : null,
       big: sp(pc), unit: 'свинособак за км²',
       text: pc > pp ? `Стільки рф втрачає вбитими й пораненими за кожен захоплений км² у ${CUR}-му — ${times(pc / pp)} більше, ніж торік (${sp(pp)}).`
         : `Стільки рф втрачає за кожен захоплений км² у ${CUR}-му. Торік — ${sp(pp)}.`,
@@ -63,6 +64,7 @@
     if (curD && prevD) {
       if (rc < rp) add({
         id: 'pace', section: 'Фронт', href: 'year.html', color: C.front, tone: 'good',
+        say: rc > 0 && rp / rc >= 1.3 ? `Цього року рф наступає ${times(rp / rc)} повільніше, ніж торік.` : rc <= 0 ? `Цього року сили оборони звільняють більше, ніж рф захоплює.` : null,
         big: dec(Math.max(rc, 0)), unit: 'км² на добу',
         text: `Так повільно просувається рф у ${CUR}-му (захоплене мінус звільнене). Торік було ${dec(rp)} км² на добу — ${rc <= 0 ? 'тепер вона загалом не просувається' : `тепер на ${Math.round((1 - rc / rp) * 100)}% повільніше`}.`,
         src: 'DeepState',
@@ -80,6 +82,7 @@
     const LW = D.territory.lastWeek;
     if (LW && LW.liberated > LW.gained && LW.liberated >= 5) add({
       id: 'week', section: 'Фронт', href: 'year.html', color: C.tyl, tone: 'good',
+      say: `За останній тиждень сили оборони звільнили більше землі, ніж рф захопила.`,
       big: '+' + dec(LW.liberated - LW.gained), unit: 'км² на нашу користь',
       text: `За тиждень ${dm(LW.from)} – ${dm(LW.to)} сили оборони звільнили ${dec(LW.liberated)} км², а рф захопила ${dec(LW.gained)}.`,
       src: 'DeepState',
@@ -100,6 +103,7 @@
     const OG = D.oilGas;
     if (OG?.year === CUR && OG.changePct) add({
       id: 'oil', section: 'Гаманець рф', href: 'wallet.html', color: C.oil, tone: OG.changePct < 0 ? 'good' : 'honest',
+      say: OG.changePct <= -10 ? `Нафтогазові доходи рф упали на ${Math.abs(OG.changePct)}% проти торішніх.` : null,
       big: `${OG.changePct < 0 ? '−' : '+'}${Math.abs(OG.changePct)}%`, unit: 'нафтогазові доходи',
       text: `Стільки рф ${OG.changePct < 0 ? 'недоотримала' : 'отримала більше'} від нафти й газу за ${OG.period} ${CUR}-го проти торішнього. Мінфін рф урізав річний план з ${dec(OG.planOld, 2)} до ${dec(OG.planNew, 2)} трлн ₽.`,
       src: 'Мінфін рф',
@@ -113,6 +117,7 @@
     const plants = new Set(s26.map(s => s.id)).size;
     if (s26.length) add({
       id: 'npz', section: 'НПЗдець', href: 'npz.html', color: C.npz, tone: 'good',
+      say: s25.length && s26.length / s25.length >= 1.2 ? `Цього року дрони влучають по НПЗ рф ${times(s26.length / s25.length)} частіше, ніж торік.` : null,
       big: String(s26.length), unit: `${plural(s26.length, ['влучання', 'влучання', 'влучань'])} по НПЗ рф у ${CUR}`,
       text: `${plants} ${plural(plants, ['завод', 'заводи', 'заводів'])} уражено цього року${s25.length && s26.length > s25.length ? `, а влучань ${times(s26.length / s25.length)} більше, ніж за той самий час торік` : ''}.`,
       src: 'Вікіпедія, відкриті джерела',
@@ -126,6 +131,7 @@
     const cov = y => K['y' + y] / loss(y) * 100;
     if (loss(c) && loss(p)) add({
       id: 'recruit', section: 'срекрутинг', href: 'recruit.html', color: C.rec, tone: cov(c) < cov(p) ? 'good' : 'honest',
+      say: cov(c) < 90 && cov(c) < cov(p) ? `Набір в армію рф покриває лише ${Math.round(cov(c))}% її втрат.` : null,
       big: Math.round(cov(c)) + '%', unit: 'втрат покриває набір',
       text: `За ${K.period} ${c}-го рф набрала в армію ${sp(K['y' + c] / 1000)} тис., а втратила ${sp(loss(c) / 1000)} тис. Торік набір покривав ${Math.round(cov(p))}%.`,
       src: 'оцінка Я. Клюге, Генштаб ЗСУ',
@@ -137,6 +143,7 @@
     const L = WL.fnb.liquid, first = L[0], last = L.at(-1);
     add({
       id: 'fnb', section: 'Гаманець рф', href: 'wallet.html', color: C.wallet, tone: 'good', drop: Math.round((1 - last.v / first.v) * 100),
+      say: `«Подушка» рф схудла на ${Math.round((1 - last.v / first.v) * 100)}% з початку 2022-го.`,
       big: dec(last.v, 2), unit: 'трлн ₽ у «подушці»',
       text: `Стільки лишилося в ліквідній частині ФНБ на ${WL.fnb.asOf} — на ${Math.round((1 - last.v / first.v) * 100)}% менше, ніж на початку 2022-го (${dec(first.v, 2)} трлн). Це ${dec(WL.fnb.liquidPctGdp)}% ВВП рф.`,
       src: 'Мінфін рф',
@@ -144,6 +151,7 @@
     const df = WL.deficit;
     add({
       id: 'deficit', section: 'Гаманець рф', href: 'wallet.html', color: C.wallet, tone: 'good',
+      say: df.ytd[WL.cur] / df.ytd[WL.prev] >= 1.1 ? `Діра в бюджеті рф на ${Math.round((df.ytd[WL.cur] / df.ytd[WL.prev] - 1) * 100)}% більша, ніж торік.` : null,
       big: dec(df.ytd[WL.cur], 1), unit: 'трлн ₽ дефіциту',
       text: `Діра в бюджеті рф за ${df.period} ${WL.cur}-го — на ${Math.round((df.ytd[WL.cur] / df.ytd[WL.prev] - 1) * 100)}% більша, ніж торік (${dec(df.ytd[WL.prev], 1)} трлн). А 2025-й рф закінчила з дефіцитом ${dec(df.year2025.v, 1)} трлн, хоча планувала ${dec(df.year2025.planOriginal, 1)}.`,
       src: 'Мінфін рф',
@@ -190,16 +198,14 @@
   }
 
   // ================= Речення-висновок для головної =================
-  // Дві найсильніші цифри з різних розділів: фронт + гроші рф (або тил). Порядок пріоритету нижче.
+  // Один короткий факт — найяскравіший на сьогодні. Кандидати — цифри з полем say
+  // (кожна має поріг, нижче якого факт не вражає і не потрапляє в набір).
+  // Щодня — наступний: індекс від дати даних, тож головна, «Поділитись» і «Мене накрило» показують те саме.
   const byId = Object.fromEntries(list.map(h => [h.id, h]));
-  const parts = [];
-  const pr = byId.price, oil = byId.oil, fnb = byId.fnb, wk = byId.week, pace = byId.pace;
-  if (pr?.tone === 'good') parts.push(`рф платить за кожен км² ${times(pr.ratio)} дорожче, ніж торік`);
-  else if (pace) parts.push('рф просувається повільніше, ніж торік');
-  if (wk) parts.push('за останній тиждень ми звільнили більше, ніж втратили');
-  if (oil?.tone === 'good') parts.push(`її нафтогазові доходи впали на ${oil.big.replace('−', '')} проти торішніх`);
-  else if (fnb) parts.push(`її «подушка» схудла на ${fnb.drop}% з початку 2022-го`);
-  const verdict = parts.length ? `Цього року ${parts.slice(0, 2).join(', а ')}.` : '';
+  const pool = list.filter(h => h.tone === 'good' && h.say);
+  const dayN = Math.floor(Date.parse((D?.generatedAt || new Date().toISOString()).slice(0, 10)) / 864e5);
+  const pick = pool.length ? pool[dayN % pool.length] : null;
+  const verdict = pick ? pick.say : '';
 
-  window.PEREMOGIUM_HEADLINES = { list, byId, verdict, asOf: D?.generatedAt?.slice(0, 10), cur: CUR };
+  window.PEREMOGIUM_HEADLINES = { list, byId, verdict, verdictFrom: pick?.id, asOf: D?.generatedAt?.slice(0, 10), cur: CUR };
 })();

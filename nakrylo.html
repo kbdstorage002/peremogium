@@ -137,7 +137,8 @@ const ORDER = ['price', 'pace', 'week', 'losses', 'recruit', 'npz', 'oil', 'fnb'
 const steps = ORDER.map(id => B[id]).filter(Boolean);
 
 // Крок 0: три речення й одна цифра
-const lead = B.price || steps[0];
+// цифра першого екрана — з того самого факту, що й сьогоднішнє речення «Великої картини»
+const lead = B[H.verdictFrom] || B.price || steps[0];
 const three = [
   H.verdict,
   B.hacc && `Корупціонерів судять частіше, ніж будь-коли: ${B.hacc.big} вироків антикорупційного суду за рік. Скандал — це коли систему ловлять.`,
@@ -151,7 +152,7 @@ const MG = ['січня','лютого','березня','квітня','тра�
 const dd = H.asOf ? new Date(H.asOf + 'T00:00:00Z') : new Date();
 const DATE = `${dd.getUTCDate()} ${MG[dd.getUTCMonth()]} ${dd.getUTCFullYear()}`;
 const current = () => i < 0
-  ? { id: 'verdict', file: 'velyka-kartyna', section: 'Велика картина', verdict: H.verdict, color: lead.color, src: 'Генштаб ЗСУ, DeepState, Мінфін рф' }
+  ? { id: 'verdict', file: 'velyka-kartyna', section: 'Велика картина', verdict: H.verdict, color: lead.color, src: lead.src || 'Генштаб ЗСУ, DeepState, Мінфін рф' }
   : steps[i];
 async function doShare(btn) {
   const ST = window.PEREMOGIUM_STORY, out = document.getElementById('shared');

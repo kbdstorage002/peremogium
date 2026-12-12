@@ -286,3 +286,25 @@ td { font-family: var(--sans); }
 td:first-child { font-family: var(--serif); font-size: 15px; }
 tr.cur td, tr.hl td { background: none; }
 tr.cur td:first-child { font-weight: 600; }
+
+/* ---------- Рівні рядки ----------
+   Картки одного ряду ділять рядки сітки (subgrid): підписи, числа, графіки й пояснення
+   стоять на одному рівні, хоч би скільки рядків займав заголовок чи бейдж.
+   Відступ між рядами карток — padding-bottom, бо row-gap лягав би й усередину карток.
+   В одну колонку (мобілка) сусідів немає — і зайвих порожнеч теж. */
+.kpis, #insights { row-gap: 0; }
+.kpis > .panel { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; align-content: start; padding-bottom: 48px; }
+#insights > .panel { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; padding-bottom: 48px; }
+.kpis > .panel > *, #insights > .panel > * { min-width: 0; }
+/* одиниця завжди під числом — інакше в одних картках вона в рядку, в інших переноситься */
+.kpi-val small { display: block; margin: 8px 0 0; }
+.badge, .badge.good, .badge.bad, .badge.warn { white-space: normal; }
+/* Панелі з графіками поруч: заголовок · підзаголовок · графік · висновок · «Нюанси».
+   Графік притиснутий догори (без центрування в порожнечі), висновки — на одному рівні. */
+:is(.charts, .grid-2-1, .grid-1-2) > .panel.blk { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+:is(.charts, .grid-2-1, .grid-1-2) > .panel.blk > * { min-width: 0; align-self: start; }
+:is(.charts, .grid-2-1, .grid-1-2) > .panel.blk > .say { margin-top: 24px; }
+/* «Чесно» і «Як читати»: позначка · заголовок · текст · цифра/«Нюанси» */
+.honest, .notes { row-gap: 0; }
+:is(.honest, .notes) > .panel { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; padding-bottom: 48px; }
+:is(.honest, .notes) > .panel > * { min-width: 0; align-self: start; }
