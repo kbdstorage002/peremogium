@@ -2,7 +2,12 @@ name: Оновлення даних і публікація
 
 on:
   schedule:
-    - cron: '0 6 * * *'     # щодня о 06:00 UTC = 08:00 за Києвом узимку (09:00 улітку), після ранкового зведення Генштабу
+    # Кілька спроб щоранку: GitHub запускає розклад із запізненням (на «круглій» годині — до 2–4 год),
+    # а зведення Генштабу виходить близько 7–8 ранку. Хвилина 7, а не 0 — там черга коротша.
+    # UTC 04:07–07:07 = 06:07–09:07 за Києвом узимку, 07:07–10:07 улітку.
+    # Комітимо й заливаємо лише тоді, коли цифри справді змінилися (scripts/data-changed.mjs),
+    # тож зайві запуски нічого не ламають і не смітять у git.
+    - cron: '7 4,5,6,7 * * *'
   workflow_dispatch: {}     # ручний запуск з вкладки Actions
   push:
     branches: [main]
@@ -62,20 +67,26 @@ jobs:
         continue-on-error: true   # якщо НБУ недоступний — лишаються вчорашні цифри
         run: npm run update:nbu
       - name: Закомітити оновлені дані
+        id: commit
         if: github.event_name != 'push'
         run: |
-          if git diff --quiet -- data/; then
-            echo "Дані не змінилися"
+          if ! node scripts/data-changed.mjs; then
+            git checkout -- data/          # лишаємо закомічене: на сайт іде те саме, що в репозиторії
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "peremogium-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
           git commit -m "Оновлення даних $(date -u +%Y-%m-%d)"
-          git push
+          # якщо тим часом у main з'явився інший коміт (правка дизайну) — стаємо поверх нього
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # ---------- 2. Публікація на хостинг ----------
+      # За розкладом заливаємо лише нові цифри; правки дизайну (push) і ручний запуск — завжди
       - name: Зібрати файли сайту
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
         run: |
           mkdir -p dist/data
           cp data/data.js data/data.json data/npz.js data/recruit.js data/tyl.js data/wallet.js data/nbu.js data/vpershe.js dist/data/
@@ -88,6 +99,7 @@ jobs:
           find dist -type f
 
       - name: Залити на хостинг
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
         env:
           PROTO: ${{ secrets.DEPLOY_PROTOCOL }}   # ftp, ftps або sftp
           HOST: ${{ secrets.DEPLOY_HOST }}
