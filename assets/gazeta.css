@@ -1,0 +1,288 @@
+/* =====================================================================
+   Перемогіум · «Газета» — спільна типографічна система.
+   Підключається ОСТАННЬОЮ на кожній сторінці (перед </head>), тож перекриває вбудовані стилі сторінок.
+
+   Два голоси:
+     антиква (Source Serif 4) — те, що читають: заголовки, текст, великі цифри;
+     гротеск (Inter)          — апарат: меню, підписи, джерела, осі, таблиці.
+   Без курсиву. Два накреслення: звичайне й напівжирне.
+
+   Шкала кеглів (кварта 1,25 від 16): 13 · 16 · 20 · 25 · 49 · 61.
+   Ритм: інтерліньяж 24px, відступи кратні 8.
+   Сітка асиметрична: зліва поле заголовка секції, справа зміст. Вирівнювання — по лівому краю.
+
+   Колір: тексти й апарат — чорнило й сірі; кольори — лише в даних (роки, графіки, шкали).
+   Лінійки: товста (2px) відкриває секцію, тонка (1px чорнило) — блок, волосна — ділить усередині.
+   ===================================================================== */
+
+:root {
+  color-scheme: light;
+  --paper: #f5f2ec; --ink: #17191e; --ink-2: #4a4e57; --grey: #6c6f76; --hair: #d8d1c5; --hair-2: #c9c0b1;
+  --serif: "Source Serif 4", Georgia, serif; --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --side: 216px; --gut: 48px;
+
+  /* Старі назви змінних сторінок → значення «Газети», щоб вбудовані стилі підхопили тему */
+  --bg: var(--paper); --panel: var(--paper); --panel-2: var(--paper);
+  --border: var(--hair); --border-2: var(--hair-2);
+  --text: var(--ink); --text-2: var(--ink-2); --muted: var(--grey); --accent: var(--ink);
+  --good: #2e7d4f; --good-bg: transparent; --bad: #b8402a; --bad-bg: transparent;
+  --warn: #a8741a; --blood: #a43b33; --fire: #c2643f;
+  --cur: var(--y2026, #1f4fd1); --prev: var(--y2025, #c08a1a);
+  --mono: var(--sans);
+  --r: 0px;
+}
+
+/* ---------- Основа ---------- */
+html { background: var(--paper); }
+body {
+  background: var(--paper) !important; color: var(--ink);
+  font: 400 16px/24px var(--serif);
+  font-variant-numeric: lining-nums proportional-nums;
+  -webkit-font-smoothing: antialiased;
+}
+em, i:not([class]), .ital { font-style: normal; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+.wrap { max-width: 1200px; padding: 0 32px; }
+::selection { background: rgba(31, 79, 209, .18); }
+
+/* ---------- Шапка ---------- */
+header { padding: 32px 0 0; border-bottom: 0; }
+.logo { color: var(--ink); }
+.logo svg { height: 20px; }
+h1 { margin: 64px 0 0; font: 600 61px/64px var(--serif); letter-spacing: -.02em; }
+.sub, .sub.short { margin: 24px 0 0; max-width: 30em; font: 400 25px/32px var(--serif); color: var(--ink-2); font-variant-numeric: oldstyle-nums proportional-nums; }
+.sub b { color: var(--ink); font-weight: 600; }
+.sub a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hair-2); }
+
+/* «Звідки цифри» під заголовком */
+.osint, details.osint {
+  margin-top: 24px; max-width: 46em; padding: 0; border: 0; border-radius: 0; background: none;
+  font: 400 13px/20px var(--sans); color: var(--grey); display: block;
+}
+details.osint summary { gap: 8px 16px; }
+.osint .ic { padding: 0; border: 0; border-radius: 0; font: 600 13px/20px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.osint b { color: var(--ink); }
+details.osint summary .tog { font: 400 13px/20px var(--sans); color: var(--grey); border-bottom: 1px solid var(--hair-2); }
+.kinds { font: 400 13px/20px var(--sans); gap: 4px 24px; }
+.years-legend { font: 400 13px/16px var(--sans); color: var(--grey); gap: 8px 24px; margin-top: 24px; }
+.years-legend i { border-radius: 0; width: 12px; height: 4px; vertical-align: 3px; }
+
+/* ---------- Секція: поле зліва, зміст справа ---------- */
+section:has(> .sec-head) {
+  display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--gut);
+  margin-top: 96px; padding: 16px 0 0; border-top: 2px solid var(--ink);
+}
+section:has(> .sec-head) > * { grid-column: 2; min-width: 0; }
+section:has(> .sec-head) > .sec-head {
+  grid-column: 1; grid-row: 1 / span 40; align-self: start; position: sticky; top: 64px;
+  display: block; margin: 0;
+}
+.sec-head .eyebrow { display: flex; align-items: baseline; gap: 8px; font: 400 13px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--grey); }
+.sec-head .sec-n { font: 400 20px/24px var(--serif); color: var(--grey); }
+.sec-head h2, h2 { margin: 8px 0 0; font: 600 25px/32px var(--serif); letter-spacing: -.01em; }
+.sec-meta, .sec-meta.mono { margin-top: 16px; max-width: none; font: 400 13px/20px var(--sans); color: var(--grey); }
+/* Блоки секції: вертикальний ритм */
+section:has(> .sec-head) > * + *:not(.sec-head) { margin-top: 64px; }
+section:has(> .sec-head) > .sec-head + * { margin-top: 0; }
+
+/* ---------- Блок (колишня «панель») ---------- */
+.panel {
+  background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; box-shadow: none;
+  padding: 8px 0 0;
+}
+.ch-title, .blk h3, h3 { font: 600 20px/24px var(--serif); letter-spacing: -.005em; }
+.ch-sub, .blk .ch-sub { margin: 8px 0 24px; font: 400 13px/16px var(--sans); color: var(--grey); }
+.say { margin: 24px 0 0; max-width: 34em; font: 400 16px/24px var(--serif); color: var(--ink-2); font-variant-numeric: oldstyle-nums proportional-nums; }
+.say b { color: var(--ink); font-weight: 600; }
+.say a, details.more a, .sources a, .kpi-human a, .notes a {
+  color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--hair-2);
+}
+.say a:hover, details.more a:hover, .sources a:hover { border-bottom-color: var(--ink); }
+
+/* Сітки блоків */
+.kpis { gap: 48px 32px; }
+.charts, .grid-2-1, .grid-1-2 { gap: 64px 48px; }
+.grid-2-1 { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); }
+.grid-1-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); }
+.grid-2-1 + .grid-2-1, .grid-2-1 + .grid-1-2, .grid-1-2 + .grid-2-1 { margin-top: 64px; }
+.charts.three { gap: 48px 32px; }
+
+/* ---------- KPI ---------- */
+.kpi-top { min-height: 0; align-items: baseline; }
+.kpi-label { font: 600 13px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.badge, .badge.good, .badge.bad, .badge.warn {
+  padding: 0; border-radius: 0; background: none; box-shadow: none;
+  font: 600 13px/16px var(--sans); white-space: nowrap;
+}
+.badge.good { color: var(--good); } .badge.bad { color: var(--bad); } .badge.warn { color: var(--warn); }
+.kpi-val, .bignum {
+  margin: 16px 0 8px; font: 600 49px/48px var(--serif); letter-spacing: -.025em;
+  font-variant-numeric: lining-nums tabular-nums; color: var(--ink);
+}
+.kpi-val .v26 { color: var(--ink); }
+.kpi-val small, .bignum small { display: inline-block; margin-left: 8px; font: 400 13px/16px var(--sans); letter-spacing: 0; color: var(--grey); vertical-align: baseline; }
+.ybars { gap: 8px; margin-top: 16px; }
+.yb { gap: 8px; font: 400 13px/16px var(--sans); color: var(--grey); font-variant-numeric: lining-nums tabular-nums; }
+.yb .track { height: 4px; border-radius: 0; background: none; overflow: visible; }
+.yb .fill { border-radius: 0; opacity: .55; }
+.yb.cur .fill { opacity: 1; height: 6px; margin-top: -1px; }
+.yb b { font-weight: 400; color: var(--ink-2); }
+.yb.cur b, .yb.cur span:first-child { color: var(--ink); font-weight: 600; }
+.kpi-human { margin-top: 24px; padding-top: 8px; border-top: 1px solid var(--hair); font: 400 15px/24px var(--serif); color: var(--ink-2); font-variant-numeric: oldstyle-nums proportional-nums; }
+.kpi-human b { color: var(--ink); font-weight: 600; }
+.vs { font: 400 13px/20px var(--sans); color: var(--grey); gap: 4px 16px; margin: 8px 0 16px; }
+.vs b { color: var(--ink); }
+
+/* Позначки факт / оцінка / розрахунок — тихий апарат */
+.tagk, .tagk.est, .tagk.der {
+  padding: 0; border: 0; border-radius: 0; margin-left: 4px;
+  font: 400 12px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--grey); vertical-align: baseline;
+}
+.tagk::before { content: "· "; }
+
+/* Пояснювальні вставки */
+.explain {
+  margin-top: 24px; padding: 8px 0 0; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none;
+  font: 400 15px/24px var(--serif); color: var(--ink-2);
+}
+.explain b { color: var(--ink); }
+.explain .lbl { margin-bottom: 4px; font: 600 13px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+/* Нюанси */
+details.more { margin-top: 16px; font: 400 15px/24px var(--serif); color: var(--ink-2); }
+details.more summary { gap: 6px; font: 400 13px/16px var(--sans); letter-spacing: 0; color: var(--grey); }
+details.more summary:hover { color: var(--ink); }
+details.more summary::before, details.more[open] summary::before { width: auto; height: auto; border: 0; border-radius: 0; font: 400 13px/16px var(--sans); }
+details.more > div { margin-top: 8px; padding: 0 0 0 16px; border-left: 1px solid var(--hair-2); }
+details.more b { color: var(--ink); }
+
+/* «Що не так добре» */
+.notes { gap: 48px 32px; }
+.notes .panel { border-top: 2px solid var(--ink); }
+.h-tag { font: 600 13px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.notes h3 { margin: 8px 0 0; font: 600 20px/24px var(--serif); }
+.notes p { margin-top: 8px; font: 400 15px/24px var(--serif); color: var(--ink-2); font-variant-numeric: oldstyle-nums proportional-nums; }
+.notes p b { color: var(--ink); }
+
+/* Джерела */
+.sources ol { padding-left: 24px; font: 400 13px/20px var(--sans); color: var(--ink-2); }
+.sources li { margin: 8px 0; }
+
+footer { margin-top: 96px; padding: 16px 0 96px; border-top: 2px solid var(--ink); font: 400 13px/20px var(--sans); color: var(--grey); }
+.err { border-radius: 0; font: 400 15px/24px var(--sans); }
+
+/* ---------- Візуальні блоки (assets/blocks.js) ---------- */
+.track { background: rgba(23, 25, 30, .07); border-radius: 0; }
+.fill { border-radius: 0; }
+.spark-x, .heat-key { font: 400 12px/16px var(--sans); color: var(--grey); }
+.heat { font: 400 11px/16px var(--sans); gap: 2px; font-variant-numeric: lining-nums tabular-nums; }
+.heat .c { border-radius: 0; font-weight: 400; }
+.heat .c.empty { background: rgba(23, 25, 30, .04); }
+.heat-key .ramp { border-radius: 0; }
+.dotrow { font: 400 13px/16px var(--sans); font-variant-numeric: lining-nums tabular-nums; }
+.dotrow b { font: 600 16px/24px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.dotrow.dim { opacity: .5; }
+.dots-sep { border-top: 1px solid var(--hair); }
+.dvr { font: 400 13px/16px var(--sans); color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+.dvr .ax i { border-radius: 0; }
+.steps .st b { font: 600 20px/24px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.steps .st .col i { border-radius: 0; }
+.steps .st > span { font: 400 12px/16px var(--sans); color: var(--grey); }
+.batt-body { border: 1px solid var(--ink); border-radius: 0; }
+.batt-body > i { border-radius: 0; }
+.batt-body > b { font: 600 20px/24px var(--serif); }
+.batt-cap { background: var(--ink); border-radius: 0; }
+.batt-body > em span { font: 400 12px/16px var(--sans); }
+
+/* Лічильники, воронки, «ціна людини», гантелі */
+.cnt-h, .fn-h { font: 400 15px/24px var(--serif); }
+.cnt-h b, .fn-h b { font: 600 20px/24px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.cnt-n, .fn-n { font: 400 12px/16px var(--sans); color: var(--grey); }
+.cnt .track, .fn .track { height: 8px; border-radius: 0; }
+.cnt .fill, .fn .fill { border-radius: 0; }
+.fn .fill { background: var(--y2026, #1f4fd1); }
+.lrow .nm { font: 600 15px/20px var(--serif); }
+.lrow .nm span { font: 400 12px/16px var(--sans); color: var(--grey); }
+.lrow .bar { border-radius: 0; background: rgba(23, 25, 30, .05); }
+.lrow .seg { font: 600 12px/16px var(--sans); color: #fff; border-right: 1px solid var(--paper); }
+.lrow .tot { font: 600 20px/24px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.lkey, .db-scale { font: 400 12px/16px var(--sans); color: var(--grey); }
+.lkey i { border-radius: 0; }
+.dbr { font: 400 15px/20px var(--serif); }
+.dbr .nm span { font: 400 12px/16px var(--sans); color: var(--grey); }
+.dbr .ax::before { background: rgba(23, 25, 30, .1); }
+.dbr .ln { background: var(--good); opacity: .5; border-radius: 0; }
+.dbr .dot.from { background: #b7b9be; box-shadow: 0 0 0 2px var(--paper); }
+.dbr .dot.to { background: var(--good); box-shadow: 0 0 0 2px var(--paper); }
+.dbr .v { font: 400 13px/16px var(--sans); font-variant-numeric: lining-nums tabular-nums; }
+.stack { border-radius: 0; }
+.stack div { font: 600 12px/16px var(--sans); color: #fff; }
+.mini { font: 400 13px/20px var(--sans); color: var(--ink-2); }
+.mini b { color: var(--ink); }
+
+/* Таблиці — гротеск, рівні цифри */
+table { font: 400 13px/20px var(--sans); font-variant-numeric: lining-nums tabular-nums; border-collapse: collapse; }
+th { font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; }
+
+/* ---------- Адаптивність ---------- */
+@media (max-width: 1080px) {
+  :root { --side: 168px; --gut: 32px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charts, .grid-2-1, .grid-1-2, .charts.three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
+  section:has(> .sec-head) { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
+  section:has(> .sec-head) > .sec-head { grid-column: 1; grid-row: auto; position: static; margin-bottom: 32px; }
+  section:has(> .sec-head) > * { grid-column: 1; }
+  section:has(> .sec-head) > .sec-head + * { margin-top: 0; }
+  h1 { margin-top: 40px; font-size: 49px; line-height: 48px; }
+  .sub, .sub.short { font-size: 20px; line-height: 28px; }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+  .kpi-val, .bignum { font-size: 39px; line-height: 40px; }
+}
+
+/* KPI у вузькій колонці: підпис і бейдж — один під одним */
+.kpi-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+details.osint summary .tog { margin-left: 0; }
+
+/* Воронка: одна шкала синього; суцільний — етап, про який заголовок */
+.fn .fill { opacity: .28; }
+.fn.hl .fill { opacity: 1; }
+.fn.hl .fn-h span { font-weight: 600; }
+.fn.hl .fn-n { color: var(--ink); }
+
+/* Легенда шкали (PB.rampKey) */
+.ramp-key { margin: 24px 0 0 40px; max-width: 400px; font: 400 12px/16px var(--sans); color: var(--grey); }
+.ramp-key .ramp { height: 8px; }
+.ramp-key .ticks { position: relative; height: 24px; }
+.ramp-key .ticks span { position: absolute; top: 8px; transform: translateX(-50%); white-space: nowrap; }
+.ramp-key .ticks span:first-child { transform: none; }
+.ramp-key .ticks span:last-child { transform: translateX(-100%); }
+.ramp-key .ticks .goal { color: var(--ink); font-weight: 600; }
+.ramp-key .ticks .goal::before { content: ""; position: absolute; left: 50%; top: -16px; height: 14px; border-left: 1px solid var(--ink); }
+@media (max-width: 560px) { .ramp-key { margin-left: 0; } }
+
+/* Підказки графіків — без заокруглень */
+
+/* ---------- Керування: перемикачі, кнопки (сторінки «Фронту») ---------- */
+.seg { padding: 0; gap: 0 20px; background: none; border: 0; border-radius: 0; }
+.seg button, .seg button.on { padding: 8px 0; border-radius: 0; border-bottom: 2px solid transparent; box-shadow: none; background: none; font: 400 13px/16px var(--sans); color: var(--grey); }
+.seg button:hover { color: var(--ink); }
+.seg button.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+header .btn { padding: 8px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; font: 400 13px/16px var(--sans); color: var(--grey); }
+header .btn.on { color: var(--ink); font-weight: 600; }
+header .btn .dot, header .btn.on .dot { box-shadow: none; }
+.dot { box-shadow: none; }
+/* Розгортання таблиць і джерел */
+details > summary { border-radius: 0; }
+/* Таблиці */
+th { font: 600 12px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); border-bottom: 1px solid var(--ink); }
+td { font-family: var(--sans); }
+td:first-child { font-family: var(--serif); font-size: 15px; }
+tr.cur td, tr.hl td { background: none; }
+tr.cur td:first-child { font-weight: 600; }

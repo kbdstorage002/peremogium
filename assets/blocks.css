@@ -10,7 +10,7 @@
 .blk .grow { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .say { margin: 14px 0 0; font-size: 14px; color: var(--text-2); line-height: 1.5; }
 .say b { color: var(--text); font-weight: 600; }
-.say a, details.more a { color: #8cbcf3; text-decoration: none; border-bottom: 1px solid rgba(140,188,243,.3); }
+.say a, details.more a { color: #17191e; text-decoration: none; border-bottom: 1px solid rgba(23,25,30,.3); }
 details.more { margin-top: 10px; font-size: 13px; color: var(--text-2); line-height: 1.5; }
 details.more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 7px; font: 500 11.5px var(--mono); letter-spacing: .04em; color: var(--muted); user-select: none; }
 details.more summary:hover { color: var(--accent); }
@@ -53,7 +53,7 @@ details.osint > div { margin-top: 10px; }
 .heat .mh { color: var(--muted); text-align: center; padding-bottom: 2px; }
 .heat .yl { color: var(--text-2); align-self: center; }
 .heat .c { height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: rgba(8,10,15,.88); font-weight: 600; }
-.heat .c.empty { background: rgba(255,255,255,.03); }
+.heat .c.empty { background: rgba(23,25,30,.048); }
 .heat-key { display: flex; align-items: center; gap: 8px; margin-top: 10px; font: 11px var(--mono); color: var(--muted); }
 .heat-key .ramp { flex: 0 0 160px; height: 8px; border-radius: 4px; }
 

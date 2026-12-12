@@ -12,12 +12,14 @@
   const SITE = 'calmnessuniverse.art/peremogium';
   const LOGO_VB = { x: 6.5, y: -76.7, w: 903.9, h: 78.4 };
   const SIZE = { story: [1080, 1920], square: [1080, 1080] };
-  const MONO = '"JetBrains Mono", monospace', SANS = 'Inter, system-ui, sans-serif';
+  // «Газета»: антиква для того, що читають, гротеск для апарату; папір і чорнило, колір — лише в цифрі
+  const SERIF = '"Source Serif 4", Georgia, serif', SANS = 'Inter, system-ui, sans-serif';
+  const PAPER = '#f5f2ec', INK = '#17191e', INK2 = '#4a4e57', GREY = '#6c6f76';
   let logoPath = null;
   const logo = () => logoPath ??= new Path2D(document.querySelector('.logo svg path')?.getAttribute('d') || '');
 
   const ready = document.fonts
-    ? Promise.all(['600 100px "JetBrains Mono"', '500 40px "JetBrains Mono"', '400 40px Inter', '500 40px Inter', '700 40px Inter'].map(f => document.fonts.load(f))).catch(() => {})
+    ? Promise.all(['600 100px "Source Serif 4"', '400 40px "Source Serif 4"', '400 40px Inter', '600 40px Inter'].map(f => document.fonts.load(f))).catch(() => {})
     : Promise.resolve();
 
   function wrap(ctx, text, maxW) {
@@ -35,44 +37,43 @@
   function draw(cv, it, { format = 'story', date = '' } = {}) {
     const [W, H] = SIZE[format]; cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d'), sq = format === 'square';
-    // Фон: колір розділу згори, синій знизу
-    ctx.fillStyle = '#080a0f'; ctx.fillRect(0, 0, W, H);
-    const g1 = ctx.createRadialGradient(W * .5, -H * .05, 0, W * .5, -H * .05, H * .7); g1.addColorStop(0, it.color + '55'); g1.addColorStop(1, 'transparent');
-    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
-    const g2 = ctx.createRadialGradient(W * .5, H * 1.1, 0, W * .5, H * 1.1, H * .65); g2.addColorStop(0, 'rgba(57,135,229,.28)'); g2.addColorStop(1, 'transparent');
-    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
 
     const PAD = 90, top = sq ? 90 : 270, bottom = sq ? H - 80 : H - 250;   // безпечні зони сторіз (інтерфейс Instagram)
     const lw = sq ? 380 : 460, s = lw / LOGO_VB.w;
-    ctx.save(); ctx.translate(PAD - LOGO_VB.x * s, top - LOGO_VB.y * s); ctx.scale(s, s); ctx.fillStyle = '#e8ecf3'; ctx.fill(logo()); ctx.restore();
-    ctx.font = `500 ${sq ? 28 : 32}px ${MONO}`; ctx.fillStyle = '#7d879b'; ctx.textBaseline = 'top';
+    ctx.save(); ctx.translate(PAD - LOGO_VB.x * s, top - LOGO_VB.y * s); ctx.scale(s, s); ctx.fillStyle = INK; ctx.fill(logo()); ctx.restore();
+    ctx.textBaseline = 'top';
+    ctx.font = `400 ${sq ? 28 : 32}px ${SANS}`; ctx.fillStyle = GREY;
     ctx.fillText(date, PAD, top + LOGO_VB.h * s + 22);
 
-    let y = sq ? top + 200 : top + 360;
-    ctx.font = `600 ${sq ? 30 : 36}px ${MONO}`; ctx.fillStyle = it.color;
-    ctx.fillText((it.tone === 'honest' ? 'Чесно · ' : '') + it.section.toUpperCase(), PAD, y);
-    y += sq ? 64 : 90;
+    // Товста лінійка відкриває «шпальту»
+    let y = sq ? top + 170 : top + 320;
+    ctx.fillStyle = INK; ctx.fillRect(PAD, y, W - PAD * 2, 6);
+    y += sq ? 36 : 48;
+    ctx.font = `600 ${sq ? 30 : 36}px ${SANS}`; ctx.fillStyle = INK2;
+    ctx.fillText((it.tone === 'honest' ? 'Чесно · ' : '') + it.section, PAD, y);
+    y += sq ? 70 : 96;
 
     if (it.verdict) {
-      ctx.font = `700 ${sq ? 60 : 78}px ${SANS}`; ctx.fillStyle = '#ffffff';
-      const lh = sq ? 74 : 98;
+      ctx.font = `600 ${sq ? 62 : 80}px ${SERIF}`; ctx.fillStyle = INK;
+      const lh = sq ? 74 : 96;
       wrap(ctx, it.verdict, W - PAD * 2).forEach((l, k) => ctx.fillText(l, PAD, y + k * lh));
     } else {
-      const px = fitFont(ctx, it.big, 600, MONO, sq ? 220 : 280, W - PAD * 2);
-      ctx.fillStyle = it.color; ctx.fillText(it.big, PAD - px * .04, y);
-      y += px * 1.05;
-      ctx.font = `500 ${sq ? 40 : 50}px ${SANS}`; ctx.fillStyle = '#a9b2c3';
-      wrap(ctx, it.unit, W - PAD * 2).forEach((l, k) => ctx.fillText(l, PAD, y + k * 62));
+      const px = fitFont(ctx, it.big, 600, SERIF, sq ? 230 : 300, W - PAD * 2);
+      ctx.fillStyle = it.color; ctx.fillText(it.big, PAD - px * .03, y);
+      y += px * 1.02;
+      ctx.font = `400 ${sq ? 38 : 48}px ${SANS}`; ctx.fillStyle = GREY;
+      wrap(ctx, it.unit, W - PAD * 2).forEach((l, k) => ctx.fillText(l, PAD, y + k * 60));
       y += sq ? 90 : 120;
-      ctx.font = `400 ${sq ? 36 : 46}px ${SANS}`; ctx.fillStyle = '#e8ecf3';
-      const lh = sq ? 50 : 66, maxLines = sq ? 5 : 9;
+      ctx.font = `400 ${sq ? 40 : 50}px ${SERIF}`; ctx.fillStyle = INK;
+      const lh = sq ? 54 : 70, maxLines = sq ? 5 : 9;
       wrap(ctx, it.text, W - PAD * 2).slice(0, maxLines).forEach((l, k) => ctx.fillText(l, PAD, y + k * lh));
     }
-    ctx.font = `400 ${sq ? 24 : 30}px ${MONO}`; ctx.fillStyle = '#7d879b';
-    ctx.fillText(`Джерело: ${it.src}`, PAD, bottom - (sq ? 80 : 100));
-    ctx.font = `600 ${sq ? 30 : 38}px ${MONO}`; ctx.fillStyle = '#e8ecf3';
-    ctx.fillText(SITE, PAD, bottom - (sq ? 36 : 44));
-    ctx.fillStyle = it.color; ctx.fillRect(PAD, bottom - (sq ? 112 : 140), 80, 6);
+    ctx.fillStyle = INK; ctx.fillRect(PAD, bottom - (sq ? 120 : 150), W - PAD * 2, 2);
+    ctx.font = `400 ${sq ? 24 : 30}px ${SANS}`; ctx.fillStyle = GREY;
+    ctx.fillText(`Джерело: ${it.src}`, PAD, bottom - (sq ? 90 : 112));
+    ctx.font = `600 ${sq ? 30 : 38}px ${SANS}`; ctx.fillStyle = INK;
+    ctx.fillText(SITE, PAD, bottom - (sq ? 44 : 54));
   }
 
   const asOf = () => window.PEREMOGIUM_HEADLINES?.asOf || new Date().toISOString().slice(0, 10);

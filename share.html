@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="data/data.js"></script>
 <script src="data/npz.js"></script>
 <script src="data/recruit.js"></script>
@@ -29,19 +29,32 @@
 <style>
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
   .story { display: flex; flex-direction: column; gap: 10px; }
-  .story canvas { width: 100%; aspect-ratio: 9 / 16; height: auto; border-radius: 14px; border: 1px solid var(--border-2); background: #080a0f; display: block; }
+  .story canvas { width: 100%; aspect-ratio: 9 / 16; height: auto; border-radius: 14px; border: 1px solid var(--border-2); background: #f5f2ec; display: block; }
   .story .row { display: flex; gap: 6px; }
   .story button { flex: 1; font: 600 13px Inter, sans-serif; color: var(--text); background: var(--panel); border: 1px solid var(--border-2); border-radius: 10px; padding: 10px 8px; cursor: pointer; min-height: 44px; }
-  .story button:hover { border-color: #3a4660; }
-  .story button.main { background: rgba(201,133,0,.18); border-color: rgba(201,133,0,.55); }
+  .story button:hover { border-color: #b7b9be; }
+  .story button.main { background: rgba(31,79,209,.18); border-color: rgba(31,79,209,.55); }
   .story .nm { font: 500 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
   .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .tools button { font: 600 13px Inter, sans-serif; color: var(--text); background: var(--panel); border: 1px solid var(--border-2); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
-  .tools button.on { border-color: rgba(201,133,0,.6); background: rgba(201,133,0,.16); color: #f2c66d; }
+  .tools button.on { border-color: rgba(31,79,209,.6); background: rgba(31,79,209,.16); color: #1f4fd1; }
+  /* ---------- «Газета» ---------- */
+  .grid { gap: 48px 32px; }
+  .story { gap: 8px; }
+  .story canvas { border-radius: 0; border: 1px solid var(--hair-2); }
+  .story button { border-radius: 999px; border-color: var(--ink); background: none; font: 600 13px/16px var(--sans); }
+  .story button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .story button.main { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .story button.main:hover { background: none; color: var(--ink); }
+  .story .nm { font: 600 13px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .tools { gap: 8px 20px; }
+  .tools button { padding: 8px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; font: 400 13px/16px var(--sans); color: var(--grey); }
+  .tools button.on { color: var(--ink); font-weight: 600; background: none; border-bottom-color: var(--ink); }
 </style>
 <link rel="stylesheet" href="assets/nav.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
+<link rel="stylesheet" href="assets/gazeta.css">
 </head>
 <body>
 <div class="wrap">
@@ -91,7 +104,7 @@ document.getElementById('dateEyebrow').textContent = `Дані на ${DATE}`;
 const PICK = [['price', 'pace'], ['losses'], ['npz'], ['recruit'], ['oil', 'fnb'], ['deficit', 'fnb'], ['hacc'], ['reserves', 'aid'], ['aid']];
 const seen = new Set();
 const items = [];
-if (HL.verdict) items.push({ id: 'verdict', section: 'Велика картина', verdict: HL.verdict, color: '#c98500', src: 'Генштаб ЗСУ, DeepState, Мінфін рф', file: 'velyka-kartyna' });
+if (HL.verdict) items.push({ id: 'verdict', section: 'Велика картина', verdict: HL.verdict, color: '#1f4fd1', src: 'Генштаб ЗСУ, DeepState, Мінфін рф', file: 'velyka-kartyna' });
 for (const row of PICK) { const h = row.map(id => B[id]).find(x => x && !seen.has(x.id)); if (h) { seen.add(h.id); items.push({ ...h, file: h.id }); } }
 
 const ST = window.PEREMOGIUM_STORY;

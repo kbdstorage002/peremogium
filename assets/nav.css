@@ -1,134 +1,97 @@
-/* Фон сторінки: кольорові «сяйва» по кутах, нерухомі під час прокрутки (спільні для всіх сторінок) */
-body {
-  background:
-    radial-gradient(1100px 700px at 8% -12%, rgba(57,135,229,.24), transparent 62%),
-    radial-gradient(900px 620px at 100% 0%, rgba(201,133,0,.16), transparent 60%),
-    radial-gradient(1300px 800px at 45% 115%, rgba(120,84,210,.14), transparent 62%),
-    #080a0f;
-  background-attachment: fixed;
-}
-
-/* Спільне меню розділів для всіх сторінок Перемогіуму.
-   Підключається після стилів сторінки, тож має перевагу над ними. */
+/* Спільне меню розділів для всіх сторінок Перемогіуму («Газета»).
+   Підключається після стилів сторінки, тож має перевагу над ними.
+   Меню — апарат сторінки, тому лише гротеск і чорнило, без кольору. */
 
 .brand-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px 16px;
-  margin-bottom: 26px;
+  gap: 16px 24px;
+  margin-bottom: 0;
 }
-.brand-row > .pill { justify-self: start; }
+.brand-row > .pill { justify-self: end; }
 
-/* Плашка «Експеримент» — однакова на всіх сторінках */
+/* Плашка «Експеримент» — тихий рядок апарату */
 .pill {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 5px 12px; border: 1px solid var(--border-2); border-radius: 999px;
-  font: 400 12px Inter, system-ui, sans-serif; color: var(--text-2); background: var(--panel);
+  padding: 0; border: 0; background: none;
+  font: 400 13px/16px Inter, system-ui, sans-serif; color: var(--grey, #6c6f76);
 }
 
 nav.tabs {
   grid-column: 1 / -1;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px;
-  background: var(--panel);
-  border: 1px solid var(--border-2);
-  border-radius: 14px;
+  margin: 8px 0 0;
+  display: flex; flex-wrap: wrap; gap: 0 32px;
+  padding: 0; background: none; border-radius: 0;
+  border: 0; border-top: 2px solid var(--ink, #17191e); border-bottom: 1px solid var(--hair, #d8d1c5);
 }
 nav.tabs a {
-  flex: 1 1 auto;
-  text-align: center;
-  font: 600 15px Inter, system-ui, sans-serif;
-  color: var(--text);
-  text-decoration: none;
-  padding: 12px 18px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, .035);
-  border: 1px solid transparent;
-  transition: background .15s, border-color .15s, color .15s;
+  flex: none; text-align: left;
+  font: 400 15px/16px Inter, system-ui, sans-serif; color: var(--grey, #6c6f76); text-decoration: none;
+  padding: 12px 0 11px; margin-bottom: -1px; border-radius: 0;
+  background: none; border: 0; border-bottom: 2px solid transparent; box-shadow: none;
+  transition: color .15s, border-color .15s;
 }
-nav.tabs a:hover {
-  background: rgba(255, 255, 255, .08);
-  border-color: var(--border-2);
-}
-nav.tabs a:focus-visible {
-  outline: 2px solid #e3b14f;
-  outline-offset: 2px;
-}
-nav.tabs a.on {
-  background: rgba(201, 133, 0, .16);
-  color: #f2c66d;
-  border-color: rgba(201, 133, 0, .6);
-  box-shadow: 0 0 0 1px rgba(201, 133, 0, .18), 0 6px 22px rgba(201, 133, 0, .14);
-}
-
-@media (min-width: 681px) and (max-width: 1000px) {
-  nav.tabs a { padding: 11px 8px; font-size: 14px; }
-  .logo svg { height: 20px; }
-  .calm-btn { padding: 8px 12px; font-size: 13px; }
-}
+nav.tabs a:hover { color: var(--ink, #17191e); background: none; }
+nav.tabs a:focus-visible { outline: 2px solid var(--ink, #17191e); outline-offset: 2px; }
+nav.tabs a.on { color: var(--ink, #17191e); font-weight: 600; background: none; border-bottom-color: var(--ink, #17191e); box-shadow: none; }
 
 /* Перемикач усередині «Фронту»: рік проти попереднього / вся війна / календар */
 nav.subtabs {
   grid-column: 1 / -1;
-  display: flex; flex-wrap: wrap; gap: 4px;
-  margin-top: -8px; padding: 0 4px;
+  display: flex; flex-wrap: wrap; gap: 0 24px;
+  margin: 0; padding: 0;
+  border-bottom: 1px solid var(--hair, #d8d1c5);
 }
 nav.subtabs a {
-  font: 500 13px Inter, system-ui, sans-serif; color: var(--text-2); text-decoration: none;
-  padding: 7px 12px; border-radius: 8px; border: 1px solid transparent;
+  font: 400 13px/16px Inter, system-ui, sans-serif; color: var(--grey, #6c6f76); text-decoration: none;
+  padding: 10px 0 9px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none;
 }
-nav.subtabs a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
-nav.subtabs a.on { color: var(--text); background: var(--panel-2, #131824); border-color: var(--border-2); }
-nav.subtabs a:focus-visible { outline: 2px solid #e3b14f; outline-offset: 2px; }
+nav.subtabs a:hover { color: var(--ink, #17191e); background: none; }
+nav.subtabs a.on { color: var(--ink, #17191e); font-weight: 600; background: none; border-bottom-color: var(--ink, #17191e); }
+nav.subtabs a:focus-visible { outline: 2px solid var(--ink, #17191e); outline-offset: 2px; }
 
 /* «Мене накрило» — тихий вихід на один екран */
 .calm-btn {
   justify-self: end;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 16px; border-radius: 999px;
-  font: 600 14px Inter, system-ui, sans-serif; color: #e8ecf3; text-decoration: none;
-  background: linear-gradient(120deg, rgba(57,135,229,.22), rgba(47,191,113,.16));
-  border: 1px solid rgba(120,170,230,.45);
-  transition: border-color .15s, background .15s;
+  font: 600 13px/16px Inter, system-ui, sans-serif; color: var(--ink, #17191e); text-decoration: none; white-space: nowrap;
+  background: none; border: 1px solid var(--ink, #17191e);
+  transition: background .15s, color .15s;
 }
-.calm-btn:hover { border-color: rgba(160,200,245,.8); background: linear-gradient(120deg, rgba(57,135,229,.32), rgba(47,191,113,.24)); }
-.calm-btn:focus-visible { outline: 2px solid #e3b14f; outline-offset: 2px; }
+.calm-btn:hover { background: var(--ink, #17191e); color: var(--paper, #f5f2ec); }
+.calm-btn:focus-visible { outline: 2px solid var(--ink, #17191e); outline-offset: 2px; }
 
 @media (max-width: 680px) {
-  .brand-row { grid-template-columns: 1fr; }
-  .calm-btn { justify-self: stretch; justify-content: center; min-height: 44px; }
-  nav.subtabs { margin-top: -6px; }
+  .brand-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
+  .brand-row > .pill { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .calm-btn { min-height: 40px; }
+  nav.tabs { gap: 0 20px; }
+  nav.tabs a { padding: 13px 0 12px; font-size: 15px; }
+  nav.subtabs { gap: 0 16px; }
   nav.subtabs a { min-height: 40px; display: inline-flex; align-items: center; }
-  nav.tabs a {
-    flex: 1 1 calc(50% - 6px);
-    font-size: 14px;
-    padding: 11px 8px;
-  }
 }
 
 /* ---------- Закріплене меню (assets/nav.js) ---------- */
 .stickybar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 40;
-  background: rgba(8, 10, 15, .86);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-2);
+  background: rgba(245, 242, 236, .94);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ink, #17191e);
   transform: translateY(-110%); transition: transform .22s ease;
 }
 .stickybar.show { transform: none; }
 .stickybar-in {
-  max-width: 1240px; margin: 0 auto; padding: 8px 24px;
-  display: flex; align-items: center; gap: 16px;
+  max-width: 1200px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; gap: 32px;
 }
-.stickybar-logo { display: inline-flex; color: var(--text); flex: none; }
-.stickybar-logo svg { height: 14px; width: auto; display: block; }
-.stickybar-logo .mark { display: none; width: 26px; height: 26px; border-radius: 7px; }
+.stickybar-logo { display: inline-flex; color: var(--ink, #17191e); flex: none; }
+.stickybar-logo svg { height: 13px; width: auto; display: block; }
+.stickybar-logo .mark { display: none; width: 24px; height: 24px; }
 .stickybar-tabs {
   position: relative; flex: 1; min-width: 0;
-  display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%);
           mask-image: linear-gradient(90deg, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 0px)), transparent 100%);
 }
@@ -137,23 +100,25 @@ nav.subtabs a:focus-visible { outline: 2px solid #e3b14f; outline-offset: 2px; }
 .stickybar.more-right .stickybar-tabs { --fr: 28px; }
 .stickybar-tabs a {
   flex: none; white-space: nowrap;
-  font: 600 13px Inter, system-ui, sans-serif; color: var(--text-2); text-decoration: none;
-  padding: 7px 12px; border-radius: 8px; border: 1px solid transparent;
+  font: 400 13px/16px Inter, system-ui, sans-serif; color: var(--grey, #6c6f76); text-decoration: none;
+  padding: 14px 0 12px; border-bottom: 2px solid transparent;
 }
-.stickybar-tabs a:hover { color: var(--text); background: rgba(255, 255, 255, .06); }
-.stickybar-tabs a.on { color: #f2c66d; background: rgba(201, 133, 0, .16); border-color: rgba(201, 133, 0, .5); }
+.stickybar-tabs a:hover { color: var(--ink, #17191e); }
+.stickybar-tabs a.on { color: var(--ink, #17191e); font-weight: 600; border-bottom-color: var(--ink, #17191e); }
 
 @media (max-width: 680px) {
-  .stickybar-in { padding: 6px 12px; gap: 10px; }
+  .stickybar-in { padding: 0 16px; gap: 16px; }
   .stickybar-logo .word { display: none; }
   .stickybar-logo .mark { display: block; }
-  .stickybar-tabs a { font-size: 12.5px; padding: 0 12px; min-height: 44px; display: flex; align-items: center; }
+  .stickybar-tabs { gap: 20px; }
+  .stickybar-tabs a { min-height: 44px; display: flex; align-items: center; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .stickybar { transition: none; } }
 
 /* ---------- Посилання «куди далі» в картках ---------- */
 a.more {
-  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
-  font: 600 13px Inter, system-ui, sans-serif; color: #8cbcf3; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+  font: 600 13px/16px Inter, system-ui, sans-serif; color: var(--ink, #17191e); text-decoration: none;
+  border-bottom: 1px solid var(--hair-2, #c9c0b1);
 }
-a.more:hover { color: #b7d8fb; text-decoration: underline; text-underline-offset: 3px; }
+a.more:hover { border-bottom-color: var(--ink, #17191e); }

@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="data/data.js"></script>
 <script src="data/recruit.js"></script>
@@ -27,13 +27,13 @@
 <script src="assets/blocks.js"></script>
 <style>
   :root {
-    color-scheme: dark;
-    --bg: #080a0f; --panel: #0e121a; --panel-2: #131824; --border: #1d2433; --border-2: #273044;
-    --text: #e8ecf3; --text-2: #a9b2c3; --muted: #7d879b; --accent: #5ab0ff;
-    --y2022: #199e70; --y2023: #9085e9; --y2024: #d55181; --y2025: #3987e5; --y2026: #c98500;
-    --good: #2fbf71; --good-bg: rgba(47,191,113,.12); --bad: #f0616d; --bad-bg: rgba(240,97,109,.12);
-    --warn: #e6a23c; --blood: #e0525e;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    color-scheme: light;
+    --bg: #f5f2ec; --panel: #f5f2ec; --panel-2: #f5f2ec; --border: #d8d1c5; --border-2: #c9c0b1;
+    --text: #17191e; --text-2: #4a4e57; --muted: #6c6f76; --accent: #1f4fd1;
+    --y2022: #5f8f6e; --y2023: #8a6fb0; --y2024: #c2643f; --y2025: #c08a1a; --y2026: #1f4fd1;
+    --good: #2e7d4f; --good-bg: rgba(46,125,79,.12); --bad: #b8402a; --bad-bg: rgba(184,64,42,.12);
+    --warn: #a8741a; --blood: #a43b33;
+    --mono: Inter, system-ui, sans-serif;
     --r: 14px;
   }
   * { box-sizing: border-box; }
@@ -51,8 +51,8 @@
 
   /* Плашка «відкриті джерела» */
   .osint { margin-top: 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 18px; border-radius: 12px;
-    border: 1px solid rgba(230,162,60,.35); background: rgba(230,162,60,.07); font-size: 13.5px; color: var(--text-2); max-width: 980px; }
-  .osint .ic { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--warn); text-transform: uppercase; border: 1px solid rgba(230,162,60,.45); border-radius: 7px; padding: 4px 8px; white-space: nowrap; }
+    border: 1px solid rgba(168,116,26,.35); background: rgba(168,116,26,.07); font-size: 13.5px; color: var(--text-2); max-width: 980px; }
+  .osint .ic { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--warn); text-transform: uppercase; border: 1px solid rgba(168,116,26,.45); border-radius: 7px; padding: 4px 8px; white-space: nowrap; }
   .osint b { color: var(--text); }
   .kinds { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font: 12px var(--mono); }
   .kinds span { white-space: nowrap; }
@@ -69,29 +69,29 @@
   .kpi-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; min-height: 34px; }
   .kpi-label { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
   .badge { font: 600 12px var(--mono); padding: 3px 8px; border-radius: 7px; white-space: nowrap; }
-  .badge.good { color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(47,191,113,.3); }
-  .badge.bad { color: var(--bad); background: var(--bad-bg); box-shadow: inset 0 0 0 1px rgba(240,97,109,.3); }
+  .badge.good { color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(46,125,79,.3); }
+  .badge.bad { color: var(--bad); background: var(--bad-bg); box-shadow: inset 0 0 0 1px rgba(184,64,42,.3); }
   .kpi-val { font: 600 30px var(--mono); margin: 8px 0 10px; letter-spacing: -.02em; }
-  .kpi-val .v26 { color: #e3b14f; }
+  .kpi-val .v26 { color: #1f4fd1; }
   .kpi-val small { font: 400 13px Inter, sans-serif; color: var(--text-2); margin-left: 6px; letter-spacing: 0; }
   .ybars { display: grid; gap: 6px; }
   .yb { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; align-items: center; font: 12px var(--mono); color: var(--text-2); }
-  .yb .track { height: 8px; border-radius: 4px; background: rgba(255,255,255,.04); overflow: hidden; }
+  .yb .track { height: 8px; border-radius: 4px; background: rgba(23,25,30,.064); overflow: hidden; }
   .yb .fill { height: 100%; border-radius: 4px; }
   .yb b { color: var(--text); font-weight: 600; white-space: nowrap; }
-  .yb.cur b, .yb.cur span:first-child { color: #e3b14f; }
+  .yb.cur b, .yb.cur span:first-child { color: #1f4fd1; }
   .kpi-human { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-2); font-size: 13px; color: var(--text-2); line-height: 1.45; }
   .kpi-human b { color: var(--text); }
   .tagk { font: 500 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border-2); border-radius: 5px; padding: 1px 5px; margin-left: 4px; white-space: nowrap; vertical-align: 1px; }
-  .tagk.est { color: #8cbcf3; border-color: rgba(140,188,243,.35); }
-  .tagk.der { color: var(--warn); border-color: rgba(230,162,60,.4); }
+  .tagk.est { color: #17191e; border-color: rgba(23,25,30,.35); }
+  .tagk.der { color: var(--warn); border-color: rgba(168,116,26,.4); }
 
   /* Charts */
   .charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
   .ch-title { font-weight: 600; font-size: 15px; }
   .ch-sub { font-size: 12px; color: var(--muted); margin: 3px 0 10px; }
   .chart-box { position: relative; height: 320px; }
-  .explain { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(90,176,255,.06); border: 1px solid rgba(90,176,255,.18); font-size: 13.5px; color: var(--text-2); }
+  .explain { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(31,79,209,.06); border: 1px solid rgba(31,79,209,.18); font-size: 13.5px; color: var(--text-2); }
   .explain b { color: var(--text); font-weight: 600; }
   .explain .lbl { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 4px; }
 
@@ -101,16 +101,16 @@
   .cnt-h { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--text); }
   .cnt-h b { font: 600 14px var(--mono); white-space: nowrap; }
   .cnt-n { font-size: 11.5px; color: var(--muted); }
-  .cnt .track { height: 12px; border-radius: 6px; background: rgba(255,255,255,.04); overflow: hidden; position: relative; }
+  .cnt .track { height: 12px; border-radius: 6px; background: rgba(23,25,30,.064); overflow: hidden; position: relative; }
   .cnt .fill { height: 100%; border-radius: 6px; background: var(--y2026); transform-origin: left; }
-  .cnt.plan .fill { background: repeating-linear-gradient(135deg, rgba(201,133,0,.55) 0 6px, rgba(201,133,0,.2) 6px 12px); }
+  .cnt.plan .fill { background: repeating-linear-gradient(135deg, rgba(31,79,209,.55) 0 6px, rgba(31,79,209,.2) 6px 12px); }
 
   /* Ціна людини */
   .life { display: grid; gap: 14px; }
   .lrow { display: grid; grid-template-columns: 200px minmax(0, 1fr) 92px; gap: 14px; align-items: center; }
   .lrow .nm { font-size: 14px; color: var(--text); font-weight: 600; line-height: 1.3; }
   .lrow .nm span { display: block; font: 400 11.5px Inter, sans-serif; color: var(--muted); margin-top: 2px; }
-  .lrow .bar { display: flex; height: 26px; border-radius: 7px; overflow: hidden; background: rgba(255,255,255,.03); }
+  .lrow .bar { display: flex; height: 26px; border-radius: 7px; overflow: hidden; background: rgba(23,25,30,.048); }
   .lrow .seg { height: 100%; display: flex; align-items: center; justify-content: center; font: 600 11px var(--mono); color: rgba(8,10,15,.85); white-space: nowrap; overflow: hidden; border-right: 1px solid rgba(8,10,15,.5); }
   .lrow .tot { font: 600 16px var(--mono); text-align: right; white-space: nowrap; }
   .lkey { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 12px var(--mono); color: var(--text-2); margin-top: 4px; }
@@ -122,11 +122,11 @@
   .dbr .nm { color: var(--text); font-weight: 600; line-height: 1.25; }
   .dbr .nm span { display: block; font: 400 11px var(--mono); color: var(--muted); }
   .dbr .ax { position: relative; height: 18px; }
-  .dbr .ax::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: rgba(255,255,255,.04); border-radius: 1px; }
-  .dbr .ln { position: absolute; top: 7px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--good), rgba(47,191,113,.25)); }
+  .dbr .ax::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: rgba(23,25,30,.064); border-radius: 1px; }
+  .dbr .ln { position: absolute; top: 7px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--good), rgba(46,125,79,.25)); }
   .dbr .dot { position: absolute; top: 3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; }
-  .dbr .dot.from { background: #3a4458; box-shadow: 0 0 0 2px #0e121a; }
-  .dbr .dot.to { background: var(--good); box-shadow: 0 0 0 2px #0e121a, 0 0 12px rgba(47,191,113,.5); }
+  .dbr .dot.from { background: #b7b9be; box-shadow: 0 0 0 2px #f5f2ec; }
+  .dbr .dot.to { background: var(--good); box-shadow: 0 0 0 2px #f5f2ec, 0 0 12px rgba(46,125,79,.5); }
   .dbr .v { font: 12px var(--mono); color: var(--text-2); text-align: right; white-space: nowrap; }
   .dbr .v b { color: var(--good); font-weight: 600; }
   .db-scale { display: grid; grid-template-columns: 150px minmax(0, 1fr) 112px; gap: 12px; font: 10.5px var(--mono); color: var(--muted); margin-top: 2px; }
@@ -134,7 +134,7 @@
 
   /* Notes */
   .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .notes .panel { border-color: rgba(230,162,60,.25); }
+  .notes .panel { border-color: rgba(168,116,26,.25); }
   .h-tag { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--warn); text-transform: uppercase; }
   .notes h3 { font-size: 15px; margin: 8px 0 6px; }
   .notes p { margin: 0; font-size: 13px; color: var(--text-2); }
@@ -142,7 +142,7 @@
 
   .sources ol { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 13px; }
   .sources li { margin: 7px 0; }
-  .sources a { color: #8cbcf3; text-decoration: none; border-bottom: 1px solid rgba(140,188,243,.3); }
+  .sources a { color: #17191e; text-decoration: none; border-bottom: 1px solid rgba(23,25,30,.3); }
   footer { padding: 30px 0 50px; color: var(--muted); font: 12px var(--mono); border-top: 1px solid var(--border); margin-top: 34px; }
   .err { margin: 40px 0; padding: 20px; border: 1px solid var(--bad); border-radius: var(--r); color: var(--bad); }
 
@@ -169,6 +169,7 @@
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/gazeta.css">
 </head>
 <body>
 <div class="wrap">
@@ -198,7 +199,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 01 • Головне</div><h2>Рік до року в чотирьох цифрах</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">1</span><span>Головне</span></div><h2>Рік до року в чотирьох цифрах</h2></div>
     <div class="sec-meta" id="kpiMeta"></div>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -206,7 +207,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 02 • Обсяги</div><h2>Скільки людей підписали контракт</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">2</span><span>Обсяги</span></div><h2>Скільки людей підписали контракт</h2></div>
   </div>
   <div class="grid-2-1">
     <div class="panel blk">
@@ -228,7 +229,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 03 • Гроші</div><h2>Людей менше, грошей більше</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">3</span><span>Гроші</span></div><h2>Людей менше, грошей більше</h2></div>
   </div>
   <div class="grid-1-2">
     <div class="panel blk">
@@ -250,7 +251,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 04 • Баланс</div><h2>Чи встигає набір за втратами</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">4</span><span>Баланс</span></div><h2>Чи встигає набір за втратами</h2></div>
   </div>
   <div class="grid-2-1">
     <div class="panel blk">
@@ -262,7 +263,7 @@
     </div>
     <div class="panel blk">
       <h3>Кожен км² коштує дедалі більше людей</h3>
-      <div class="ch-sub">Нових контрактників на 1 км² просування рф, <span class="per"></span> <span class="tagk der">розрахунок</span></div>
+      <div class="ch-sub">Нових контрактників на 1 км² приросту окупованої площі, <span class="per"></span> <span class="tagk der">розрахунок</span></div>
       <div class="grow" id="kmTile"></div>
       <p class="say" id="sayF"></p>
       <div id="moreF"></div>
@@ -272,7 +273,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 05 • Тариф</div><h2>Скільки держава платить за одну людину</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">5</span><span>Тариф</span></div><h2>Скільки держава платить за одну людину</h2></div>
     <div class="sec-meta">Федеральні виплати 2026 року, млн ₽</div>
   </div>
   <div class="panel blk">
@@ -285,13 +286,13 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 06 • Регіони</div><h2>Гроші закінчуються: хто урізав виплати</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">6</span><span>Регіони</span></div><h2>Гроші закінчуються: хто урізав виплати</h2></div>
     <div class="sec-meta" id="deficitMeta"></div>
   </div>
   <div class="charts">
     <div class="panel">
       <div class="ch-title">За підписання контракту</div>
-      <div class="ch-sub">Регіональна частина виплати, млн ₽: <span style="color:#7d889c">●</span> було → <span style="color:var(--good)">●</span> стало <span class="tagk">факт</span></div>
+      <div class="ch-sub">Регіональна частина виплати, млн ₽: <span style="color:#6c6f76">●</span> було → <span style="color:var(--good)">●</span> стало <span class="tagk">факт</span></div>
       <div class="db" id="dbSign"></div>
     </div>
     <div class="panel">
@@ -306,13 +307,13 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow" style="color:var(--warn)">Секція 07 • Чесно</div><h2>Як читати ці цифри</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">7</span><span>Чесно</span></div><h2>Як читати ці цифри</h2></div>
   </div>
   <div class="notes" id="notes"></div>
 </section>
 
 <section class="sources">
-  <div class="sec-head"><div><div class="eyebrow">Секція 08 • Джерела</div><h2>Звідки цифри</h2></div></div>
+  <div class="sec-head"><div><div class="eyebrow"><span class="sec-n">8</span><span>Джерела</span></div><h2>Звідки цифри</h2></div></div>
   <div class="panel" id="sourcesBox"></div>
 </section>
 
@@ -331,7 +332,7 @@ const MGEN = ['січня','лютого','березня','квітня','тр�
 const MLOC = ['січні','лютому','березні','квітні','травні','червні','липні','серпні','вересні','жовтні','листопаді','грудні'];
 const MNOM = ['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const COLOR = y => css('--y' + y) || '#5ab0ff';
+const COLOR = y => css('--y' + y) || '#1f4fd1';
 const sp = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
 const dec = (n, d = 1) => n.toFixed(d).replace('.', ',');
 const th = n => sp(n / 1000) + ' тис.';
@@ -374,25 +375,25 @@ const recCh = pctCh(rec[PREV], rec[CUR]);
 const pk = { [PREV]: perKm(PREV), [CUR]: perKm(CUR) };
 document.getElementById('kpis').innerHTML = [
   card({
-    label: `Набір, ${K.period}`, badge: sgn(recCh), tone: recCh < 0 ? 'good' : 'bad',
+    label: `Набір, ${K.period}`, badge: sgn(recCh) + ` проти ${PREV}`, tone: recCh < 0 ? 'good' : 'bad',
     val: th(rec[CUR]), unit: 'контрактів',
     body: bars([PREV, CUR].map(y => ({ y, v: rec[y] })), v => th(v)),
     human: `<b>≈${sp(rec[CUR] / (NM * 30.4))} людей на день</b> · оцінка Клюге <span class="tagk est">оцінка</span>`,
   }),
   card({
-    label: 'Середній бонус за контракт', badge: sgn(pctCh(bonusYearAgo, bonusNow)), tone: 'good',
+    label: 'Середній бонус за контракт', badge: sgn(pctCh(bonusYearAgo, bonusNow)) + ' за рік', tone: 'good',
     val: dec(bonusNow, 1), unit: 'млн ₽ від регіону',
     body: bars([{ y: PREV, v: bonusYearAgo }, { y: CUR, v: bonusNow }], v => dec(v, 1) + ' млн'),
     human: `Плюс <b>400 тис. ₽</b> від федерального бюджету <span class="tagk der">розрахунок</span>`,
   }),
   card({
-    label: 'Набір покриває втрати на', badge: `було ${Math.round(cover(PREV))}%`, tone: cover(CUR) < cover(PREV) ? 'good' : 'bad',
+    label: 'Набір покриває втрати на', badge: `у ${PREV} — ${Math.round(cover(PREV))}%`, tone: cover(CUR) < cover(PREV) ? 'good' : 'bad',
     val: Math.round(cover(CUR)) + '%', unit: `у ${CUR}`,
     body: bars([PREV, CUR].map(y => ({ y, v: cover(y) })), v => Math.round(v) + '%'),
     human: `Втратила <b>${th(L[CUR])}</b>, набрала ${th(rec[CUR])} <span class="tagk der">розрахунок</span>`,
   }),
   card({
-    label: 'Рекрутів на 1 км²', badge: pk[PREV] && pk[CUR] ? `×${dec(pk[CUR] / pk[PREV])}` : '', tone: 'good',
+    label: 'Нових контрактників на 1 км²', badge: pk[PREV] && pk[CUR] ? `у ${dec(pk[CUR] / pk[PREV])} раза більше, ніж у ${PREV}` : '', tone: 'good',
     val: pk[CUR] ? sp(pk[CUR]) : '—', unit: 'контрактників',
     body: bars([PREV, CUR].map(y => ({ y, v: pk[y] || 0 })), v => sp(v)),
     human: `На кожен км² — <b>${pk[PREV] && pk[CUR] ? 'у ' + dec(pk[CUR] / pk[PREV]) + ' раза' : ''} більше</b> людей, ніж торік <span class="tagk der">розрахунок</span>`,
@@ -401,15 +402,15 @@ document.getElementById('kpis').innerHTML = [
 
 // ================= ГРАФІКИ: спільне =================
 Chart.defaults.color = css('--muted');
-Chart.defaults.font.family = 'JetBrains Mono, ui-monospace, monospace';
-Chart.defaults.font.size = 11;
-const gridC = 'rgba(255,255,255,.05)';
+Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+Chart.defaults.font.size = 12;
+const gridC = 'rgba(23,25,30,.08)';
 const tip = {
-  backgroundColor: '#0b0f17', borderColor: '#273044', borderWidth: 1, padding: 10, cornerRadius: 8,
-  titleColor: '#e8ecf3', bodyColor: '#a9b2c3', titleFont: { family: 'Inter', weight: '600', size: 12 },
-  bodyFont: { family: 'JetBrains Mono', size: 12 }, boxPadding: 4,
+  backgroundColor: '#f5f2ec', borderColor: '#c9c0b1', borderWidth: 1, padding: 10, cornerRadius: 0,
+  titleColor: '#17191e', bodyColor: '#4a4e57', titleFont: { family: 'Inter', weight: '600', size: 12 },
+  bodyFont: { family: 'Inter', size: 12 }, boxPadding: 4,
 };
-const legend = { display: true, position: 'top', align: 'end', labels: { boxWidth: 10, boxHeight: 10, useBorderRadius: true, borderRadius: 3, color: '#a9b2c3' } };
+const legend = { display: true, position: 'top', align: 'end', labels: { boxWidth: 10, boxHeight: 10, useBorderRadius: true, borderRadius: 3, color: '#4a4e57' } };
 // Підписи значень над точками/стовпчиками
 const valueLabels = {
   id: 'valueLabels',
@@ -422,8 +423,8 @@ const valueLabels = {
         const v = ds.data[i]; if (v == null) return;
         const txt = (opts.fmt || (x => x))(v, ds, i);
         ctx.save();
-        ctx.font = '600 11px JetBrains Mono, monospace';
-        ctx.fillStyle = ds.labelColor || '#e8ecf3';
+        ctx.font = '600 11px Inter, system-ui, sans-serif';
+        ctx.fillStyle = ds.labelColor || '#17191e';
         const horiz = chart.options.indexAxis === 'y';
         if (horiz) { ctx.textBaseline = 'middle'; ctx.textAlign = v >= 0 ? 'left' : 'right'; ctx.fillText(txt, el.x + (v >= 0 ? 6 : -6), el.y); }
         else if (ds.labelBelow) { ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(txt, el.x, el.y + 9); }
@@ -444,12 +445,12 @@ new Chart($('chA'), {
   data: { labels: QL, datasets: [PREV, CUR].map(y => ({
     label: String(y), data: QK.map(k => F[y]?.[k] ?? null), borderColor: COLOR(y), backgroundColor: COLOR(y),
     borderWidth: y === CUR ? 3 : 2, pointRadius: 5, pointHoverRadius: 7, tension: .25, spanGaps: false,
-    labelColor: y === CUR ? '#e3b14f' : '#8cbcf3', labelBelow: y === PREV,
+    labelColor: y === CUR ? '#1f4fd1' : '#17191e', labelBelow: y === PREV,
   })) },
   options: {
     maintainAspectRatio: false, layout: { padding: { top: 20 } },
     plugins: { legend, valueLabels: { fmt: v => dec(v, 0) }, tooltip: { ...tip, callbacks: { label: c => ` ${c.dataset.label}: ${dec(c.raw, 1)} тис.` } } },
-    scales: { x: { grid: { display: false }, border: { color: '#273044' } }, y: { grid: { color: gridC }, border: { display: false }, beginAtZero: true, ticks: { maxTicksLimit: 6 } } },
+    scales: { x: { grid: { display: false }, border: { color: '#c9c0b1' } }, y: { grid: { color: gridC }, border: { display: false }, beginAtZero: true, ticks: { maxTicksLimit: 6 } } },
   },
   plugins: [valueLabels],
 });
@@ -471,7 +472,7 @@ put('moreB', PB.more(`<p>Російські посадовці зазвичай 
 
 // ================= В: середній бонус — сходинки =================
 put('hC', `Бонус за рік +${Math.round(pctCh(bonusYearAgo, bonusNow))}%: людей перекуповують дорожче`);
-put('bonusSteps', PB.steps(B.avg.map(p => ({ l: p.label, v: p.v, txt: dec(p.v, 1), dim: p.kind === 'derived' })), { color: '#e3b14f' })
+put('bonusSteps', PB.steps(B.avg.map(p => ({ l: p.label, v: p.v, txt: dec(p.v, 1), dim: p.kind === 'derived' })), { color: '#1f4fd1' })
   + `<div class="spark-x" style="margin-top:10px"><span>+ федеральні ${dec(B.federal, 1)} млн до кожного</span></div>`);
 put('sayC', `Зараз регіон платить у середньому <b>${dec(bonusNow, 1)} млн ₽</b> — на 60% більше, ніж на початку ${PREV}-го.`);
 put('moreC', PB.more(`<p>Бліді стовпчики — наш розрахунок із відсотків Клюге; останню цифру він назвав сам. Інша його оцінка (через Радіо Свобода) — 1,65 млн у серпні ${CUR}: методики різняться, напрям той самий.</p>`));
@@ -480,17 +481,17 @@ put('moreC', PB.more(`<p>Бліді стовпчики — наш розраху
 const ch = [
   { k: 'Набір', v: recCh },
   { k: 'Втрати рф', v: pctCh(L[PREV], L[CUR]) },
-  { k: 'Сер. бонус', v: pctCh(B.avgYear[PREV], B.avgYear[CUR]) },
+  { k: 'Сер. бонус за період', v: pctCh(B.avgYear[PREV], B.avgYear[CUR]) },
   { k: 'Бонуси, всього', v: pctCh(regSpend(PREV), regSpend(CUR)) },
   { k: 'Вербувальникам', v: pctCh(R.recruiters[PREV], R.recruiters[CUR]) },
 ];
 const chMax = Math.max(...ch.map(c => c.v)), chMin = Math.min(...ch.map(c => c.v), 0);
-put('chgDiv', PB.diverge(ch.map(c => ({ l: c.k, v: c.v })), { min: Math.min(chMin * 1.1, -20), max: chMax * 1.05, fmt: sgn, pos: '#e3b14f', neg: '#5a9de8' }));
+put('chgDiv', PB.diverge(ch.map(c => ({ l: c.k, v: c.v })), { min: Math.min(chMin * 1.1, -20), max: chMax * 1.05, fmt: sgn, pos: '#1f4fd1', neg: '#c08a1a' }));
 put('sayD', `Людей прийшло на <b>${Math.abs(Math.round(recCh))}% менше</b>, а вербувальникам регіони платять <b>у ${dec(R.recruiters[CUR] / R.recruiters[PREV])} раза більше</b>.`);
 put('moreD', PB.more(`<p>Бонуси всього — наш розрахунок «набір × середній бонус»: ≈${sp(regSpend(PREV))} → ≈${sp(regSpend(CUR))} млрд ₽ за ${PER}. Вербувальникам: ${R.recruiters[PREV]} → ${R.recruiters[CUR]} млн ₽ на місяць (${R.recruiters.note.toLowerCase()}).</p>`));
 
 // ================= Ґ: прийшло проти вибуло =================
-const LOSS_RED = '#ff1f3d';
+const LOSS_RED = '#b8402a';
 // ☠️ по центру стовпчиків «втрати»
 const skullPlugin = {
   id: 'skull',
@@ -517,10 +518,10 @@ new Chart($('chE'), {
   options: {
     maintainAspectRatio: false, layout: { padding: { top: 22 } },
     plugins: { legend: { ...legend, labels: { ...legend.labels, generateLabels: () => [
-      { text: 'Підписали контракт', fillStyle: COLOR(CUR), strokeStyle: 'transparent', fontColor: '#a9b2c3' },
-      { text: 'Втрати (Генштаб ЗСУ)', fillStyle: LOSS_RED, strokeStyle: 'transparent', fontColor: '#a9b2c3' }] } },
+      { text: 'Підписали контракт', fillStyle: COLOR(CUR), strokeStyle: 'transparent', fontColor: '#4a4e57' },
+      { text: 'Втрати (Генштаб ЗСУ)', fillStyle: LOSS_RED, strokeStyle: 'transparent', fontColor: '#4a4e57' }] } },
       valueLabels: { fmt: v => sp(v) }, tooltip: { ...tip, callbacks: { label: c => ` ${c.dataset.label}: ${sp(c.raw)} тис.` } } },
-    scales: { x: { grid: { display: false }, border: { color: '#273044' }, ticks: { font: { size: 13, weight: '600' } } }, y: { grid: { color: gridC }, border: { display: false }, beginAtZero: true, ticks: { maxTicksLimit: 6 } } },
+    scales: { x: { grid: { display: false }, border: { color: '#c9c0b1' }, ticks: { font: { size: 13, weight: '600' } } }, y: { grid: { color: gridC }, border: { display: false }, beginAtZero: true, ticks: { maxTicksLimit: 6 } } },
   },
   plugins: [valueLabels, skullPlugin],
 });
@@ -532,32 +533,32 @@ put('moreE', PB.more(`<p>Генштаб рахує вбитих і поране�
 // ================= Д: рекрутів на км² — великий показник =================
 const kmRows = [PREV, CUR].map(y => ({ y, v: perKm(y), spend: T[y] > 0 ? regSpend(y) * 1000 / T[y] : null }));
 if (T[CUR] > 0) {
-  put('kmTile', PB.big(sp(perKm(CUR)), 'осіб на км²', [`торік <b>${sp(perKm(PREV))}</b>`, `<b>×${dec(perKm(CUR) / perKm(PREV))}</b>`])
+  put('kmTile', PB.big(sp(perKm(CUR)), 'осіб на км²', [`торік <b>${sp(perKm(PREV))}</b>`, `<b>у ${dec(perKm(CUR) / perKm(PREV))} раза більше</b>`])
     + PB.steps(kmRows.map(r => ({ l: String(r.y), v: r.v, txt: sp(r.v), c: COLOR(r.y) }))));
-  put('sayF', `Рф просунулася на <b>${sp(T[CUR])} км²</b> проти ${sp(T[PREV])} торік, а людей набрала лише на ${Math.abs(Math.round(recCh))}% менше.`);
+  put('sayF', `Окупована площа зросла на <b>${sp(T[CUR])} км²</b> проти ${sp(T[PREV])} торік (захоплене мінус звільнене), а людей набрала лише на ${Math.abs(Math.round(recCh))}% менше.`);
   put('moreF', PB.more(`<p>У грошах — ≈${sp(kmRows[1].spend)} млн ₽ регіональних бонусів на км² (торік ≈${sp(kmRows[0].spend)} млн). Ціну км² у втратах дивіться на сторінці <a href="war.html">${CUR} проти всієї війни</a>.</p>`));
 } else put('kmTile', '<p class="say">Даних про територію за цей період ще немає.</p>');
 
 // ================= Тариф на людину =================
-const SEGC = ['#e3b14f', '#c98500', '#8a6a2e'];
+const SEGC = ['#1f4fd1', '#5b7fe0', '#9db2ec'];
 const death = R.perPerson.death, deathSum = sum(death.map(d => d.v));
 const signTot = B.federal + bonusNow;
 const lifeRows = [
-  { nm: 'Підписав контракт', sub: 'федеральний + середній регіональний бонус', segs: [{ v: B.federal, c: '#6b7588', t: 'фед.' }, { v: bonusNow, c: COLOR(CUR), t: 'регіон' }] },
-  { nm: 'Легке поранення', sub: 'президентська виплата, без страхової', segs: [{ v: R.perPerson.injuryLight, c: '#9085e9' }] },
-  { nm: 'Важке поранення', sub: 'президентська виплата, без страхової', segs: [{ v: R.perPerson.injuryHeavy, c: '#9085e9' }] },
-  { nm: 'Загинув', sub: 'три федеральні виплати родині', segs: death.map((d, i) => ({ v: d.v, c: ['#e0525e', '#b8404b', '#8c3039'][i] })) },
+  { nm: 'Підписав контракт', sub: 'федеральний + середній регіональний бонус', segs: [{ v: B.federal, c: '#6c6f76', t: 'фед.' }, { v: bonusNow, c: COLOR(CUR), t: 'регіон' }] },
+  { nm: 'Легке поранення', sub: 'президентська виплата, без страхової', segs: [{ v: R.perPerson.injuryLight, c: '#8a6fb0' }] },
+  { nm: 'Важке поранення', sub: 'президентська виплата, без страхової', segs: [{ v: R.perPerson.injuryHeavy, c: '#8a6fb0' }] },
+  { nm: 'Загинув', sub: 'три федеральні виплати родині', segs: death.map((d, i) => ({ v: d.v, c: ['#c9583c', '#a43b33', '#6e1f2a'][i] })) },
 ];
 const lifeMax = deathSum;
 put('life', lifeRows.map(r => { const tot = sum(r.segs.map(s => s.v)); return `<div class="lrow">
   <div class="nm">${r.nm}<span>${r.sub}</span></div>
   <div class="bar" style="width:${tot / lifeMax * 100}%">${r.segs.map(s => `<div class="seg" style="flex:${s.v};background:${s.c}">${s.v / lifeMax > .09 ? dec(s.v, s.v % 1 ? 1 : 0) : ''}</div>`).join('')}</div>
   <div class="tot">${dec(tot, 1)} млн</div></div>`; }).join(''));
-put('lifeKey', death.map((d, i) => `<span><i style="background:${['#e0525e', '#b8404b', '#8c3039'][i]}"></i>${d.k}: ${dec(d.v, 2)}</span>`).join(''));
+put('lifeKey', death.map((d, i) => `<span><i style="background:${['#c9583c', '#a43b33', '#6e1f2a'][i]}"></i>${d.k}: ${dec(d.v, 2)}</span>`).join(''));
 const kpm = R.killedPerMonth2026, deathMonth = kpm * deathSum / 1000, signMonth = rec[CUR] / NM * signTot / 1000;
 put('sayLife', `Загиблий обходиться бюджету в <b>${dec(deathSum, 1)} млн ₽</b> — у <b>${dec(deathSum / signTot)} раза</b> дорожче, ніж завербований.`);
 put('moreLife', PB.more(`<p>Дуже грубо: якщо, як оцінює Клюге за виплатами в 17 регіонах, щомісяця гине ≈${th(kpm)} військових, то «гробові» — ≈${sp(deathMonth)} млрд ₽ на місяць, а бонуси за ≈${th(rec[CUR] / NM)} нових контрактів — ≈${sp(signMonth)} млрд <span class="tagk der">розрахунок</span>.</p>
-  <p>Сам Клюге вважає оцінку загиблих менш надійною, ніж дані про бонуси, а частину виплат родини отримують із затримкою або не отримують зовсім. Регіони платять ще зверху, але дедалі менше (секція 06).</p>`));
+  <p>Сам Клюге вважає оцінку загиблих менш надійною, ніж дані про бонуси, а частину виплат родини отримують із затримкою або не отримують зовсім. Регіони платять ще зверху, але дедалі менше (розділ 6).</p>`));
 
 // ================= Регіони =================
 function dumbbell(id, rows, max) {

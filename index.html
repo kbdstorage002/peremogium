@@ -23,7 +23,7 @@
   if (new URLSearchParams(location.search).has('y')) location.replace('year.html' + location.search);
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="data/data.js"></script>
 <script src="data/npz.js"></script>
 <script src="data/recruit.js"></script>
@@ -34,31 +34,31 @@
 <script src="assets/headlines.js"></script>
 <style>
   :root {
-    color-scheme: dark;
-    --bg: #080a0f;
-    --panel: #0e121a;
-    --panel-2: #131824;
-    --border: #1d2433;
-    --border-2: #273044;
-    --text: #e8ecf3;
-    --text-2: #a9b2c3;
-    --muted: #7d879b;
-    --accent: #5ab0ff;
-    --prev: #3987e5; --cur: #c98500;
-    --good: #2fbf71;
-    --good-bg: rgba(47,191,113,.12);
-    --bad: #f0616d;
-    --warn: #e6a23c;
-    --fire: #ff7a3d;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    color-scheme: light;
+    --bg: #f5f2ec;
+    --panel: #f5f2ec;
+    --panel-2: #f5f2ec;
+    --border: #d8d1c5;
+    --border-2: #c9c0b1;
+    --text: #17191e;
+    --text-2: #4a4e57;
+    --muted: #6c6f76;
+    --accent: #1f4fd1;
+    --prev: #c08a1a; --cur: #1f4fd1;
+    --good: #2e7d4f;
+    --good-bg: rgba(46,125,79,.12);
+    --bad: #b8402a;
+    --warn: #a8741a;
+    --fire: #c2643f;
+    --mono: Inter, system-ui, sans-serif;
     --r: 14px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     background:
-      radial-gradient(1200px 500px at 15% -10%, rgba(57,135,229,.10), transparent 60%),
-      radial-gradient(900px 400px at 100% 0%, rgba(201,133,0,.06), transparent 60%),
+      radial-gradient(1200px 500px at 15% -10%, rgba(192,138,26,.1), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgba(31,79,209,.06), transparent 60%),
       var(--bg);
     color: var(--text);
     font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -71,18 +71,18 @@
   header { padding: 36px 0 0; }
   .logo { display: inline-flex; color: var(--text); }
   .logo svg { height: 26px; width: auto; display: block; }
-  .logo:hover { color: #fff; }
+  .logo:hover { color: #000; }
   nav.tabs a { font: 500 13px Inter, sans-serif; color: var(--text-2); padding: 7px 13px; border-radius: 7px; }
   nav.tabs a.on { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-2); }
   nav.tabs a:hover { color: var(--text); }
 
   .panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: var(--r); padding: 20px 22px; }
   .tag { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .go { font: 500 12px Inter, sans-serif; color: #8cbcf3; white-space: nowrap; }
-  a:hover .go { color: #b7d8fb; }
-  .badge { font: 600 12px var(--mono); padding: 3px 8px; border-radius: 7px; white-space: nowrap; color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(47,191,113,.3); }
-  .badge.warn { color: var(--warn); background: rgba(230,162,60,.12); box-shadow: inset 0 0 0 1px rgba(230,162,60,.35); }
-  .badge.bad { color: var(--bad); background: rgba(240,97,109,.12); box-shadow: inset 0 0 0 1px rgba(240,97,109,.3); }
+  .go { font: 500 12px Inter, sans-serif; color: #17191e; white-space: nowrap; }
+  a:hover .go { color: #4a4e57; }
+  .badge { font: 600 12px var(--mono); padding: 3px 8px; border-radius: 7px; white-space: nowrap; color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(46,125,79,.3); }
+  .badge.warn { color: var(--warn); background: rgba(168,116,26,.12); box-shadow: inset 0 0 0 1px rgba(168,116,26,.35); }
+  .badge.bad { color: var(--bad); background: rgba(184,64,42,.12); box-shadow: inset 0 0 0 1px rgba(184,64,42,.3); }
   .num { font: 600 34px var(--mono); letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .num small { font: 400 13px Inter, sans-serif; color: var(--text-2); margin-left: 6px; letter-spacing: 0; }
   .line { font-size: 14px; color: var(--text-2); line-height: 1.5; margin: 0; }
@@ -92,8 +92,8 @@
 
   /* ---------- Речення-висновок ---------- */
   .verdict { margin: 4px 0 6px; padding: 26px 28px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; align-items: center;
-    border-color: rgba(201,133,0,.32); background: linear-gradient(115deg, rgba(201,133,0,.12), var(--panel) 55%); }
-  .verdict .tag { color: color-mix(in srgb, var(--cur) 80%, #fff); }
+    border-color: rgba(31,79,209,.32); background: linear-gradient(115deg, rgba(31,79,209,.12), var(--panel) 55%); }
+  .verdict .tag { color: color-mix(in srgb, var(--cur) 80%, #17191e); }
   .verdict p { margin: 8px 0 0; font: 600 clamp(21px, 2.5vw, 28px)/1.3 Inter, sans-serif; letter-spacing: -.015em; text-wrap: pretty; }
   .verdict .acts { display: flex; flex-direction: column; gap: 8px; }
   .verdict .acts a { text-align: center; }
@@ -111,7 +111,7 @@
   .cal-side { display: flex; flex-direction: column; gap: 6px; }
   .cal-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .cal-nav button { width: 26px; height: 26px; padding: 0; border-radius: 7px; border: 1px solid var(--border-2); background: var(--panel); color: var(--text-2); font: 16px/1 Inter, sans-serif; cursor: pointer; }
-  .cal-nav button:hover:not(:disabled) { color: var(--text); border-color: #34405a; }
+  .cal-nav button:hover:not(:disabled) { color: var(--text); border-color: #9a9ca1; }
   .cal-nav button:disabled { opacity: .3; cursor: default; }
   .cal-title { font: 600 14px Inter, sans-serif; white-space: nowrap; }
   .cal-note { font: 11px var(--mono); color: var(--muted); text-align: center; line-height: 1.4; }
@@ -120,26 +120,26 @@
   .cal-days small { font: 10px var(--mono); color: var(--text-2); opacity: .75; }
   .cal-days small.we { color: var(--warn); }
   .cal-days b { font: 600 13px var(--mono); }
-  .cal-days button { border: 0; padding: 0; cursor: pointer; color: var(--text); background: color-mix(in srgb, var(--cur) var(--o), rgba(255,255,255,.04)); }
+  .cal-days button { border: 0; padding: 0; cursor: pointer; color: var(--text); background: color-mix(in srgb, var(--cur) var(--o), rgba(23,25,30,.064)); }
   .cal-days button:hover { box-shadow: inset 0 0 0 1px var(--text-2); }
   .cal-days button.last b { text-decoration: underline; text-underline-offset: 3px; }
   .cal-days button.sel { box-shadow: 0 0 0 2px #fff; }
   .cal-days .off { color: var(--muted); opacity: .35; }
-  .cal-back { border: 0; padding: 0; background: none; color: #8cbcf3; font: 500 12px Inter, sans-serif; cursor: pointer; }
-  .cal-back:hover { color: #b7d8fb; }
+  .cal-back { border: 0; padding: 0; background: none; color: #17191e; font: 500 12px Inter, sans-serif; cursor: pointer; }
+  .cal-back:hover { color: #4a4e57; }
   .today .card { display: flex; flex-direction: column; gap: 10px; }
   .today .viz { height: 120px; }
   .today .num { font-size: 40px; }
   .delta { font: 600 12px var(--mono); padding: 4px 9px; border-radius: 7px; white-space: nowrap; }
-  .delta.up { color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(47,191,113,.3); }
-  .delta.down { color: var(--warn); background: rgba(230,162,60,.12); box-shadow: inset 0 0 0 1px rgba(230,162,60,.35); }
+  .delta.up { color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(46,125,79,.3); }
+  .delta.down { color: var(--warn); background: rgba(168,116,26,.12); box-shadow: inset 0 0 0 1px rgba(168,116,26,.35); }
   .delta.flat { color: var(--text-2); background: var(--panel); box-shadow: inset 0 0 0 1px var(--border-2); }
   .eq { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 7px 10px; height: 100%; align-content: space-between; }
   .eq .n { font: 500 13px Inter, sans-serif; color: var(--text-2); }
   .eq .v { font: 600 15px var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
   .eq .d { font: 500 12px var(--mono); text-align: right; min-width: 48px; font-variant-numeric: tabular-nums; }
   .eq .d.up { color: var(--good); } .eq .d.down { color: var(--warn); } .eq .d.flat { color: var(--muted); }
-  .track { position: relative; height: 8px; border-radius: 4px; background: rgba(255,255,255,.05); }
+  .track { position: relative; height: 8px; border-radius: 4px; background: rgba(23,25,30,.08); }
   .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--c); }
   .track i.y { background: none; box-shadow: inset 0 0 0 1px var(--c); opacity: .6; }
   .track b { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text-2); border-radius: 1px; opacity: .7; }
@@ -150,10 +150,10 @@
   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .cards > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   a.card { display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, transform .2s; }
-  a.card:hover { border-color: #34405a; transform: translateY(-2px); }
+  a.card:hover { border-color: #9a9ca1; transform: translateY(-2px); }
   .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .card-num { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .card .num { color: color-mix(in srgb, var(--cur) 78%, #fff); }
+  .card .num { color: color-mix(in srgb, var(--cur) 78%, #17191e); }
   .viz { position: relative; height: 140px; }
   svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .axis { font: 11px var(--mono); fill: var(--muted); }
@@ -163,13 +163,13 @@
 
   /* ---------- Цифра дня і «Чесно» ---------- */
   .strip { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
-  .fact { display: flex; gap: 18px; align-items: center; border-color: rgba(201,133,0,.3); background: linear-gradient(120deg, rgba(201,133,0,.10), var(--panel) 60%); }
-  .fact .num { color: color-mix(in srgb, var(--cur) 80%, #fff); white-space: nowrap; }
+  .fact { display: flex; gap: 18px; align-items: center; border-color: rgba(31,79,209,.3); background: linear-gradient(120deg, rgba(31,79,209,.1), var(--panel) 60%); }
+  .fact .num { color: color-mix(in srgb, var(--cur) 80%, #17191e); white-space: nowrap; }
   .fact .line { flex: 1; color: var(--text); }
   .btn { font: 500 12px Inter, sans-serif; color: var(--text-2); background: var(--panel); border: 1px solid var(--border-2); border-radius: 9px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
   .btn:hover { color: var(--text); }
-  .btn.ok { color: var(--good); border-color: rgba(47,191,113,.4); }
-  .honest { border-color: rgba(230,162,60,.28); display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .btn.ok { color: var(--good); border-color: rgba(46,125,79,.4); }
+  .honest { border-color: rgba(168,116,26,.28); display: flex; flex-direction: column; justify-content: center; gap: 4px; }
   .honest .tag { color: var(--warn); }
 
   footer { padding: 26px 0 44px; color: var(--muted); font: 12px var(--mono); margin-top: 30px; border-top: 1px solid var(--border); }
@@ -185,7 +185,7 @@
   .in .fadein { opacity: 1; }
   .heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; height: 100%; }
   .heat i { border-radius: 3px; background: var(--c); opacity: 0; transform: scale(.4); transition: opacity .4s, transform .4s; transition-delay: calc(var(--i) * 12ms); }
-  .heat i.empty { background: rgba(255,255,255,.03); }
+  .heat i.empty { background: rgba(23,25,30,.048); }
   .in .heat i { opacity: var(--o, 1); transform: scale(1); }
   .heat i.max { box-shadow: 0 0 0 1.5px #fff; }
   @media (prefers-reduced-motion: reduce) {
@@ -216,10 +216,80 @@
     .fact { flex-wrap: wrap; }
     .num { font-size: 28px; }
   }
+
+  /* ---------- «Газета» ---------- */
+  header { padding-top: 32px; }
+  .tag { font: 600 13px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .go { font: 400 13px/16px var(--sans); color: var(--ink-2); border-bottom: 1px solid var(--hair-2); }
+  a:hover .go { color: var(--ink); border-bottom-color: var(--ink); }
+  .badge, .badge.warn, .badge.bad, .delta, .delta.up, .delta.down, .delta.flat { padding: 0; border-radius: 0; background: none; box-shadow: none; font: 600 13px/16px var(--sans); }
+  .delta.flat { color: var(--grey); }
+  .num, .today .num, .card .num, .fact .num { font: 600 49px/48px var(--serif); letter-spacing: -.025em; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  .num small { font: 400 13px/16px var(--sans); color: var(--grey); margin-left: 8px; letter-spacing: 0; }
+  .line { font: 400 15px/24px var(--serif); color: var(--ink-2); font-variant-numeric: oldstyle-nums proportional-nums; }
+
+  /* Велика картина — як шпальта: товста лінійка, речення антиквою */
+  .verdict { margin: 64px 0 0; padding: 16px 0 0; gap: 24px 48px; align-items: end; border: 0; border-top: 2px solid var(--ink); background: none; border-radius: 0; }
+  .verdict .tag { color: var(--grey); font-weight: 400; }
+  .verdict p { margin-top: 16px; font: 600 39px/44px var(--serif); letter-spacing: -.02em; max-width: 22em; }
+  .verdict .acts { gap: 8px; }
+  .btn, .btn.big { border-radius: 999px; border: 1px solid var(--ink); background: none; color: var(--ink); font: 600 13px/16px var(--sans); padding: 10px 20px; }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn.big.main { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn.big.main:hover { background: none; color: var(--ink); }
+  .btn.ok { color: var(--good); border-color: var(--good); }
+
+  /* Перемогіум за добу */
+  .today-head { margin: 96px 0 24px; padding-top: 16px; border-top: 2px solid var(--ink); }
+  .today-head h2 { margin: 0; font: 600 25px/32px var(--serif); }
+  .today-head span { font: 400 13px/16px var(--sans); color: var(--grey); }
+  .today { gap: 48px 32px; margin-bottom: 48px; }
+  .today .card { gap: 8px; }
+  .cal { margin-bottom: 48px; padding: 8px 0 0; gap: 24px 32px; }
+  .cal-nav button { border-radius: 0; border-color: var(--ink); background: none; color: var(--ink); }
+  .cal-title { font: 600 16px/24px var(--serif); }
+  .cal-note { font: 400 12px/16px var(--sans); color: var(--grey); }
+  .cal-days { gap: 2px; }
+  .cal-days button, .cal-days .off { border-radius: 0; }
+  .cal-days small { font: 400 10px/12px var(--sans); color: var(--ink-2); opacity: 1; }
+  .cal-days b { font: 600 13px/16px var(--sans); }
+  .cal-days button { color: var(--ink); background: color-mix(in srgb, var(--cur) var(--o), rgba(23,25,30,.05)); }
+  .cal-days button:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+  .cal-days button.sel { box-shadow: 0 0 0 2px var(--ink); }
+  .cal-back { font: 400 13px/16px var(--sans); color: var(--ink); border-bottom: 1px solid var(--hair-2); }
+  .eq .n { font: 400 13px/16px var(--sans); color: var(--ink-2); }
+  .eq .v { font: 600 16px/24px var(--serif); }
+  .eq .d { font: 600 12px/16px var(--sans); }
+  .track, .track i { border-radius: 0; }
+  .track { background: rgba(23,25,30,.06); }
+  .eq-key, .key { font: 400 12px/16px var(--sans); color: var(--grey); gap: 8px 20px; }
+  .eq-key i, .key i { border-radius: 0; }
+
+  /* Вітрини розділів */
+  .cards { gap: 64px 48px; }
+  a.card { gap: 8px; transition: none; }
+  a.card:hover { transform: none; border-top-color: var(--ink); }
+  a.card:hover h3, a.card:hover .tag { text-decoration: underline; text-underline-offset: 3px; }
+  .axis { font: 400 11px var(--sans); fill: var(--grey); }
+  .vlbl { font: 600 11px var(--sans); fill: var(--ink-2); }
+  .heat i { border-radius: 0; }
+  .heat i.empty { background: rgba(23,25,30,.04); }
+  .heat i.max { box-shadow: 0 0 0 1.5px var(--ink); }
+
+  /* Цифра дня і «Чесно» */
+  .strip { gap: 48px; margin-bottom: 48px; }
+  .fact { gap: 24px; border-color: var(--ink); background: none; }
+  .fact .line { color: var(--ink); font-size: 16px; }
+  .honest { border-color: var(--ink); gap: 8px; }
+  .honest .tag { color: var(--ink-2); }
+  footer { font: 400 13px/20px var(--sans); }
+  @media (max-width: 860px) { .verdict p { font-size: 28px; line-height: 32px; } }
+  @media (max-width: 560px) { .num, .today .num, .card .num, .fact .num { font-size: 39px; line-height: 40px; } }
 </style>
 <link rel="stylesheet" href="assets/nav.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
+<link rel="stylesheet" href="assets/gazeta.css">
 </head>
 <body>
 <div class="wrap">
@@ -274,7 +344,7 @@ const dm = iso => { const d = new Date(iso + 'T00:00:00Z'); return `${d.getUTCDa
 const dateUA = iso => { const d = new Date(iso); return `${d.getUTCDate()} ${MGEN[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const dim = (y, m) => new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
 const iso = t => new Date(t).toISOString().slice(0, 10);
-const COL = YRS?.color || (y => ({ 2025: '#3987e5', 2026: '#c98500' })[y]);
+const COL = YRS?.color || (y => ({ 2025: '#c08a1a', 2026: '#1f4fd1' })[y]);
 
 // ================= РОКИ =================
 const hasData = y => (D.personnel.monthly[y]?.length || D.personnel.partial?.[y]) && (D.territory.monthly[y]?.length || D.territory.partial?.[y]);
@@ -490,7 +560,7 @@ const priceLine = (lossW, price4) => {
   const top = warYears.filter(r => r.yr < CUR).sort((a, b) => b.price - a.price)[0];
   const lines = [
     `За 4 тижні рф поклала <b>${sp(lossW)}</b> свинособак заради ${dec(L4.gained)} км².`,
-    `Щодоби рф втрачала в середньому <b>${sp(lossW / nD)}</b> свинособак, а просувалась лише на ${dec(perDay)} км².`,
+    `Щодоби рф втрачала в середньому <b>${sp(lossW / nD)}</b> свинособак, а захоплювала лише ${dec(perDay)} км².`,
     gPrevDay > 0 && perDay < gPrevDay && `Темп — ${dec(perDay)} км² на добу: <b>${less(perDay, gPrevDay)}</b>, ніж у середньому в ${PREV}-му.`,
     L4.liberated >= 1 && `За ці 4 тижні сили оборони ще й звільнили <b>${dec(L4.liberated)} км²</b>.`,
     priceLW > price4 && `Останній тиждень ще дорожчий: <b>${sp(priceLW)}</b> свинособак за км².`,
@@ -607,7 +677,7 @@ const vizNpz = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars(byM, {
   top: byM.map(n => n === mxM ? n : null), dashedLast: true })}</svg>`;
 
 // г) Набір у армію рф: січень–жовтень торік і цього року (оцінка Клюге, data/recruit.js)
-const LOSS_RED = '#ff1f3d';
+const LOSS_RED = '#b8402a';
 const RC = window.RECRUIT_DATA, HAS_RC = RC?.cur === CUR && RC.kluge?.['y' + CUR];
 let vizRec = '', recLine = '';
 if (HAS_RC) {
@@ -630,29 +700,29 @@ const vizFnb = WL ? `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars(WL.f
   colors: i => COL(+WL.fnb.liquid[i].d.slice(0, 4)), labels: WL.fnb.liquid.map(x => x.label.replace(' 20', ' ')), top: WL.fnb.liquid.map(x => dec(x.v, 1)), pad: 6, hl: WL.fnb.liquid.length - 1 })}</svg>` : '';
 const tyYears = TY ? Object.keys(TY.hacc.verdicts).map(Number).sort() : [], tyLast = tyYears.at(-1);
 const tyRows = TY ? [...tyYears.map(y => ({ v: TY.hacc.verdicts[y].total, l: String(y), c: COL(y) })),
-  { v: TY.hacc.h1[CUR - 1], l: `I пв ${String(CUR - 1).slice(2)}`, c: COL(CUR - 1) }, { v: TY.hacc.h1[CUR], l: `I пв ${String(CUR).slice(2)}`, c: COL(CUR) }] : [];
+  { v: TY.hacc.h1[CUR - 1], l: `I пів ’${String(CUR - 1).slice(2)}`, c: COL(CUR - 1) }, { v: TY.hacc.h1[CUR], l: `I пів ’${String(CUR).slice(2)}`, c: COL(CUR) }] : [];
 const vizTyl = TY ? `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bars(tyRows.map(r => r.v), {
   colors: i => tyRows[i].c, labels: tyRows.map(r => r.l), top: tyRows.map(r => r.v), pad: 6, hl: -1 })}</svg>` : '';
 
 document.getElementById('cards').innerHTML = [
   HAS_RC && card({ href: 'recruit.html', tag: 'срекрутинг', num: { n: RC.kluge['y' + CUR] }, unit: `контрактів за ${RC.kluge.period} ${CUR}`,
-    badge: `${Math.round((RC.kluge['y' + CUR] / RC.kluge['y' + (CUR - 1)] - 1) * 100)}% до торік`.replace('-', '−'), good: RC.kluge['y' + CUR] < RC.kluge['y' + (CUR - 1)], viz: vizRec,
+    badge: `${Math.round((RC.kluge['y' + CUR] / RC.kluge['y' + (CUR - 1)] - 1) * 100)}% проти ${CUR - 1}`.replace('-', '−'), good: RC.kluge['y' + CUR] < RC.kluge['y' + (CUR - 1)], viz: vizRec,
     key: `<div class="key"><span>${RC.kluge.period}: набір — оцінка за бюджетами регіонів рф (відкриті джерела), втрати — Генштаб ЗСУ</span></div>`, line: recLine }),
   card({ href: 'calendar.html', tag: 'Втрати рф з 1 січня', num: { n: p26 }, unit: 'осіб',
     badge: dayBadge, tone: dayUp ? 'good' : 'warn', viz: vizCal,
-    line: `За останню добу — <b>${sp(last.v)}</b>. Найкращий для нас день за 10 тижнів — ${dm(maxCell.d)}, ${sp(maxCell.v)}.` }),
+    line: `За останню добу — <b>${sp(last.v)}</b>. Найбільше втрат рф за 10 тижнів — ${dm(maxCell.d)}, ${sp(maxCell.v)}.` }),
   card({ href: 'npz.html', tag: 'Удари по НПЗ рф', num: { n: s26.length }, unit: `влучань у ${CUR}`,
-    badge: s25.length && s26.length > s25.length ? `${dec(s26.length / s25.length)}× більше` : '', viz: vizNpz,
+    badge: s25.length && s26.length > s25.length ? `${times(s26.length / s25.length)} більше, ніж торік` : '', viz: vizNpz,
     line: `${plants26} ${plural(plants26, ['завод', 'заводи', 'заводів'])} уражено цього року.` }),
   HAS_OIL && card({ href: 'wallet.html', tag: 'Нафтогазові доходи рф', num: { n: OG.value / OG.months, d: 2 }, unit: `трлн ₽ на місяць у ${CUR}`,
-    badge: `${OG.changePct < 0 ? '−' : '+'}${Math.abs(OG.changePct)}% до торік`, good: OG.changePct < 0, viz: vizOil, key: keyOil,
+    badge: `${OG.changePct < 0 ? '−' : '+'}${Math.abs(OG.changePct)}% проти ${CUR - 1}`, good: OG.changePct < 0, viz: vizOil, key: keyOil,
     line: OG.planNew < OG.planOld ? `Мінфін рф урізав план на рік: ${dec(OG.planOld, 2)} → <b>${dec(OG.planNew, 2)}</b> трлн ₽.` : `За ${OG.period} ${CUR}-го — ${dec(OG.value, 2)} трлн ₽.` }),
   WL && card({ href: 'wallet.html', tag: 'Гаманець рф: «подушка» ФНБ', num: { n: WL.fnb.liquid.at(-1).v, d: 2 }, unit: `трлн ₽ на ${WL.fnb.asOf}`,
-    badge: `−${Math.round((1 - WL.fnb.liquid.at(-1).v / WL.fnb.liquid[0].v) * 100)}% від 2022`, viz: vizFnb,
+    badge: `−${Math.round((1 - WL.fnb.liquid.at(-1).v / WL.fnb.liquid[0].v) * 100)}% проти ${WL.fnb.liquid[0].label}`, viz: vizFnb,
     key: `<div class="key"><span>ліквідна частина Фонду національного добробуту, трлн ₽ на 1-ше число · Мінфін рф</span></div>`,
-    line: `Дефіцит бюджету рф за ${WL.deficit.period} — <b>${dec(WL.deficit.ytd[WL.cur], 1)} трлн ₽</b>, на ${Math.round((WL.deficit.ytd[WL.cur] / WL.deficit.ytd[WL.prev] - 1) * 100)}% більше, ніж торік.` }),
+    line: `Дефіцит бюджету рф за ${WL.deficit.period} — <b>${dec(WL.deficit.ytd[WL.cur], 1)} трлн ₽</b>, на ${Math.round((WL.deficit.ytd[WL.cur] / WL.deficit.ytd[WL.prev] - 1) * 100)}% більше, ніж за ті самі місяці торік.` }),
   TY && card({ href: 'tyl.html', tag: 'Тил: антикорупційний лічильник', num: { n: TY.hacc.verdicts[tyLast].total }, unit: `вироків ВАКС за ${tyLast}`,
-    badge: `I пів. ${CUR}: +${Math.round((TY.hacc.h1[CUR] / TY.hacc.h1[CUR - 1] - 1) * 100)}%`, viz: vizTyl,
+    badge: `I пів. ${CUR}: +${Math.round((TY.hacc.h1[CUR] / TY.hacc.h1[CUR - 1] - 1) * 100)}% проти ${CUR - 1}`, viz: vizTyl,
     key: `<div class="key"><span>вироки антикорупційного суду за рік і за перше півріччя · ВАКС</span></div>`,
     line: `Скандал — це коли систему ловлять. ${NB ? `А резерви НБУ — <b>$${dec(Object.values(NB.reserves).at(-1) / 1000, 1)} млрд</b>, гривня тримається.` : ''}` }),
 ].filter(Boolean).join('');
@@ -664,12 +734,12 @@ const oil = D.oilGas;
 const SITE = 'https://calmnessuniverse.art/peremogium/';
 const facts = [
   priceUp && { big: sp(price26), text: `військових втрачає рф за кожен захоплений км² — ${times(price26 / price25)} більше, ніж торік.` },
-  slower && { big: dec(r26) + ' км²', text: `на добу захоплює росія у ${CUR}-му. Торік — ${dec(r25)}.` },
+  slower && { big: dec(r26) + ' км²', text: `на добу — на стільки росте окупована площа у ${CUR}-му (захоплене мінус звільнене). Торік — ${dec(r25)}.` },
   { big: sp(D.personnel.totalSinceInvasion), text: `військових рф убито й поранено від початку вторгнення.` },
   libCur > 1 && { big: sp(libCur) + ' км²', text: `звільнили сили оборони з початку ${CUR}-го.` },
   s26.length && { big: String(s26.length), text: `влучань по НПЗ рф у ${CUR}-му.` },
-  oil?.year === CUR && oil.changePct < 0 && { big: `−${Math.abs(oil.changePct)}%`, text: `нафтогазові доходи рф за ${oil.period} проти торішніх.` },
-  recCur.v && { big: sp(recCur.v), text: `втрат рф за одну добу — ${dm(recCur.d)}, найкращий для нас день ${CUR}-го.` },
+  oil?.year === CUR && oil.changePct < 0 && { big: `−${Math.abs(oil.changePct)}%`, text: `нафтогазові доходи рф за ${oil.period} проти тих самих місяців торік.` },
+  recCur.v && { big: sp(recCur.v), text: `втрат рф за одну добу — ${dm(recCur.d)}, рекорд ${CUR}-го.` },
 ].filter(Boolean);
 const kyiv = new Date(Date.now() + 2 * 3600e3);
 let fi = Math.floor((Date.UTC(kyiv.getUTCFullYear(), kyiv.getUTCMonth(), kyiv.getUTCDate()) - Date.UTC(kyiv.getUTCFullYear(), 0, 0)) / 864e5) % facts.length;
@@ -698,7 +768,7 @@ if (HL?.verdict) {
 
 // ================= 4. ЧЕСНО =================
 document.getElementById('honest').innerHTML = `<div class="card-top"><span class="tag">⚠ Чесно</span><span class="go">Детальніше →</span></div>
-  <p class="line">Росія все одно просувається: <b>${sp(t26)} км²</b> з початку ${CUR}-го. Повільніше, але це більше за площу Києва.</p>`;
+  <p class="line">Окупована площа все одно росте: <b>+${sp(t26)} км²</b> з початку ${CUR}-го (захоплене мінус звільнене). Повільніше, ніж торік, але це більше за площу Києва.</p>`;
 
 document.getElementById('footer').textContent =
   `Перемогіум · дані на ${dateUA(D.generatedAt)} · Генштаб ЗСУ, DeepState, Мінфін рф, Вікіпедія — подробиці в розділах`;

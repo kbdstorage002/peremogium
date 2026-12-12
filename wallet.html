@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="data/data.js"></script>
 <script src="data/wallet.js"></script>
@@ -30,6 +30,7 @@
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/gazeta.css">
 </head>
 <body>
 <div class="wrap">
@@ -59,7 +60,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 01 • Головне</div><h2>Гаманець у чотирьох цифрах</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">1</span><span>Головне</span></div><h2>Гаманець у чотирьох цифрах</h2></div>
     <div class="sec-meta" id="kpiMeta"></div>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -67,7 +68,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 02 • Подушка</div><h2>ФНБ: «кубушка» тоншає</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">2</span><span>Подушка</span></div><h2>ФНБ: заначка тоншає</h2></div>
   </div>
   <div class="grid-2-1">
     <div class="panel blk">
@@ -89,7 +90,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 03 • Бюджет</div><h2>Діра росте, платять росіяни</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">3</span><span>Бюджет</span></div><h2>Діра росте, платять росіяни</h2></div>
   </div>
   <div class="grid-1-2">
     <div class="panel blk">
@@ -110,7 +111,7 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 04 • Ціни й гроші</div><h2>Дорогі кредити, дорожчі ціни</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">4</span><span>Ціни й гроші</span></div><h2>Дорогі кредити, дорожчі ціни</h2></div>
   </div>
   <div class="grid-1-2">
     <div class="panel blk">
@@ -131,13 +132,13 @@
 
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow" style="color:var(--warn)">Секція 05 • Чесно</div><h2>Як читати ці цифри</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">5</span><span>Чесно</span></div><h2>Як читати ці цифри</h2></div>
   </div>
   <div class="notes" id="notes"></div>
 </section>
 
 <section class="sources">
-  <div class="sec-head"><div><div class="eyebrow">Секція 06 • Джерела</div><h2>Звідки цифри</h2></div></div>
+  <div class="sec-head"><div><div class="eyebrow"><span class="sec-n">6</span><span>Джерела</span></div><h2>Звідки цифри</h2></div></div>
   <div class="panel" id="sourcesBox"></div>
 </section>
 
@@ -153,7 +154,7 @@ if (!W) {
 }
 const MGEN = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const COLOR = y => css('--y' + y) || '#5ab0ff';
+const COLOR = y => css('--y' + y) || '#1f4fd1';
 const sp = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
 const dec = (n, d = 1) => (+n).toFixed(d).replace('.', ',');
 const sgn = p => (p >= 0 ? '+' : '−') + dec(Math.abs(p), 1) + '%';
@@ -166,21 +167,21 @@ document.querySelectorAll('.per').forEach(e => e.textContent = DF.period[0].toUp
 document.getElementById('yearsLegend').innerHTML = [PREV, CUR].map(y => `<span><i style="background:${COLOR(y)}"></i>${y}${y === CUR ? ' (поточний)' : ''}</span>`).join('');
 
 Chart.defaults.color = css('--muted');
-Chart.defaults.font.family = 'JetBrains Mono, ui-monospace, monospace';
-Chart.defaults.font.size = 11;
-const gridC = 'rgba(255,255,255,.05)';
-const tip = { backgroundColor: '#0b0f17', borderColor: '#273044', borderWidth: 1, padding: 10, cornerRadius: 8, titleColor: '#e8ecf3', bodyColor: '#a9b2c3',
-  titleFont: { family: 'Inter', weight: '600', size: 12 }, bodyFont: { family: 'JetBrains Mono', size: 12 }, boxPadding: 4 };
+Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+Chart.defaults.font.size = 12;
+const gridC = 'rgba(23,25,30,.08)';
+const tip = { backgroundColor: '#f5f2ec', borderColor: '#c9c0b1', borderWidth: 1, padding: 10, cornerRadius: 0, titleColor: '#17191e', bodyColor: '#4a4e57',
+  titleFont: { family: 'Inter', weight: '600', size: 12 }, bodyFont: { family: 'Inter', size: 12 }, boxPadding: 4 };
 const valueLabels = { id: 'valueLabels', afterDatasetsDraw(chart, _, opts) {
   const { ctx } = chart; const horiz = chart.options.indexAxis === 'y';
   chart.data.datasets.forEach((ds, di) => { const meta = chart.getDatasetMeta(di); if (meta.hidden || ds.noLabels) return;
     meta.data.forEach((el, i) => { const v = ds.data[i]; if (v == null) return; const txt = (opts.fmt || (x => x))(v);
-      ctx.save(); ctx.font = '600 11px JetBrains Mono, monospace'; ctx.fillStyle = ds.labelColor || '#e8ecf3';
+      ctx.save(); ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.fillStyle = ds.labelColor || '#17191e';
       if (horiz) { ctx.textBaseline = 'middle'; ctx.textAlign = v >= 0 ? 'left' : 'right'; ctx.fillText(txt, el.x + (v >= 0 ? 6 : -6), el.y); }
       else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(txt, el.x, el.y - 6); }
       ctx.restore(); }); });
 } };
-const xAxis = { grid: { display: false }, border: { color: '#273044' } };
+const xAxis = { grid: { display: false }, border: { color: '#c9c0b1' } };
 const yAxis = extra => ({ grid: { color: gridC }, border: { display: false }, ticks: { maxTicksLimit: 6 }, ...extra });
 const $ = id => document.getElementById(id);
 const put = (id, html) => { $(id).innerHTML = html; };
@@ -205,29 +206,29 @@ function card({ label, badge, tone = 'good', val, unit, body, human }) {
     ${body}<div class="kpi-human">${human}</div></div>`;
 }
 const kpis = [];
-if (OG?.year === CUR) kpis.push(card({ label: `Нафтогаз, ${OG.period}`, badge: `${OG.changePct < 0 ? '−' : '+'}${Math.abs(OG.changePct)}% до торік`, tone: OG.changePct < 0 ? 'good' : 'bad',
+if (OG?.year === CUR) kpis.push(card({ label: `Нафтогаз, ${OG.period}`, badge: `${OG.changePct < 0 ? '−' : '+'}${Math.abs(OG.changePct)}% проти ${PREV}`, tone: OG.changePct < 0 ? 'good' : 'bad',
   val: dec(OG.value / OG.months, 2), unit: 'трлн ₽ на місяць',
   body: bars(oilRows.slice(-3).map(r => ({ k: r.y, v: r.v })), v => dec(v, 2), CUR),
   human: `План на рік урізали: ${dec(OG.planOld, 2)} → <b>${dec(OG.planNew, 2)}</b> трлн <span class="tagk">факт</span>` }));
-kpis.push(card({ label: `Ліквідний ФНБ, ${F.asOf}`, badge: `−${Math.round(fnbDrop)}% від 2022`,
+kpis.push(card({ label: `Ліквідний ФНБ, ${F.asOf}`, badge: `−${Math.round(fnbDrop)}% проти січня 2022`,
   val: dec(lN.v, 2), unit: 'трлн ₽',
   body: bars([{ k: '2022', v: l0.v, c: COLOR(2022) }, { k: 'зараз', v: lN.v, c: COLOR(CUR) }], v => dec(v, 2), 'зараз'),
   human: `Це лише <b>${dec(F.liquidPctGdp)}% ВВП</b> рф <span class="tagk">факт</span>` }));
-kpis.push(card({ label: `Дефіцит, ${DF.period}`, badge: `+${Math.round(defUp)}% до торік`,
+kpis.push(card({ label: `Дефіцит, ${DF.period}`, badge: `+${Math.round(defUp)}% проти ${PREV}`,
   val: dec(DF.ytd[CUR], 2), unit: 'трлн ₽',
   body: bars([PREV, CUR].map(y => ({ k: y, v: DF.ytd[y] })), v => dec(v, 2), CUR),
   human: `<b>${dec(DF.ytdPctGdp[CUR])}% ВВП</b> проти ${dec(DF.ytdPctGdp[PREV])}% торік <span class="tagk">факт</span>` }));
 kpis.push(card({ label: 'Ключова ставка ЦБ', badge: `пік — ${K.peak}%`, tone: 'good',
   val: K.now + '%', unit: 'річних',
-  body: bars([{ k: 'пік', v: K.peak, c: '#d55181' }, { k: 'зараз', v: K.now, c: COLOR(CUR) }], v => v + '%', 'зараз'),
+  body: bars([{ k: 'пік', v: K.peak, c: '#c2643f' }, { k: 'зараз', v: K.now, c: COLOR(CUR) }], v => v + '%', 'зараз'),
   human: `Інфляція <b>${dec(I.last.v, 2)}%</b> при цілі ${I.target}% <span class="tagk">факт</span>` }));
 document.getElementById('kpis').innerHTML = kpis.join('');
 document.getElementById('kpiMeta').textContent = `Станом на ${dateUA(W.asOf)}: бюджет — ${DF.period} ${CUR}, ФНБ — на ${F.asOf}, інфляція — ${I.last.m}`;
 
 // ================= А: ФНБ — батарейка =================
-put('hA', `Подушка схудла на ${Math.round(fnbDrop)}% від 2022-го`);
+put('hA', `Подушка схудла на ${Math.round(fnbDrop)}% з січня 2022-го`);
 put('subA', `Ліквідна частина ФНБ, трлн ₽ на 1-ше число <span class="tagk">факт</span> · повна батарейка — ${dec(l0.v, 2)} трлн у ${l0.label}`);
-put('fnbBatt', PB.battery(lN.v, l0.v, { label: `${dec(lN.v, 2)} трлн`, color: '#e6a23c',
+put('fnbBatt', PB.battery(lN.v, l0.v, { label: `${dec(lN.v, 2)} трлн`, color: '#a8741a',
   marks: L.filter(x => x !== l0 && x !== lN && /-01-01$/.test(x.d) && x.d < `${CUR}-01-01`).map(x => ({ v: x.v, l: `${x.label.replace('січ ', '')}<br>${dec(x.v, 1)}` })) }));
 put('sayA', `Якби покривати нинішній дефіцит лише з неї, вистачило б на <b>≈${Math.round(monthsCover)} місяців</b> <span class="tagk der">розрахунок</span>. Тому рф позичає і піднімає податки.`);
 put('moreA', PB.more(`<p>ФНБ — заначка з нафтових грошей. Ліквідна частина (юані, золото, рублі на рахунках у ЦБ) — те, що можна швидко витратити на дефіцит; решту (акції, облігації, депозити) — ні. З неї рф латала дефіцит у 2022–2024-му. Дефіцит зараз ≈${dec(defMonth, 2)} трлн ₽ на місяць.</p>`));
@@ -247,10 +248,10 @@ const dRows = [
   { k: `${DF.period} ${PREV}`, v: DF.ytd[PREV], c: COLOR(PREV) },
   { k: `${DF.period} ${CUR}`, v: DF.ytd[CUR], c: COLOR(CUR) },
   { k: `${PREV}: план Мінфіну`, v: DF.year2025.planOriginal, plan: true },
-  { k: `${PREV}: насправді`, v: DF.year2025.v, c: '#f0616d' },
+  { k: `${PREV}: насправді`, v: DF.year2025.v, c: '#b8402a' },
 ];
 const dMax = Math.max(...dRows.map(r => r.v));
-put('hC', `Дефіцит +${Math.round(defUp)}% до торік`);
+put('hC', `Дефіцит на ${Math.round(defUp)}% більший, ніж торік`);
 put('defBars', dRows.map((r, i) => `${i === 2 ? '<div class="dots-sep" style="margin:4px 0"></div>' : ''}<div class="cnt${r.plan ? ' plan' : ''}">
   <div class="cnt-h"><span>${r.k}</span><b>${dec(r.v, 2)}</b></div>
   <div class="track"><div class="fill" style="width:${r.v / dMax * 100}%${r.c ? `;background:${r.c}` : ''}"></div></div></div>`).join(''));
@@ -264,20 +265,20 @@ const ch = [
   { l: 'Усі доходи', v: DF.revenueYtdChangePct },
   { l: 'Витрати', v: DF.spendingYtdChangePct },
 ];
-put('chgDiv', PB.diverge(ch, { min: -20, max: 22, fmt: sgn, pos: '#e3b14f', neg: '#5a9de8' }));
+put('chgDiv', PB.diverge(ch, { min: -20, max: 22, fmt: sgn, pos: '#1f4fd1', neg: '#c08a1a' }));
 put('sayD', `Витрати ростуть швидше за доходи (${sgn(DF.spendingYtdChangePct)} проти ${sgn(DF.revenueYtdChangePct)}) — звідси і діра в бюджеті.`);
 
 // ================= Ставка — велике число, інфляція — смуги =================
 put('rateTile', PB.big(K.now + '%', 'річних', [`пік <b>${K.peak}%</b> · ${K.peakWhen}`])
-  + PB.steps([{ l: 'пік', v: K.peak, c: '#d55181', dim: true }, { l: 'зараз', v: K.now, c: COLOR(CUR) }], { fmt: v => v + '%' }));
+  + PB.steps([{ l: 'пік', v: K.peak, c: '#c2643f', dim: true }, { l: 'зараз', v: K.now, c: COLOR(CUR) }], { fmt: v => v + '%' }));
 put('sayRate', `Бізнес не інвестує, економіка гальмує. Наступне засідання ЦБ — ${K.next}.`);
 put('moreRate', PB.more(`<p>Високою ставкою ЦБ стримує ціни. Останнє рішення: ${K.lastDecision}. На 2027-й ЦБ сам прогнозує ${K.forecast2027}%.</p>`));
 const lrow = (nm, sub, v, max, c) => `<div class="lrow"><div class="nm">${nm}<span>${sub}</span></div>
   <div class="bar" style="width:${v / max * 100}%"><div class="seg" style="flex:1;background:${c}"></div></div><div class="tot">${dec(v, v % 1 ? 2 : 0)}%</div></div>`;
 const cap = t => t[0].toUpperCase() + t.slice(1);
 put('hInfl', I.last.v > I.prevMonth.v ? `Ціни знову прискорюються: ${dec(I.last.v, 2)}%` : `Ціни ростуть повільніше: ${dec(I.last.v, 2)}%`);
-put('infl', lrow(cap(I.last.m), 'Росстат', I.last.v, 8, '#e6a23c') + lrow(cap(I.prevMonth.m), 'Росстат', I.prevMonth.v, 8, 'rgba(230,162,60,.55)')
-  + lrow('Ціль ЦБ', 'щоб ставку можна було знизити', I.target, 8, '#6b7588'));
+put('infl', lrow(cap(I.last.m), 'Росстат', I.last.v, 8, '#a8741a') + lrow(cap(I.prevMonth.m), 'Росстат', I.prevMonth.v, 8, 'rgba(168,116,26,.55)')
+  + lrow('Ціль ЦБ', 'щоб ставку можна було знизити', I.target, 8, '#6c6f76'));
 put('sayInfl', `${I.estimate.who} оцінює вже ${dec(I.estimate.v, 2)}% ${I.estimate.m}. Поки ціни не вгамуються, кредити лишаться дорогими.`);
 
 // ================= Чесно =================

@@ -2,12 +2,15 @@
 // Кольори років задаються тут, щоб усі сторінки фарбували той самий рік однаково.
 // Підключати в <head> після data/data.js (якщо сторінка його використовує).
 (() => {
-  const PAL = { 2022: '#199e70', 2023: '#9085e9', 2024: '#d55181', 2025: '#3987e5', 2026: '#c98500', 2027: '#22b8cf' };
-  const EXTRA = ['#8bc34a', '#eb6834', '#b07cc6', '#e05d8c'];   // 2028 і далі
-  const color = y => PAL[y] || EXTRA[(y - 2028) % EXTRA.length];
+  // Палітра «Газети»: колір прив'язаний до віку року, а не до номера. Найсвіжіший рік завжди чорнильно-синій,
+  // попередній — вохра, далі теракота, лаванда, шавлія; ще старіші — приглушені тони з EXTRA.
+  // Так «поточний рік = синій» на всіх сторінках і в 2027-му, і далі.
+  const BY_AGE = ['#1f4fd1', '#c08a1a', '#c2643f', '#8a6fb0', '#5f8f6e'];
+  const EXTRA = ['#7f9a5a', '#b5677d', '#4f8fa3', '#9a7a52'];
   const kyivYear = new Date(Date.now() + 2 * 3600e3).getUTCFullYear();
   const D = window.PEREMOGIUM_DATA;
   const latest = D?.years?.length ? Math.max(...D.years) : kyivYear;
+  const color = y => { const age = latest - y; return age >= 0 && age < BY_AGE.length ? BY_AGE[age] : EXTRA[Math.abs(age - BY_AGE.length) % EXTRA.length]; };
   const all = [];
   for (let y = 2022; y <= latest; y++) all.push(y);
   const root = document.documentElement;

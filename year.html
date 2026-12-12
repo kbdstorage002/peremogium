@@ -19,40 +19,40 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="data/data.js"></script>
 <script src="assets/years.js"></script>
 <style>
   :root {
-    color-scheme: dark;
-    --bg: #080a0f;
-    --panel: #0e121a;
-    --panel-2: #131824;
-    --border: #1d2433;
-    --border-2: #273044;
-    --text: #e8ecf3;
-    --text-2: #a9b2c3;
-    --muted: #7d879b;
-    --accent: #5ab0ff;
-    --y2025: #3987e5;
-    --y2026: #c98500;
+    color-scheme: light;
+    --bg: #f5f2ec;
+    --panel: #f5f2ec;
+    --panel-2: #f5f2ec;
+    --border: #d8d1c5;
+    --border-2: #c9c0b1;
+    --text: #17191e;
+    --text-2: #4a4e57;
+    --muted: #6c6f76;
+    --accent: #1f4fd1;
+    --y2025: #c08a1a;
+    --y2026: #1f4fd1;
     --prev: var(--y2025); --cur: var(--y2026);
-    --good: #2fbf71;
-    --good-bg: rgba(47,191,113,.12);
-    --bad: #f0616d;
-    --bad-bg: rgba(240,97,109,.12);
-    --warn: #e6a23c;
-    --warn-bg: rgba(230,162,60,.10);
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --good: #2e7d4f;
+    --good-bg: rgba(46,125,79,.12);
+    --bad: #b8402a;
+    --bad-bg: rgba(184,64,42,.12);
+    --warn: #a8741a;
+    --warn-bg: rgba(168,116,26,.1);
+    --mono: Inter, system-ui, sans-serif;
     --r: 14px;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
     background:
-      radial-gradient(1200px 500px at 15% -10%, rgba(57,135,229,.10), transparent 60%),
-      radial-gradient(900px 400px at 100% 0%, rgba(201,133,0,.06), transparent 60%),
+      radial-gradient(1200px 500px at 15% -10%, rgba(192,138,26,.1), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, rgba(31,79,209,.06), transparent 60%),
       var(--bg);
     color: var(--text);
     font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -70,7 +70,7 @@
   header > .brand-row { grid-column: 1 / -1; }
   .logo { display: inline-flex; color: var(--text); text-decoration: none; }
   .logo svg { height: 26px; width: auto; display: block; }
-  .logo:hover { color: #fff; }
+  .logo:hover { color: #000; }
   nav.tabs { margin-left: auto; display: inline-flex; padding: 3px; background: var(--panel); border: 1px solid var(--border-2); border-radius: 10px; }
   nav.tabs a { font: 500 13px Inter, sans-serif; color: var(--text-2); text-decoration: none; padding: 7px 13px; border-radius: 7px; }
   nav.tabs a.on { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-2); }
@@ -103,10 +103,10 @@
   .kpi-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; min-height: 34px; }
   .kpi-label { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
   .badge { font: 600 12px var(--mono); padding: 3px 8px; border-radius: 7px; white-space: nowrap; }
-  .badge.good { color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(47,191,113,.3); }
-  .badge.bad  { color: var(--bad);  background: var(--bad-bg);  box-shadow: inset 0 0 0 1px rgba(240,97,109,.3); }
+  .badge.good { color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(46,125,79,.3); }
+  .badge.bad  { color: var(--bad);  background: var(--bad-bg);  box-shadow: inset 0 0 0 1px rgba(184,64,42,.3); }
   .kpi-val { font: 600 30px var(--mono); margin: 8px 0 2px; letter-spacing: -.02em; }
-  .kpi-val .v26 { color: color-mix(in srgb, var(--cur) 75%, #fff); }
+  .kpi-val .v26 { color: color-mix(in srgb, var(--cur) 75%, #17191e); }
   .kpi-val small { font: 400 13px Inter, sans-serif; color: var(--text-2); margin-left: 6px; letter-spacing: 0; }
   .split { display: flex; gap: 3px; height: 5px; margin: 12px 0 10px; }
   .split i { border-radius: 3px; display: block; }
@@ -124,7 +124,7 @@
   .ch-sub { font-size: 12px; color: var(--muted); margin: 3px 0 10px; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .chip { font: 12px var(--mono); padding: 3px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border-2); color: var(--text-2); }
-  .chip.a { color: color-mix(in srgb, var(--prev) 60%, #fff); } .chip.b { color: color-mix(in srgb, var(--cur) 75%, #fff); }
+  .chip.a { color: color-mix(in srgb, var(--prev) 60%, #17191e); } .chip.b { color: color-mix(in srgb, var(--cur) 75%, #17191e); }
   .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend .ln { width: 16px; height: 0; border-top: 2px solid; }
@@ -132,7 +132,7 @@
   .legend .bx { width: 10px; height: 10px; border-radius: 3px; }
   .chart-box { position: relative; height: 300px; }
   .ch-foot { overflow-wrap: anywhere; margin-top: 10px; font: 12px var(--mono); color: var(--muted); line-height: 1.7; }
-  .explain { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(90,176,255,.06); border: 1px solid rgba(90,176,255,.18); font-size: 13.5px; color: var(--text-2); }
+  .explain { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(31,79,209,.06); border: 1px solid rgba(31,79,209,.18); font-size: 13.5px; color: var(--text-2); }
   .explain b { color: var(--text); font-weight: 600; }
   .explain .lbl { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 4px; }
 
@@ -140,24 +140,24 @@
   .insights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .ins-head { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 12px; }
   .num { font: 600 11px var(--mono); padding: 3px 7px; border-radius: 6px; }
-  .num.c1 { color: #e3b14f; background: rgba(201,133,0,.15); }
+  .num.c1 { color: #1f4fd1; background: rgba(31,79,209,.15); }
   .num.c2 { color: var(--good); background: var(--good-bg); }
   .num.c3 { color: var(--bad); background: var(--bad-bg); }
-  .num.c4 { color: var(--accent); background: rgba(90,176,255,.12); }
+  .num.c4 { color: var(--accent); background: rgba(31,79,209,.12); }
   .kv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
   .kv:last-of-type { border-bottom: 0; }
   .kv b { font: 600 13px var(--mono); color: var(--text); white-space: nowrap; }
-  .kv b.g { color: var(--good); } .kv b.r { color: var(--bad); } .kv b.a { color: color-mix(in srgb, var(--prev) 60%, #fff); } .kv b.o { color: color-mix(in srgb, var(--cur) 75%, #fff); }
+  .kv b.g { color: var(--good); } .kv b.r { color: var(--bad); } .kv b.a { color: color-mix(in srgb, var(--prev) 60%, #17191e); } .kv b.o { color: color-mix(in srgb, var(--cur) 75%, #17191e); }
   .callout { margin-top: 12px; padding: 10px 12px; border-radius: 9px; font-size: 13px; line-height: 1.45; display: flex; gap: 8px; }
   .callout::before { content: "→"; font-family: var(--mono); }
-  .callout.c1 { background: rgba(201,133,0,.08); border: 1px solid rgba(201,133,0,.25); color: #e9cf9a; }
-  .callout.c2 { background: var(--good-bg); border: 1px solid rgba(47,191,113,.25); color: #a6e3c2; }
-  .callout.c3 { background: var(--bad-bg); border: 1px solid rgba(240,97,109,.25); color: #f4b8bd; }
-  .callout.c4 { background: rgba(90,176,255,.07); border: 1px solid rgba(90,176,255,.22); color: #b7d8fb; }
+  .callout.c1 { background: rgba(31,79,209,.08); border: 1px solid rgba(31,79,209,.25); color: #17191e; }
+  .callout.c2 { background: var(--good-bg); border: 1px solid rgba(46,125,79,.25); color: #17191e; }
+  .callout.c3 { background: var(--bad-bg); border: 1px solid rgba(184,64,42,.25); color: #17191e; }
+  .callout.c4 { background: rgba(31,79,209,.07); border: 1px solid rgba(31,79,209,.22); color: #4a4e57; }
 
   /* ---------- Honest ---------- */
   .honest { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-  .honest .panel { border-color: rgba(230,162,60,.25); }
+  .honest .panel { border-color: rgba(168,116,26,.25); }
   .h-tag { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--warn); text-transform: uppercase; }
   .honest h3 { font-size: 15px; margin: 8px 0 6px; }
   .honest p { margin: 0; font-size: 13px; color: var(--text-2); }
@@ -171,8 +171,8 @@
   th:first-child, td:first-child { text-align: left; font-family: Inter, sans-serif; }
   td:first-child { color: var(--text); font-weight: 500; }
   td .d { font-size: 11px; color: var(--muted); margin-left: 4px; }
-  td.g { color: var(--good); } td.r { color: var(--bad); } td.a { color: color-mix(in srgb, var(--prev) 60%, #fff); } td.o { color: color-mix(in srgb, var(--cur) 75%, #fff); }
-  tr.hl td { background: rgba(255,255,255,.02); }
+  td.g { color: var(--good); } td.r { color: var(--bad); } td.a { color: color-mix(in srgb, var(--prev) 60%, #17191e); } td.o { color: color-mix(in srgb, var(--cur) 75%, #17191e); }
+  tr.hl td { background: rgba(23,25,30,.032); }
   #statTbl td { font-size: 14px; padding: 13px 12px; }
   #statTbl td:first-child { white-space: normal; }
   #statTbl .hint { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
@@ -186,7 +186,7 @@
 
   .sources ol { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 13px; }
   .sources li { margin: 7px 0; }
-  .sources a { color: #8cbcf3; text-decoration: none; border-bottom: 1px solid rgba(140,188,243,.3); }
+  .sources a { color: #17191e; text-decoration: none; border-bottom: 1px solid rgba(23,25,30,.3); }
   footer { padding: 30px 0 50px; color: var(--muted); font: 12px var(--mono); border-top: 1px solid var(--border); margin-top: 34px; }
   .err { margin: 40px 0; padding: 20px; border: 1px solid var(--bad); border-radius: var(--r); color: var(--bad); }
 
@@ -203,12 +203,44 @@
     .chart-box { height: 260px; }
     .kpi-val { font-size: 26px; }
   }
+
+  /* ---------- «Газета» ---------- */
+  header { border-bottom: 0; padding-bottom: 0; }
+  .controls { gap: 8px; }
+  .chips { gap: 4px 16px; margin-bottom: 16px; }
+  .chip { padding: 0; border: 0; border-radius: 0; background: none; font: 600 12px/16px var(--sans); }
+  .legend { font: 400 12px/16px var(--sans); color: var(--ink-2); gap: 8px 20px; margin-bottom: 8px; }
+  .legend .bx { border-radius: 0; }
+  .ch-title .sq { display: none; }
+  .ch-foot { font: 400 12px/20px var(--sans); color: var(--grey); }
+  .split i { border-radius: 0; }
+  .kpi-foot { font: 400 12px/16px var(--sans); }
+  .insights { gap: 48px 32px; }
+  .ins-head { gap: 12px; margin-bottom: 16px; font: 600 20px/24px var(--serif); align-items: baseline; }
+  .num, .num.c1, .num.c2, .num.c3, .num.c4 { padding: 0; border-radius: 0; background: none; font: 400 20px/24px var(--serif); color: var(--grey); }
+  .kv { padding: 8px 0; font: 400 13px/16px var(--sans); border-bottom-color: var(--hair); }
+  .kv b { font: 600 13px/16px var(--sans); }
+  .callout, .callout.c1, .callout.c2, .callout.c3, .callout.c4 { margin-top: 16px; padding: 8px 0 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: 400 15px/24px var(--serif); }
+  .callout::before { font-family: var(--sans); }
+  .honest { gap: 48px 32px; }
+  .honest .panel { border-top: 2px solid var(--ink); }
+  .honest h3 { font: 600 20px/24px var(--serif); margin: 8px 0; }
+  .honest p { font: 400 15px/24px var(--serif); color: var(--ink-2); }
+  .honest .fig { margin-top: 16px; font: 600 25px/32px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  .honest .fig small { font: 400 13px/16px var(--sans); margin-top: 4px; }
+  #statTbl td { font-size: 13px; }
+  #statTbl td:first-child { font-size: 15px; }
+  #statTbl .hint { font: 400 12px/16px var(--sans); }
+  #statTbl td.chg { font-family: var(--sans); }
+  summary { padding: 0; border: 0; border-bottom: 1px solid var(--hair-2); font: 400 13px/16px var(--sans); color: var(--ink-2); }
+  summary:hover { border-bottom-color: var(--ink); color: var(--ink); }
 </style>
 <link rel="stylesheet" href="assets/nav.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <script src="assets/blocks.js"></script>
 <link rel="stylesheet" href="assets/blocks.css">
+<link rel="stylesheet" href="assets/gazeta.css">
 </head>
 <body>
 <div class="wrap">
@@ -246,7 +278,7 @@
 <!-- 01 KPI -->
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 01 • Головне</div><h2>Чотири цифри, які варто пам'ятати</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">1</span><span>Головне</span></div><h2>Чотири цифри, які варто пам'ятати</h2></div>
     <div class="sec-meta mono" id="kpiMeta"></div>
   </div>
   <div class="kpis" id="kpis"></div>
@@ -255,7 +287,7 @@
 <!-- 02 Charts -->
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 02 • Помісячна динаміка</div><h2>Як змінювалося кожного місяця</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">2</span><span>Помісячна динаміка</span></div><h2>Як змінювалося кожного місяця</h2></div>
     <div class="sec-meta">Наведіть на місяць — підсвітиться на обох графіках</div>
   </div>
   <div class="charts">
@@ -284,7 +316,7 @@
 <!-- 03 Insights -->
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 03 • Висновки</div><h2>Що з цього випливає</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">3</span><span>Висновки</span></div><h2>Що з цього випливає</h2></div>
   </div>
   <div class="insights" id="insights"></div>
 </section>
@@ -292,7 +324,7 @@
 <!-- 04 Honest -->
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow" style="color:var(--warn)">Секція 04 • Чесно</div><h2>Що не так добре</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">4</span><span>Чесно</span></div><h2>Що не так добре</h2></div>
   </div>
   <div class="honest" id="honest"></div>
 </section>
@@ -300,7 +332,7 @@
 <!-- 05 Table -->
 <section>
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 05 • Таблиці</div><h2>Усі цифри</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">5</span><span>Таблиці</span></div><h2>Усі цифри</h2></div>
     <div class="sec-meta">Одиниці: км², км²/добу, осіб</div>
   </div>
   <div class="panel">
@@ -315,7 +347,7 @@
 <!-- 06 Sources -->
 <section class="sources">
   <div class="sec-head">
-    <div><div class="eyebrow">Секція 06 • Джерела та методика</div><h2>Звідки цифри</h2></div>
+    <div><div class="eyebrow"><span class="sec-n">6</span><span>Джерела та методика</span></div><h2>Звідки цифри</h2></div>
   </div>
   <div class="panel" id="sourcesBox"></div>
 </section>
@@ -404,7 +436,7 @@ const sgn = (n, d = 2) => isNaN(n) ? '—' : (n >= 0 ? '+' : '−') + dec(Math.a
 const plural = (n, [one, few, many]) => { n = Math.abs(Math.round(n)) % 100; const d = n % 10; return n > 10 && n < 20 ? many : d === 1 ? one : d >= 2 && d <= 4 ? few : many; };
 const daysW = n => `${n} ${plural(n, ['день', 'дні', 'днів'])}`;
 const sgnInt = n => isNaN(n) ? '—' : (n >= 0 ? '+' : '−') + sp(Math.abs(n));
-const times = r => `у ${dec(r)} раза`;
+const times = r => r >= 10 ? `у ${Math.round(r)} ${plural(r, ['раз', 'рази', 'разів'])}` : `у ${dec(r)} раза`;
 function regress(a) {
   if (a.length < 2) return { k: NaN, line: a.map(() => null) };
   const n = a.length, mx = (n - 1) / 2, my = sum(a) / n;
@@ -425,7 +457,12 @@ const t25 = sum(terrM[PREV]), t26 = sum(terrM[CUR]);
 const p25 = sum(persM[PREV]), p26 = sum(persM[CUR]);
 const r25 = t25 / days25, r26 = t26 / tdays;
 const pr25 = p25 / days25, pr26 = p26 / pdays;
-const price25 = p25 / t25, price26 = p26 / t26;
+// «Ціна» км² — як на головній і сторінці всієї війни: втрати ÷ захоплене (звільнене не віднімаємо),
+// лише за місяці, для яких є дані про захоплене
+const gainM = { [PREV]: (D.territory.gained?.[PREV] || []).slice(0, N25),
+  [CUR]: [...(D.territory.gained?.[CUR] || []).slice(0, NF), ...(HAS_P ? [D.territory.partialGained?.[CUR]?.value ?? null] : [])] };
+const priceOf = y => { const g = sum(gainM[y].map(v => v ?? 0)), p = sum(persM[y].map((v, m) => gainM[y][m] == null ? 0 : v)); return g > 0 ? p / g : NaN; };
+const price25 = priceOf(PREV), price26 = priceOf(CUR);
 const Y25 = N25 === 12 ? 'весь ' + PREV + '' : `${PREV} (${N25} міс.)`;
 const pd = (m, d) => m.map((v, i) => +(v / d[i]).toFixed(2));
 const pd25 = pd(terrM[PREV], terrD[PREV]), pd26 = pd(terrM[CUR], terrD[CUR]);
@@ -452,19 +489,19 @@ function kpi({ label, badge, good, val, unit, a, b, fa, fb, human, more }) {
   </div>`;
 }
 const terrLess = r26 < r25, persMore = pr26 >= pr25, priceUp = price26 >= price25;
-const ratioBadge = (r, more, less) => `${dec(r)}× ${r >= 1 ? more : less}`;
+const ratioBadge = (r, more, less) => `${times(r)} ${r >= 1 ? more : less}`;
 document.getElementById('kpis').innerHTML = [
-  kpi({ more: ['war.html', 'Усі роки війни'], label: 'Захоплена територія · разом', badge: (terrLess ? '−' : '+') + Math.round(Math.abs(pct(r25, r26))) + '% за добу', good: terrLess,
+  kpi({ more: ['war.html', 'Усі роки війни'], label: 'Окупована площа · приріст', badge: (terrLess ? '−' : '+') + Math.round(Math.abs(pct(r25, r26))) + `% на добу проти ${PREV}`, good: terrLess,
         val: sp(t26), unit: 'км²', a: t25, b: t26, fa: sp(t25), fb: sp(t26),
-        human: `За ${Y25} рік росія захопила ${sp(t25)} км². З початку ${CUR}-го — ${sp(t26)} км²: ` + (terrLess
+        human: `За ${Y25} рік окупована площа зросла на ${sp(t25)} км², з початку ${CUR}-го — на ${sp(t26)} км² (захоплене мінус звільнене): ` + (terrLess
           ? `щодоби <b>${times(r25 / r26)} менше</b>.`
           : `щодоби <b>${times(r26 / r25)} більше</b>.`) }),
-  kpi({ more: ['war.html', 'Темп за кожен рік війни'], label: 'Темп захоплення · на добу', badge: terrLess ? ratioBadge(r25 / r26, 'повільніше', '') : ratioBadge(r26 / r25, 'швидше', ''), good: terrLess,
+  kpi({ more: ['war.html', 'Темп за кожен рік війни'], label: 'Темп наступу рф · на добу', badge: terrLess ? ratioBadge(r25 / r26, `повільніше, ніж у ${PREV}`, '') : ratioBadge(r26 / r25, `швидше, ніж у ${PREV}`, ''), good: terrLess,
         val: dec(r26, 2), unit: 'км²/добу', a: r25, b: r26, fa: dec(r25, 2), fb: dec(r26, 2),
         human: terrLess
           ? `Росія просувається <b>${times(r25 / r26)} повільніше</b>, ніж у ${PREV}-му: ${dec(r26)} км² на добу проти ${dec(r25)}.`
           : `Росія просувається <b>${times(r26 / r25)} швидше</b>, ніж у ${PREV}-му: ${dec(r26)} км² на добу проти ${dec(r25)}.` }),
-  kpi({ more: ['calendar.html', 'По днях у календарі'], label: 'Втрати рф · особовий склад', badge: (persMore ? '+' : '−') + dec(Math.abs(pct(pr25, pr26))) + '% за добу', good: true,
+  kpi({ more: ['calendar.html', 'По днях у календарі'], label: 'Втрати рф · особовий склад', badge: (persMore ? '+' : '−') + dec(Math.abs(pct(pr25, pr26))) + `% на добу проти ${PREV}`, good: true,
         val: sp(p26), unit: 'осіб', a: p25, b: p26, fa: sp(p25), fb: sp(p26),
         human: (() => {
           // останній день із даними у 2026 проти того самого дня 2025
@@ -476,7 +513,7 @@ document.getElementById('kpis').innerHTML = [
           return `Убиті та поранені. ` + (a != null && b != null
             ? `${dm} ${CUR}-го — <b>${sp(b)}</b>, а того ж дня ${PREV}-го — ${sp(a)} (<b>${b >= a ? '+' : '−'}${Math.round(Math.abs(pct(a, b)))}%</b>).` : '');
         })() }),
-  kpi({ more: ['war.html', 'Ціна за кожен рік війни'], label: 'Ціна 1 км² · для рф', badge: priceUp ? ratioBadge(price26 / price25, 'дорожче', '') : ratioBadge(price25 / price26, 'дешевше', ''), good: priceUp,
+  kpi({ more: ['war.html', 'Ціна за кожен рік війни'], label: 'Ціна 1 км² · для рф', badge: priceUp ? ratioBadge(price26 / price25, `дорожче, ніж у ${PREV}`, '') : ratioBadge(price25 / price26, `дешевше, ніж у ${PREV}`, ''), good: priceUp,
         val: sp(price26), unit: 'осіб/км²', a: price25, b: price26, fa: sp(price25), fb: sp(price26),
         human: `Скільки військових рф втрачає на кожен захоплений км². ` + (priceUp
           ? `Окупація 1 км² коштує їй <b>${times(price26 / price25)} дорожче, ніж у ${PREV}-му</b>.`
@@ -485,13 +522,13 @@ document.getElementById('kpis').innerHTML = [
 
 // ================= CHARTS =================
 Chart.defaults.color = css('--muted');
-Chart.defaults.font.family = 'JetBrains Mono, ui-monospace, monospace';
-Chart.defaults.font.size = 11;
-const gridC = 'rgba(255,255,255,.05)';
+Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+Chart.defaults.font.size = 12;
+const gridC = 'rgba(23,25,30,.08)';
 const tip = {
-  backgroundColor: '#0b0f17', borderColor: '#273044', borderWidth: 1, padding: 10, cornerRadius: 8,
-  titleColor: '#e8ecf3', bodyColor: '#a9b2c3', titleFont: { family: 'Inter', weight: '600', size: 12 },
-  bodyFont: { family: 'JetBrains Mono', size: 12 }, boxPadding: 4, usePointStyle: true,
+  backgroundColor: '#f5f2ec', borderColor: '#c9c0b1', borderWidth: 1, padding: 10, cornerRadius: 0,
+  titleColor: '#17191e', bodyColor: '#4a4e57', titleFont: { family: 'Inter', weight: '600', size: 12 },
+  bodyFont: { family: 'Inter', size: 12 }, boxPadding: 4, usePointStyle: true,
   filter: i => !i.dataset.isTrend,
 };
 const fade = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0');
@@ -510,7 +547,7 @@ const trendDs = (label, data, color, year) => ({
 const isP = (y, i) => y === CUR && HAS_P && i === P;
 const lineDs = (y, data, color) => ({
   label: String(y), year: String(y), data, borderColor: color, backgroundColor: areaFill(color), fill: true,
-  borderWidth: 2.2, tension: .35, pointRadius: 3.5, pointBackgroundColor: '#0e121a', pointBorderColor: color,
+  borderWidth: 2.2, tension: .35, pointRadius: 3.5, pointBackgroundColor: '#f5f2ec', pointBorderColor: color,
   pointBorderWidth: 2, pointHoverRadius: 6, order: 1,
   segment: { borderDash: c => isP(y, c.p1DataIndex) ? [4, 4] : undefined },
 });
@@ -527,7 +564,7 @@ const baseOpts = (tipCb, yTicks) => ({
   interaction: { mode: 'index', intersect: false },
   plugins: { legend: { display: false }, tooltip: { ...tip, callbacks: { title, label: tipCb } } },
   scales: {
-    x: { grid: { display: false }, border: { color: '#273044' } },
+    x: { grid: { display: false }, border: { color: '#c9c0b1' } },
     y: { grid: { color: gridC }, border: { display: false }, beginAtZero: true, ticks: { maxTicksLimit: 6, ...yTicks } },
   },
 });
@@ -562,7 +599,9 @@ document.getElementById('legB').innerHTML = leg('bx');
 
 const minA = argmin(pd26), maxA25 = argmax(pd25), maxA26 = argmax(pd26);
 const partialFoot = days => HAS_P ? `<br>* ${MFA[P]} ${CUR} ще триває: показано ${daysW(days)}` : '';
-document.getElementById('footA').innerHTML = `Мін. ${CUR}: ${MF[minA]} (${dec(pd26[minA], 2)} км²/добу)` + partialFoot(tDaysP);
+document.getElementById('footA').innerHTML = (pd26[minA] < 0
+  ? `${cap(MF[minA])} ${CUR}: ${dec(pd26[minA], 2).replace('-', '−')} км²/добу — сили оборони звільнили більше, ніж рф захопила`
+  : `Мін. ${CUR}: ${MF[minA]} (${dec(pd26[minA], 2)} км²/добу)`) + partialFoot(tDaysP);
 // пік — серед повних місяців (за сумою за місяць)
 const full26 = persM[CUR].slice(0, NF), full25 = persM[PREV];
 const maxB = argmax(full26);
@@ -578,7 +617,7 @@ document.getElementById('sayA').innerHTML = `Тренд ${PREV}-го ${regA25.k 
 document.getElementById('moreA').innerHTML = PB.more(`<p>Тренд ${PREV}-го: ${dir(regA25.k)}. Найшвидше ${PREV}-го — ${MF[maxA25]}, ${dec(pd25[maxA25])} км² на добу; ${CUR}-го — ${MF[maxA26]}, ${dec(pd26[maxA26])} км² на добу.</p>`);
 document.getElementById('sayB').innerHTML = regB26.k > 0
   ? `Разом із графіком ліворуч: росія штурмує ${persMore ? 'сильніше, ніж торік' : 'так само'}, а просувається ${terrLess ? '<b>значно повільніше</b>' : 'не швидше'}.`
-  : `Порівнюйте з графіком ліворуч: важливо, скільки землі росія отримує за ці втрати.`;
+  : `Порівнюйте з графіком ліворуч: важливо, скільки землі рф захоплює ціною цих втрат.`;
 
 // synced hover
 function syncHover(src, dst) {
@@ -638,7 +677,7 @@ document.getElementById('insights').innerHTML = [
     ['Тренд ' + PREV + '', sgn(regA25.k) + ' км²/добу', 'a'],
     ['Тренд ' + CUR + '', sgn(regA26.k) + ' км²/добу', 'o'],
     [cap(winLbl), `${sp(win25)} → ${sp(win26)} км²`],
-  ], `У найгарячіші для росії місяці ${PREV}-го (${winLbl}) вона захопила ${sp(win25)} км². За ті самі місяці ${CUR}-го — ${sp(win26)} км², на ${Math.round(Math.abs(pct(win25, win26)))}% ${win26 < win25 ? 'менше' : 'більше'}.`),
+  ], `У найгарячіші для росії місяці ${PREV}-го (${winLbl}) окупована площа зросла на ${sp(win25)} км². За ті самі місяці ${CUR}-го — на ${sp(win26)} км², на ${Math.round(Math.abs(pct(win25, win26)))}% ${win26 < win25 ? 'менше' : 'більше'}.`),
   NF >= 2 && ins(2, last26 > last25 ? 'Штурмів більше, не менше' : 'Інтенсивність штурмів', [
     ['Пік втрат ' + CUR + '', `${sp(full26[maxB])} (${MF[maxB]})`, 'r'],
     [cap(L2), `${sp(last25)} → ${sp(last26)}`],
@@ -669,7 +708,7 @@ document.getElementById('honest').innerHTML = [
     `Рекордні втрати рф означають і рекордний тиск на наших військових. Фронт тримається ціною величезних зусиль.`),
   OIL_CUR && oil.lastMonthNote && h('Економіка рф', 'Нафта подорожчала', 'Urals > $100', oil.lastMonthNote),
   h('Дані', 'Свіжі місяці можуть зрости', '105 → 341 км²',
-    `Ми рахуємо за картою DeepState. Частину просувань DeepState позначає із запізненням: за липень–вересень 2026-го спершу було 105 км², після уточнення — 341.`),
+    `Ми рахуємо за картою DeepState. Частину просувань рф DeepState наносить на карту із запізненням: за липень–вересень 2026-го спершу було 105 км², після уточнення — 341.`),
 ].filter(Boolean).join('');
 
 // ================= TABLES =================

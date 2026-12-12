@@ -21,7 +21,7 @@
   const dm = iso => { const d = new Date(iso.slice(0, 10) + 'T00:00:00Z'); return `${d.getUTCDate()} ${MGEN[d.getUTCMonth()]}`; };
   const list = [];
   const add = h => h && list.push(h);
-  const C = { front: '#c98500', npz: '#ff7a3d', rec: '#e0525e', oil: '#9085e9', wallet: '#9085e9', tyl: '#2fbf71', aid: '#3987e5' };
+  const C = { front: '#1f4fd1', npz: '#c2643f', rec: '#a43b33', oil: '#8a6fb0', wallet: '#8a6fb0', tyl: '#2e7d4f', aid: '#c08a1a' };
 
   let CUR = new Date(Date.now() + 2 * 3600e3).getUTCFullYear(), PREV = CUR - 1;
 
@@ -69,9 +69,9 @@
       });
       // Чесно: все одно просувається
       if (curKm > 0) add({
-        id: 'honest-front', section: 'Фронт', href: 'year.html', color: '#e6a23c', tone: 'honest',
+        id: 'honest-front', section: 'Фронт', href: 'year.html', color: '#a8741a', tone: 'honest',
         big: sp(curKm), unit: 'км²',
-        text: `Стільки рф усе ж захопила з початку ${CUR}-го (мінус звільнене). Повільніше, ніж торік, але це більше за площу Києва.`,
+        text: `На стільки зросла окупована площа з початку ${CUR}-го (захоплене мінус звільнене). Повільніше, ніж торік, але це більше за площу Києва.`,
         src: 'DeepState',
       });
     }
@@ -197,8 +197,8 @@
   if (pr?.tone === 'good') parts.push(`рф платить за кожен км² ${times(pr.ratio)} дорожче, ніж торік`);
   else if (pace) parts.push('рф просувається повільніше, ніж торік');
   if (wk) parts.push('за останній тиждень ми звільнили більше, ніж втратили');
-  if (oil?.tone === 'good') parts.push(`її нафтогазові доходи впали на ${oil.big.replace('−', '')}`);
-  else if (fnb) parts.push(`її «подушка» схудла на ${fnb.drop}% від 2022-го`);
+  if (oil?.tone === 'good') parts.push(`її нафтогазові доходи впали на ${oil.big.replace('−', '')} проти торішніх`);
+  else if (fnb) parts.push(`її «подушка» схудла на ${fnb.drop}% з початку 2022-го`);
   const verdict = parts.length ? `Цього року ${parts.slice(0, 2).join(', а ')}.` : '';
 
   window.PEREMOGIUM_HEADLINES = { list, byId, verdict, asOf: D?.generatedAt?.slice(0, 10), cur: CUR };
