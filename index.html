@@ -296,7 +296,9 @@
   .today > .card { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 8px; align-content: start; padding-bottom: 48px; }
   .today > .card > * { min-width: 0; }
   .today .card-num { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .today .viz:has(.eq) { height: auto; }
+  /* список техніки вищий за графіки сусідів — його блок росте за вмістом, а не обрізається до 120px */
+  .today .viz.viz-eq { height: auto; min-height: 120px; }
+  .today .viz-eq .eq { height: auto; }
   .today .line { margin-top: 8px; }
   @media (max-width: 860px) { .verdict p { font-size: 28px; line-height: 32px; } }
   @media (max-width: 560px) { .num, .today .num, .card .num, .fact .num { font-size: 39px; line-height: 40px; } }
@@ -469,7 +471,7 @@ const todayCard = ({ href, tag, num, unit, delta, viz, line, key = '', cls = '' 
   <${href ? `a href="${href}"` : 'div'} class="panel card ${cls}">
     <div class="card-top"><span class="tag">${tag}</span>${href ? '<span class="go">Детальніше →</span>' : ''}</div>
     <div class="card-num"><div class="num">${num}<small>${unit}</small></div>${delta}</div>
-    <div class="viz">${viz}</div>${key}
+    <div class="viz${viz.includes('class="eq"') ? ' viz-eq' : ''}">${viz}</div>${key}
     <p class="line">${line}</p>
   </${href ? 'a' : 'div'}>`;
 
