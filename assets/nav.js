@@ -42,6 +42,9 @@
   // На головній вона вже є в блоці «Велика картина» — другу не ставимо
   if (row && page !== 'nakrylo.html' && !document.querySelector('.verdict:not([hidden])')) {
     row.querySelector('.pill')?.insertAdjacentHTML('afterend', '<a class="calm-btn" href="nakrylo.html">Мене накрило <span aria-hidden="true">→</span></a>');
+  } else {
+    // Без кнопки третя колонка сітки порожня, але проміжок перед нею лишається — плашка не доходить до краю лінії
+    row?.classList.add('no-calm');
   }
 
   const bar = document.createElement('div');
