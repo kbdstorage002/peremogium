@@ -54,6 +54,7 @@
   bar.innerHTML = `<div class="stickybar-in">
       <a class="stickybar-logo" href="./" tabindex="-1"><span class="word">${logo ? logo.outerHTML : 'Перемогіум'}</span><img class="mark" src="assets/favicon.svg" alt=""></a>
       <div class="stickybar-tabs"></div>
+      <a class="stickybar-support" href="${SUPPORT.url}" target="_blank" rel="noopener" tabindex="-1"><img class="support-ico" src="assets/monobank.svg" alt="" width="16" height="16"><span>Підтримати проєкт</span></a>
     </div>`;
   const tabs = bar.querySelector('.stickybar-tabs');
   nav.querySelectorAll('a').forEach(a => {

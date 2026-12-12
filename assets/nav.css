@@ -120,6 +120,13 @@ nav.subtabs a:focus-visible { outline: 2px solid var(--ink, #17191e); outline-of
   padding: 14px 0 12px; border-bottom: 2px solid transparent;
 }
 .stickybar-tabs a:hover { color: var(--ink, #17191e); }
+.stickybar-support {
+  flex: none; display: inline-flex; align-items: center; white-space: nowrap;
+  font: 600 13px/16px Inter, system-ui, sans-serif; color: var(--ink, #17191e);
+  text-decoration: underline; text-decoration-color: var(--hair-2, #c9c0b1); text-underline-offset: 3px;
+}
+.stickybar-support:hover { text-decoration-color: var(--ink, #17191e); }
+.stickybar-support .support-ico { vertical-align: 0; }
 .stickybar-tabs a.on { color: var(--ink, #17191e); font-weight: 600; border-bottom-color: var(--ink, #17191e); }
 
 @media (max-width: 680px) {
@@ -127,6 +134,9 @@ nav.subtabs a:focus-visible { outline: 2px solid var(--ink, #17191e); outline-of
   .stickybar-logo .word { display: none; }
   .stickybar-logo .mark { display: block; }
   .stickybar-tabs { gap: 20px; }
+  /* на вузькому — лише значок «m», щоб вкладкам лишилося місце */
+  .stickybar-support span { display: none; }
+  .stickybar-support .support-ico { width: 20px; height: 20px; margin-right: 0; }
   .stickybar-tabs a { min-height: 44px; display: flex; align-items: center; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .stickybar { transition: none; } }
