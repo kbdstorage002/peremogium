@@ -25,6 +25,18 @@
       `<a href="${s.href}"${s.on ? ' class="on" aria-current="page"' : ''}>${s.text}</a>`).join('')}</nav>`);
   }
 
+  // Підтримка проєкту: посилання в хедері (після «Експеримент…») і рядок у футері.
+  // Адреса тут єдина — коли запрацює Монобаза, міняємо лише SUPPORT.
+  const SUPPORT = { url: 'https://send.monobank.ua/jar/6nbs82CfwP', name: 'банку monobank' };
+  const supportLink = (text, cls) =>
+    `<a class="${cls}" href="${SUPPORT.url}" target="_blank" rel="noopener">${text}</a>`;
+  document.querySelector('.brand-row .pill')?.insertAdjacentHTML('beforeend',
+    supportLink('<img class="support-ico" src="assets/monobank.svg" alt="" width="16" height="16">Підтримати проєкт', 'support-link'));
+  // nav.js підключається останнім, тож текст футера сторінка вже записала
+  document.getElementById('footer')?.insertAdjacentHTML('beforeend',
+    `<p class="support-note">Перемогіум — некомерційний проєкт без реклами. Якщо він вам корисний, можна підтримати його через ${supportLink(SUPPORT.name, '')}. ` +
+    `Ці гроші йдуть на сайт, а не на ЗСУ: армії краще донатити перевіреним фондам.</p>`);
+
   // Кнопка «Мене накрило» — на кожній сторінці, поруч із плашкою «Експеримент»
   const row = nav.closest('.brand-row');
   // На головній вона вже є в блоці «Велика картина» — другу не ставимо

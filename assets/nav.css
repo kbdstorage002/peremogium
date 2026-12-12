@@ -18,6 +18,20 @@
   font: 400 13px/16px Inter, system-ui, sans-serif; color: var(--grey, #6c6f76);
 }
 
+.pill { flex-wrap: wrap; row-gap: 4px; }
+.support-link {
+  color: var(--ink, #17191e); font-weight: 600; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--hair-2, #c9c0b1); text-underline-offset: 3px;
+}
+.support-link::before { content: '·'; display: inline-block; color: var(--grey, #6c6f76); font-weight: 400; margin-right: 8px; }
+.support-ico { display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; border-radius: 3px; }
+.support-link:hover { text-decoration-color: var(--ink, #17191e); }
+.support-link:focus-visible { outline: 2px solid var(--ink, #17191e); outline-offset: 2px; }
+
+/* Рядок про підтримку у футері */
+.support-note { margin: 8px 0 0; max-width: 640px; }
+.support-note a { color: var(--ink, #17191e); text-decoration: underline; text-underline-offset: 2px; }
+
 nav.tabs {
   grid-column: 1 / -1;
   margin: 8px 0 0;
@@ -66,6 +80,7 @@ nav.subtabs a:focus-visible { outline: 2px solid var(--ink, #17191e); outline-of
 @media (max-width: 680px) {
   .brand-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
   .brand-row > .pill { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .support-link::before { display: none; }
   .calm-btn { min-height: 40px; }
   nav.tabs { gap: 0 20px; }
   nav.tabs a { padding: 13px 0 12px; font-size: 15px; }
