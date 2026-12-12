@@ -47,7 +47,14 @@ async function fetchGenStaff(from, to) {
   const recs = {};
   for (let offset = 0; ; offset += 50) {
     const url = `https://russianwarship.rip/api/v2/statistics?date_from=${from}&date_to=${to}&limit=50&offset=${offset}`;
-    const page = (await getJSON(url)).data.records;
+    let page;
+    try {
+      page = (await getJSON(url)).data.records;
+    } catch (e) {
+      // Коли записів рівно кратно 50, сторінка за межею відповідає HTTP 422, а не порожнім списком
+      if (offset > 0 && /HTTP 422/.test(e.message)) break;
+      throw e;
+    }
     for (const r of page) recs[r.date] = r.stats;
     if (page.length < 50) break;
   }
