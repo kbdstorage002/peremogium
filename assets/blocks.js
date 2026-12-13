@@ -18,11 +18,22 @@
   }
 
   // Теплокарта «рік × місяць». cells: { 'YYYY-MM': число }, color(v) → css-колір, fmt(v) → текст, ink(v) → колір тексту (необов'язково).
-  function heat(cells, { years, color, fmt, ink, months = ['с','л','б','к','т','ч','л','с','в','ж','л','г'] }) {
+  // Колір цифр на кольоровому тлі: білий на темному, чорнило на світлому — за відносною яскравістю тла (WCAG)
+  const _cx = document.createElement('canvas').getContext('2d');
+  function inkOn(bg) {
+    _cx.fillStyle = '#000'; _cx.fillStyle = bg;
+    const m = String(_cx.fillStyle).match(/^#(..)(..)(..)$/) || String(_cx.fillStyle).match(/(\d+),\s*(\d+),\s*(\d+)/);
+    if (!m) return '#17191e';
+    const ch = (x, hex) => { const v = (hex ? parseInt(x, 16) : +x) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+    const hex = m[0][0] === '#', L = .2126 * ch(m[1], hex) + .7152 * ch(m[2], hex) + .0722 * ch(m[3], hex);
+    // контраст із білим vs із чорнилом (#17191e, L≈.01): що більший, той і беремо
+    return (1.05 / (L + .05)) >= ((L + .05) / .06) ? '#fff' : '#17191e';
+  }
+  function heat(cells, { years, color, fmt, months = ['с','л','б','к','т','ч','л','с','в','ж','л','г'] }) {
     const head = `<span></span>${months.map(m => `<span class="mh">${m}</span>`).join('')}`;
     const body = years.map(y => `<span class="yl">${y}</span>` + months.map((_, i) => {
       const k = `${y}-${String(i + 1).padStart(2, '0')}`, v = cells[k];
-      return v == null ? '<span class="c empty"></span>' : `<span class="c" style="background:${color(v)}${ink ? `;color:${ink(v)}` : ''}" title="${k}: ${fmt(v)}">${fmt(v)}</span>`;
+      return v == null ? '<span class="c empty"></span>' : `<span class="c" style="background:${color(v)};color:${inkOn(color(v))}" title="${k}: ${fmt(v)}">${fmt(v)}</span>`;
     }).join('')).join('');
     return `<div class="heat">${head}${body}</div>`;
   }
@@ -101,5 +112,5 @@
       ${ticks.filter(t => t < max).map(t => `<span style="left:${pos(t)}%">${t}</span>`).join('')}<span style="left:100%">${max}%</span></div></div>`;
   }
 
-  window.PB = { more, dots, heat, diverge, spark, steps, big, battery, refLine, rampColor, rampKey };
+  window.PB = { inkOn, more, dots, heat, diverge, spark, steps, big, battery, refLine, rampColor, rampKey };
 })();

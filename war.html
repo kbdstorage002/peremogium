@@ -478,7 +478,7 @@ const LR = [[239, 227, 216], [201, 88, 60], [110, 31, 42]];
 const lossColor = v => { const t = Math.min(1, v / lMax) ** 1.2, k = t < .5 ? 0 : 1, u = t < .5 ? t * 2 : (t - .5) * 2;
   return `rgb(${LR[k].map((x, i) => Math.round(x + (LR[k + 1][i] - x) * u))})`; };
 document.getElementById('hB').textContent = persRank === 1 ? `${CUR}-й — найкривавіший для рф рік` : `${CUR}-й — ${persRank}-й за втратами рф рік`;
-document.getElementById('lossHeat').innerHTML = PB.heat(cellsB, { years: YEARS, color: lossColor, fmt: v => v >= 1000 ? dec(v / 1000, 1) + 'k' : String(Math.round(v)), ink: v => v / lMax > .55 ? '#fbf8f2' : '#2a2c31' })
+document.getElementById('lossHeat').innerHTML = PB.heat(cellsB, { years: YEARS, color: lossColor, fmt: v => v >= 1000 ? dec(v / 1000, 1) + 'k' : String(Math.round(v)) })
   + `<div class="heat-key"><span>менше</span><span class="ramp" style="background:linear-gradient(90deg,${lossColor(lMax * .15)},${lossColor(lMax * .6)},${lossColor(lMax)})"></span><span>${sp(lMax)} на добу</span></div>`;
 document.getElementById('sayB').innerHTML = `Найважче рф було у ${MLOC[worst.m]} ${worst.y}${worst.y === CUR && HAS_P && worst.m === NF ? ' (ще триває)' : ''}: <b>${sp(worst.r)} на добу</b>. У 2022-му в середньому було ${sp(Y[2022].pr)}.`;
 

@@ -297,7 +297,7 @@ if (N) {
   const cLast = cm.at(-1), cMax = cm.reduce((a, k) => C[k] > C[a] ? k : a, cm[0]);
   const [cy, cmm] = cLast.split('-').map(Number);
   put('hCpi', C[cLast] > 8 ? `Ціни знову прискорились: ${dec(C[cLast], 1)}% за рік` : `Ціни ростуть повільніше: ${dec(C[cLast], 1)}% за рік`);
-  put('cpiHeat', PB.heat(C, { years: [...new Set(cm.map(k => k.slice(0, 4)))], color: v => PB.rampColor(v).bg, ink: v => PB.rampColor(v).ink, fmt: v => dec(v, v >= 10 ? 0 : 1) })
+  put('cpiHeat', PB.heat(C, { years: [...new Set(cm.map(k => k.slice(0, 4)))], color: v => PB.rampColor(v).bg, fmt: v => dec(v, v >= 10 ? 0 : 1) })
     + PB.rampKey({ goal: 5, max: 27, label: 'ціль НБУ 5%' }));
   put('sayCpi', `Найгірше було <b>${dec(C[cMax], 1)}%</b> (${MNOM[+cMax.slice(5) - 1]} ${cMax.slice(0, 4)}), у ${MLOC[cmm - 1]} ${cy}-го — <b>${dec(C[cLast], 1)}%</b>. Як із цінами в рф — у <a href="wallet.html">«Гаманці рф»</a>.`);
 }
