@@ -78,11 +78,36 @@ nav.subtabs a:focus-visible { outline: 2px solid var(--ink, #17191e); outline-of
 .calm-btn:hover { background: var(--ink, #17191e); color: var(--paper, #f5f2ec); }
 .calm-btn:focus-visible { outline: 2px solid var(--ink, #17191e); outline-offset: 2px; }
 
+/* Мобільні двійники: кнопка підтримки біля логотипа і плаваюча «Мене накрило» (assets/nav.js) */
+.support-btn, .calm-float { display: none; }
+.support-btn .support-ico { margin-right: 0; vertical-align: 0; }
+
 @media (max-width: 680px) {
   .brand-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; }
   .brand-row > .pill, .brand-row.no-calm > .pill { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
-  .support-link::before { display: none; }
-  .calm-btn { min-height: 40px; }
+  /* Шапка на мобілці: «Логотип + m Підтримати», плашка рядком нижче; «Мене накрило» — знизу при прокрутці */
+  .brand-row .calm-btn, .pill .support-link { display: none; }
+  .support-btn {
+    grid-column: 2; grid-row: 1; justify-self: end;
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ink, #17191e);
+    font: 600 13px/16px Inter, system-ui, sans-serif; color: var(--ink, #17191e); text-decoration: none; white-space: nowrap;
+  }
+  /* на вузьких екранах логотип стискається, щоб не налізти на кнопку */
+  .brand-row .logo { min-width: 0; }
+  .brand-row .logo svg { max-width: 100%; height: auto; }
+  .support-btn:focus-visible { outline: 2px solid var(--ink, #17191e); outline-offset: 2px; }
+  .calm-float {
+    position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px;
+    font: 600 14px/16px Inter, system-ui, sans-serif; color: var(--ink, #17191e); text-decoration: none; white-space: nowrap;
+    background: rgba(245, 242, 236, .94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1px solid var(--ink, #17191e); box-shadow: 0 2px 10px rgba(23, 25, 30, .12);
+    transform: translate(-50%, calc(100% + 32px)); transition: transform .22s ease;
+  }
+  .calm-float.show { transform: translate(-50%, 0); }
+  .calm-float:focus-visible { outline: 2px solid var(--ink, #17191e); outline-offset: 3px; }
+  body { padding-bottom: 72px; }
   nav.tabs { gap: 0 20px; }
   nav.tabs a { padding: 13px 0 12px; font-size: 15px; }
   nav.subtabs { gap: 0 16px; }
@@ -134,12 +159,12 @@ nav.subtabs a:focus-visible { outline: 2px solid var(--ink, #17191e); outline-of
   .stickybar-logo .word { display: none; }
   .stickybar-logo .mark { display: block; }
   .stickybar-tabs { gap: 20px; }
-  /* на вузькому — лише значок «m», щоб вкладкам лишилося місце */
-  .stickybar-support span { display: none; }
-  .stickybar-support .support-ico { width: 20px; height: 20px; margin-right: 0; }
+  /* на вузькому — «m Підтримати» без «проєкт», щоб вкладкам лишилося місце */
+  .stickybar-support .long { display: none; }
+  .stickybar-support { min-height: 44px; display: inline-flex; align-items: center; }
   .stickybar-tabs a { min-height: 44px; display: flex; align-items: center; padding: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .stickybar { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .stickybar, .calm-float { transition: none; } }
 
 /* ---------- Посилання «куди далі» в картках ---------- */
 a.more {

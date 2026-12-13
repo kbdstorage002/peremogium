@@ -32,6 +32,9 @@
     `<a class="${cls}" href="${SUPPORT.url}" target="_blank" rel="noopener">${text}</a>`;
   document.querySelector('.brand-row .pill')?.insertAdjacentHTML('beforeend',
     supportLink('<img class="support-ico" src="assets/monobank.svg" alt="" width="16" height="16">Підтримати проєкт', 'support-link'));
+  // На мобілці замість рядка під плашкою — кнопка-контур праворуч від логотипа (ховається на десктопі в nav.css)
+  document.querySelector('.brand-row .logo')?.insertAdjacentHTML('afterend',
+    supportLink('<img class="support-ico" src="assets/monobank.svg" alt="" width="16" height="16">Підтримати', 'support-btn'));
   // nav.js підключається останнім, тож текст футера сторінка вже записала
   document.getElementById('footer')?.insertAdjacentHTML('beforeend',
     `<p class="support-note">Перемогіум — некомерційний проєкт без реклами. Якщо він вам корисний, можна підтримати його через ${supportLink(SUPPORT.name, '')}. ` +
@@ -47,6 +50,16 @@
     row?.classList.add('no-calm');
   }
 
+  // На мобілці «Мене накрило» не в шапці, а плаваючою кнопкою знизу: з'являється разом із закріпленим меню
+  let calmFloat = null;
+  if (page !== 'nakrylo.html') {
+    calmFloat = document.createElement('a');
+    calmFloat.className = 'calm-float';
+    calmFloat.href = 'nakrylo.html';
+    calmFloat.innerHTML = 'Мене накрило <span aria-hidden="true">→</span>';
+    document.body.appendChild(calmFloat);
+  }
+
   const bar = document.createElement('div');
   bar.className = 'stickybar';
   bar.setAttribute('aria-hidden', 'true'); // для читачів екрана вже є основне меню
@@ -54,7 +67,7 @@
   bar.innerHTML = `<div class="stickybar-in">
       <a class="stickybar-logo" href="./" tabindex="-1"><span class="word">${logo ? logo.outerHTML : 'Перемогіум'}</span><img class="mark" src="assets/favicon.svg" alt=""></a>
       <div class="stickybar-tabs"></div>
-      <a class="stickybar-support" href="${SUPPORT.url}" target="_blank" rel="noopener" tabindex="-1"><img class="support-ico" src="assets/monobank.svg" alt="" width="16" height="16"><span>Підтримати проєкт</span></a>
+      <a class="stickybar-support" href="${SUPPORT.url}" target="_blank" rel="noopener" tabindex="-1"><img class="support-ico" src="assets/monobank.svg" alt="" width="16" height="16"><span>Підтримати<span class="long"> проєкт</span></span></a>
     </div>`;
   const tabs = bar.querySelector('.stickybar-tabs');
   nav.querySelectorAll('a').forEach(a => {
@@ -82,6 +95,7 @@
   new IntersectionObserver(([e]) => {
     const show = !e.isIntersecting && e.boundingClientRect.top < 0;
     bar.classList.toggle('show', show);
+    calmFloat?.classList.toggle('show', show);
     if (show) { showActive(); edges(); }
   }).observe(nav);
 })();
