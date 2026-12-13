@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="data/npz.js"></script>
+<script src="data/borders.js"></script>
 <script src="assets/years.js"></script>
 <style>
   :root {
@@ -266,6 +267,10 @@
   .leaflet-popup-content { font: 400 13px/20px var(--sans); }
   .leaflet-bar a { border-radius: 0 !important; color: var(--ink); background: var(--paper); font-family: var(--sans) !important; }
   .ua-line-label { border-radius: 0; font: 600 12px/16px var(--sans); }
+  /* Підпис відстані біля заводу: без плашки, з білим ореолом, щоб читався на будь-якому тлі карти */
+  .leaflet-tooltip.npz-dist { padding: 0; background: none; border: 0; box-shadow: none; font: 600 11px/14px var(--sans); color: var(--ink);
+    text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; font-variant-numeric: tabular-nums; }
+  .leaflet-tooltip.npz-dist::before { display: none; }
   .context { margin-top: 32px; padding: 8px 0 0; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; font: 400 15px/24px var(--serif); max-width: 46em; }
   th { font: 600 12px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); border-bottom: 1px solid var(--ink); }
   td { font-family: var(--sans); }
@@ -324,7 +329,7 @@
 <section>
   <div class="sec-head">
     <div><div class="eyebrow"><span class="sec-n">2</span><span>Карта</span></div><h2>Карта влучань</h2></div>
-    <div class="sec-meta">Розмір кола — потужність заводу, колір — скільки разів по ньому влучали. Натисніть на завод, щоб побачити відстань до ДКУ.</div>
+    <div class="sec-meta">Розмір кола — потужність заводу, колір — скільки разів по ньому влучали, підпис — відстань до кордону України по прямій. Натисніть на завод, щоб побачити, звідки її міряли.</div>
   </div>
   <div class="panel map-panel">
     <div id="map"></div>
@@ -569,10 +574,11 @@ $('moreB').innerHTML = PB.more(`<p>Це не «скільки зупинено»
 // ================= КАРТКИ ЗАВОДІВ =================
 const T0 = Date.UTC(2022, 1, 24), T1 = Date.UTC(ay, am - 1, ad);
 function timeline(r) {
-  const W = 320, H = 22, x = d => 4 + (Date.parse(d + 'T00:00:00Z') - T0) / (T1 - T0) * (W - 8);
-  const yt = YEARS.slice(1).map(y => { const xx = x(`${y}-01-01`); return `<line x1="${xx}" x2="${xx}" y1="3" y2="${H - 3}" stroke="#c9c0b1"/><text x="${xx + 3}" y="${H - 1}" font-size="8" fill="#6c6f76" font-family="Inter, system-ui, sans-serif">${String(y).slice(2)}</text>`; }).join('');
-  return `<svg class="tl" viewBox="0 0 ${W} ${H}" aria-label="${r.n} ${udar(r.n)} на часовій осі">${yt}<line x1="4" x2="${W - 4}" y1="${H / 2 - 2}" y2="${H / 2 - 2}" stroke="#d8d1c5"/>${
-    r.hits.map(h => `<circle cx="${x(h.date).toFixed(1)}" cy="${H / 2 - 2}" r="3.2" fill="${COLOR[+h.date.slice(0, 4)]}" fill-opacity=".85"/>`).join('')}</svg>`;
+  // Кожен удар — вертикальна риска кольору свого року: читається краще, ніж крапки, що зливаються
+  const W = 320, H = 30, AX = 12, x = d => 4 + (Date.parse(d + 'T00:00:00Z') - T0) / (T1 - T0) * (W - 8);
+  const yt = YEARS.slice(1).map(y => { const xx = x(`${y}-01-01`); return `<line x1="${xx}" x2="${xx}" y1="2" y2="${H - 2}" stroke="#d8d1c5"/><text x="${xx + 3}" y="${H - 1}" font-size="8" fill="#6c6f76" font-family="Inter, system-ui, sans-serif">${String(y).slice(2)}</text>`; }).join('');
+  return `<svg class="tl" viewBox="0 0 ${W} ${H}" aria-label="${r.n} ${udar(r.n)} на часовій осі">${yt}<line x1="4" x2="${W - 4}" y1="${AX}" y2="${AX}" stroke="#d8d1c5"/>${
+    r.hits.map(h => `<rect x="${(x(h.date) - 1).toFixed(1)}" y="${AX - 9}" width="2" height="18" fill="${COLOR[+h.date.slice(0, 4)]}"/>`).join('')}</svg>`;
 }
 // Тренд по заводу: удари за останні 3 місяці (≈91 доба до дати даних) проти 3 місяців перед тим
 const D91 = 91 * 864e5, tOf = d => Date.parse(d + 'T00:00:00Z');
@@ -658,8 +664,11 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 10, className: 'dark-tiles',
 }).addTo(map);
 map.fitBounds(L.latLngBounds(struck.map(r => [r.lat, r.lon])).extend([50.45, 30.52]).pad(.05));
-// ДКУ з рф (точки, від яких рахуємо відстань)
-L.polyline(BORDER, { color: '#1f4fd1', weight: 2.5, opacity: .9 }).addTo(map).bindTooltip('Державний кордон України з рф', { sticky: true, className: 'ua-line-label' });
+// Кордони України й рф — тонкою лінією чорнила; Україна залита легким жовтим, рф — легким червоним. Під колами заводів
+const COUNTRY_FILL = { UKR: '#f2c200', RUS: '#d23a2a' };
+if (window.BORDERS) for (const k of ['RUS', 'UKR'])
+  L.polygon(BORDERS[k], { color: '#17191e', weight: 1.2, opacity: .75, fillColor: COUNTRY_FILL[k], fillOpacity: k === 'UKR' ? .22 : .1, interactive: false, smoothFactor: 1 }).addTo(map);
+// ДКУ з рф (BORDER) лишається лише для розрахунку відстаней — на карті кордон уже видно з заливки
 let distLine = null;
 for (const r of [...REF].sort((a, b) => (b.cap || 1) - (a.cap || 1))) {
   const rad = 4 + Math.sqrt(r.cap || 1) * 3;
@@ -675,16 +684,31 @@ for (const r of [...REF].sort((a, b) => (b.cap || 1) - (a.cap || 1))) {
         .bindTooltip(`${sp(Math.round(near.d / 10) * 10)} км`, { permanent: true, direction: 'center', className: 'ua-line-label' }).addTo(map);
     })
     .on('popupclose', () => { distLine?.remove(); distLine = null; })
+    // Відстань від ДКУ — постійним підписом праворуч від кола
+    .bindTooltip(`${sp(Math.round(near.d / 10) * 10)} км`, { permanent: true, direction: 'right', offset: [rad - 4, 0], className: 'npz-dist', interactive: false })
     .addTo(map);
 }
+// Підписи відстаней не налазять один на одного: більші заводи (їх додано першими) мають пріоритет,
+// решта ховається і з'являється при наближенні карти
+function declutterDist() {
+  const shown = [];
+  document.querySelectorAll('#map .npz-dist').forEach(el => {
+    el.style.visibility = '';
+    const b = el.getBoundingClientRect();
+    const hit = shown.some(o => b.left < o.right + 2 && b.right > o.left - 2 && b.top < o.bottom && b.bottom > o.top);
+    if (hit) el.style.visibility = 'hidden'; else shown.push(b);
+  });
+}
+map.on('zoomend moveend', declutterDist);
+setTimeout(declutterDist, 0);
 document.getElementById('mapLegend').innerHTML = [[0, 'не уражений'], [1, '1–2 удари'], [3, '3–7'], [8, '8–14'], [15, '15 і більше']]
-  .map(([n, t]) => `<span><i style="background:${heat(n)}"></i>${t}</span>`).join('') +
-  `<span><i style="background:#1f4fd1;border-radius:2px;height:3px;width:16px;vertical-align:3px"></i>ДКУ з рф</span>`;
+  .map(([n, t]) => `<span><i style="background:${heat(n)}"></i>${t}</span>`).join('');
 
 // ================= ДЖЕРЕЛА =================
 $('sourcesBox').innerHTML = PB.more(`<ol>${N.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${s.title}</a></li>`).join('')}
   <li>Загальна потужність переробки рф: ${N.russiaCapacityNote}. Потужність окремих заводів — проєктна, округлено (Reuters, сайти компаній).</li>
-  <li>Відстань — по прямій від найближчої точки державного кордону України (Сумщина, Харківщина, Луганщина, Донеччина, Крим).</li></ol>`, `Показати всі джерела (${N.sources.length + 2})`);
+  <li>Кордони на карті — <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, варіант «з погляду України» (Крим і окуповані території — у межах України).</li>
+  <li>Відстань — по прямій від найближчої точки державного кордону України (Сумщина, Харківщина, Луганщина, Донеччина, Крим).</li></ol>`, `Показати всі джерела (${N.sources.length + 3})`);
 document.getElementById('footer').textContent = `Перемогіум · НПЗдець · дані станом на ${dateUA(asOf)}`;
 })();
 </script>

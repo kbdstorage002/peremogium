@@ -71,6 +71,7 @@ details.osint summary .tog { font: 400 13px/20px var(--sans); color: var(--grey)
 /* ---------- Секція: поле зліва, зміст справа ---------- */
 section:has(> .sec-head) {
   display: grid; grid-template-columns: var(--side) minmax(0, 1fr); column-gap: var(--gut);
+  grid-auto-rows: min-content; align-content: start; /* порожні рядки під поле зліва не розтягуються (була зайва порожнеча під картою НПЗ) */
   margin-top: 96px; padding: 16px 0 0; border-top: 2px solid var(--ink);
 }
 section:has(> .sec-head) > * { grid-column: 2; min-width: 0; }
@@ -86,10 +87,13 @@ section:has(> .sec-head) > .sec-head {
 section:has(> .sec-head) > * + *:not(.sec-head) { margin-top: 64px; }
 section:has(> .sec-head) > .sec-head + * { margin-top: 0; }
 
-/* ---------- Блок (колишня «панель») ---------- */
+/* ---------- Блок (колишня «панель») = аркуш ----------
+   Кожен блок лежить окремим аркушем: трохи світліший папір, волосна рамка,
+   чорнильна лінійка зверху, ледь помітна тінь. Дрібні картки — з меншими полями (див. «Картка-аркуш»). */
+:root { --sheet: #fbf9f5; --sheet-shadow: 0 1px 0 rgba(23,25,30,.04), 0 6px 16px -12px rgba(23,25,30,.18); }
 .panel {
-  background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; box-shadow: none;
-  padding: 8px 0 0;
+  background: var(--sheet); border: 1px solid var(--hair); border-top: 2px solid var(--ink); border-radius: 0;
+  box-shadow: var(--sheet-shadow); padding: 20px 24px 24px;
 }
 .ch-title, .blk h3, h3 { font: 600 20px/24px var(--serif); letter-spacing: -.005em; }
 .ch-sub, .blk .ch-sub { margin: 8px 0 24px; font: 400 13px/16px var(--sans); color: var(--grey); }
@@ -102,11 +106,11 @@ section:has(> .sec-head) > .sec-head + * { margin-top: 0; }
 
 /* Сітки блоків */
 .kpis { gap: 48px 32px; }
-.charts, .grid-2-1, .grid-1-2 { gap: 64px 48px; }
+.charts, .grid-2-1, .grid-1-2 { gap: 24px; }
 .grid-2-1 { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); }
 .grid-1-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr); }
-.grid-2-1 + .grid-2-1, .grid-2-1 + .grid-1-2, .grid-1-2 + .grid-2-1 { margin-top: 64px; }
-.charts.three { gap: 48px 32px; }
+.grid-2-1 + .grid-2-1, .grid-2-1 + .grid-1-2, .grid-1-2 + .grid-2-1 { margin-top: 24px; }
+.charts.three { gap: 24px; }
 
 /* ---------- KPI ---------- */
 .kpi-top { min-height: 0; align-items: baseline; }
@@ -313,11 +317,39 @@ tr.cur td:first-child { font-weight: 600; }
    Повторювані картки (цифри дня, KPI, інсайти, «Чесно», «Як читати», заводи) лежать окремими аркушами:
    трохи світліший папір, волосна рамка, чорнильна лінійка зверху, ледь помітна тінь.
    Між картками — 24px; відступ між рядами — margin-bottom, бо row-gap ліг би всередину subgrid. */
-:root { --sheet: #fbf9f5; }
 :is(.today, .cards, .kpis, .insights, .honest, .notes, .rcards) { gap: 0 24px; }
 :is(.today > .card, .cards > .card, .kpis > .panel, .insights > .panel, .honest > .panel, .notes > .panel, .rcards > .rc) {
   background: var(--sheet); border: 1px solid var(--hair); border-top: 2px solid var(--ink);
-  padding: 16px 16px 20px; margin-bottom: 24px;
-  box-shadow: 0 1px 0 rgba(23,25,30,.04), 0 6px 16px -12px rgba(23,25,30,.18);
+  padding: 16px 16px 20px; margin-bottom: 24px; box-shadow: var(--sheet-shadow);
 }
 a.card:hover { border-color: var(--hair-2); border-top-color: var(--ink); box-shadow: 0 1px 0 rgba(23,25,30,.05), 0 10px 22px -14px rgba(23,25,30,.3); }
+/* Аркуші, що йдуть один за одним у секції, — з тим самим кроком 24px, а не 64px між абзацами секції */
+section:has(> .sec-head) > :is(.grid-2-1, .grid-1-2, .charts, .panel, .kpis, .notes) + :is(.grid-2-1, .grid-1-2, .charts, .panel, .kpis, .notes) { margin-top: 24px; }
+
+/* ---------- Графіки одного ряду — однакової висоти (лише десктоп, де блоки стоять поруч) ----------
+   Третій рядок блока (сам графік) тягнеться на всю висоту ряду subgrid:
+   canvas-графіки заповнюють її повністю, HTML-графіки розподіляють рядки / клітинки / стовпці по висоті.
+   В одну колонку (≤1080px) усе лишається природної висоти. */
+@media (min-width: 1081px) {
+  :is(.charts, .grid-2-1, .grid-1-2) > .panel.blk > :nth-child(3) { align-self: stretch; }
+  :is(.charts, .grid-2-1, .grid-1-2) > .panel.blk > .chart-box { height: auto; min-height: 320px; }
+  :is(.charts, .grid-2-1, .grid-1-2) > .panel.blk > .chart-box.sm { min-height: 240px; }
+  :is(.charts, .grid-2-1, .grid-1-2) > .panel.blk > .chart-box > canvas { position: absolute; inset: 0; }
+
+  :is(.charts, .grid-2-1, .grid-1-2) > .panel.blk > .grow { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  /* рядки-списки: лічильники, воронка, «життя», розбіжні стовпці, крапки — рівномірно по висоті */
+  :is(.charts, .grid-2-1, .grid-1-2) > .panel.blk > :is(.counts, .funnel, .life).grow { display: grid; align-content: space-between; margin-top: 0; }
+  .panel.blk > .grow > :is(.dv, .dots) { flex: 1; align-content: space-between; }
+  /* теплокарта: клітинки ростуть, шапка місяців лишається внизу свого рядка */
+  .panel.blk > .grow > .heat { flex: 1; align-content: stretch; }
+  .panel.blk > .grow > .heat .c { height: auto; min-height: 30px; }
+  .panel.blk > .grow > .heat .mh { align-self: end; }
+  /* стовпчики-сходинки: стовпці стають вищими */
+  .panel.blk > .grow > .steps { flex: 1; align-items: stretch; }
+  .panel.blk > .grow > .steps .st { justify-content: flex-end; }
+  .panel.blk > .grow > .steps .st .col { flex: 1; height: auto; min-height: 120px; }
+  /* міні-лінія: росте разом із блоком */
+  .panel.blk > .grow > .spark { flex: 1; height: auto; min-height: 90px; }
+  /* батарейка не тягнеться — стоїть посередині */
+  .panel.blk > .grow:has(> .batt:only-child) { justify-content: center; }
+}

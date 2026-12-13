@@ -251,7 +251,7 @@
   .today-head { margin: 96px 0 24px; padding-top: 16px; border-top: 2px solid var(--ink); }
   .today-head h2 { margin: 0; font: 600 25px/32px var(--serif); }
   .today-head span { font: 400 13px/16px var(--sans); color: var(--grey); }
-  .today { gap: 48px 32px; margin-bottom: 48px; }
+  .today { gap: 48px 32px; margin-bottom: 0; } /* відступ дають самі картки-аркуші (margin-bottom 24px) */
   .today .card { gap: 8px; }
   .cal { margin-bottom: 48px; padding: 8px 0 0; gap: 24px 32px; }
   .cal-nav button { border-radius: 0; border-color: var(--ink); background: none; color: var(--ink); }
@@ -285,7 +285,7 @@
   .heat i.max { box-shadow: 0 0 0 1.5px var(--ink); }
 
   /* Цифра дня і «Чесно» */
-  .strip { gap: 48px; margin-bottom: 48px; }
+  .strip { gap: 24px; margin-bottom: 24px; }
   .fact { gap: 24px; border-color: var(--ink); background: none; }
   .fact .line { color: var(--ink); font-size: 16px; }
   .honest { border-color: var(--ink); gap: 8px; }
