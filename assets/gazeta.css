@@ -308,3 +308,16 @@ tr.cur td:first-child { font-weight: 600; }
 .honest, .notes { row-gap: 0; }
 :is(.honest, .notes) > .panel { display: grid; grid-template-rows: subgrid; grid-row: span 4; row-gap: 0; align-content: start; padding-bottom: 48px; }
 :is(.honest, .notes) > .panel > * { min-width: 0; align-self: start; }
+
+/* ---------- Картка-аркуш ----------
+   Повторювані картки (цифри дня, KPI, інсайти, «Чесно», «Як читати», заводи) лежать окремими аркушами:
+   трохи світліший папір, волосна рамка, чорнильна лінійка зверху, ледь помітна тінь.
+   Між картками — 24px; відступ між рядами — margin-bottom, бо row-gap ліг би всередину subgrid. */
+:root { --sheet: #fbf9f5; }
+:is(.today, .cards, .kpis, .insights, .honest, .notes, .rcards) { gap: 0 24px; }
+:is(.today > .card, .cards > .card, .kpis > .panel, .insights > .panel, .honest > .panel, .notes > .panel, .rcards > .rc) {
+  background: var(--sheet); border: 1px solid var(--hair); border-top: 2px solid var(--ink);
+  padding: 16px 16px 20px; margin-bottom: 24px;
+  box-shadow: 0 1px 0 rgba(23,25,30,.04), 0 6px 16px -12px rgba(23,25,30,.18);
+}
+a.card:hover { border-color: var(--hair-2); border-top-color: var(--ink); box-shadow: 0 1px 0 rgba(23,25,30,.05), 0 10px 22px -14px rgba(23,25,30,.3); }

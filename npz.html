@@ -226,13 +226,16 @@
   @media (max-width: 760px) {
     .sec-head .tools { flex-direction: row; flex-wrap: wrap; gap: 16px 40px; margin-top: 24px; }
   }
-  .rcards { gap: 16px 32px; }
   /* Картки — subgrid: однакові блоки (назва, цифри, опис, графік, дати, тренд, джерела) стоять на одній лінії в ряду */
-  .rc { display: grid; grid-template-rows: subgrid; grid-row: span 8; gap: 16px; margin-bottom: 32px; align-content: start; }
+  .rc { display: grid; grid-template-rows: subgrid; grid-row: span 7; gap: 16px; margin-bottom: 32px; align-content: start; }
   .rc > .rc-slot:empty { display: block; }
+  .rcards > .rc.safe { border-top-color: var(--good); } /* аркуш — у gazeta.css */
+  .rcards > .rc .rc-stats { gap: 12px; }
+  .rcards > .rc .rc-stats b { white-space: nowrap; }
   .rc .prod-wrap { display: flex; flex-direction: column; gap: 8px; }
   .rc .tl { align-self: end; }
-  .rc button.more { align-self: start; justify-self: start; }
+  .rc .rc-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+  .rc .rc-foot .hits { align-self: stretch; }
   .rc.safe { border-color: var(--ink); }
   .rc h3 { font: 600 20px/24px var(--serif); }
   .rc .who { font: 400 12px/16px var(--sans); }
@@ -616,8 +619,8 @@ function rcard(r) {
     ${r.n ? `${timeline(r)}
       <div class="rc-last"><span>Останній удар: <b>${dateShort(r.last)}</b></span><span>${r.byYear[CUR] ? `у ${CUR}: <b>${r.byYear[CUR]}</b>` : `перший: ${dateShort(r.first)}`}</span></div>
       ${trendChip(r) ? `<div class="rc-last"><span>Тренд:</span>${trendChip(r)}</div>` : '<div class="rc-slot"></div>'}
-      <button class="more" type="button" aria-expanded="${isOpen}">${isOpen ? 'Сховати удари ▴' : `Усі удари й джерела (${r.n}) ▾`}</button>
-      ${isOpen ? `<ul class="hits">${[...r.hits].reverse().map(s => `<li><span>${dateShort(s.date)}</span><span>${esc(s.note)} <a href="${esc(s.src)}" target="_blank" rel="noopener">джерело ↗</a></span></li>`).join('')}</ul>` : ''}`
+      <div class="rc-foot"><button class="more" type="button" aria-expanded="${isOpen}">${isOpen ? 'Сховати удари ▴' : `Усі удари й джерела (${r.n}) ▾`}</button>
+      ${isOpen ? `<ul class="hits">${[...r.hits].reverse().map(s => `<li><span>${dateShort(s.date)}</span><span>${esc(s.note)} <a href="${esc(s.src)}" target="_blank" rel="noopener">джерело ↗</a></span></li>`).join('')}</ul>` : ''}</div>`
     : `<div class="note">По заводу ще не було підтверджених влучань. ${r.dist > far.dist ? `Він на ${sp(Math.round((r.dist - far.dist) / 50) * 50)} км далі, ніж найдальший уражений (${esc(far.name)}).` : ''}</div>`}
   </article>`;
 }
