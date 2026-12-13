@@ -269,7 +269,10 @@
   .ua-line-label { border-radius: 0; font: 600 12px/16px var(--sans); }
   /* Підпис відстані біля заводу: без плашки, з білим ореолом, щоб читався на будь-якому тлі карти */
   .leaflet-tooltip.npz-dist { padding: 0; background: none; border: 0; box-shadow: none; font: 600 11px/14px var(--sans); color: var(--ink);
-    text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; font-variant-numeric: tabular-nums; }
+    /* суцільний ореол з 8 боків: розмита тінь не рятувала на темно-бордових колах */
+    text-shadow: 1.5px 0 #fff, -1.5px 0 #fff, 0 1.5px #fff, 0 -1.5px #fff,
+      1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff, 0 0 4px #fff;
+    font-variant-numeric: tabular-nums; }
   .leaflet-tooltip.npz-dist::before { display: none; }
   .context { margin-top: 32px; padding: 8px 0 0; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: none; font: 400 15px/24px var(--serif); max-width: 46em; }
   th { font: 600 12px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); border-bottom: 1px solid var(--ink); }
@@ -541,7 +544,7 @@ const strikeColor = v => { if (!v) return 'rgba(23,25,30,.064)'; const t = Math.
   const a = [120, 72, 40], m = [255, 138, 61], z = [240, 70, 80];
   const c = t < .5 ? a.map((x, i) => Math.round(x + (m[i] - x) * t * 2)) : m.map((x, i) => Math.round(x + (z[i] - x) * (t - .5) * 2)); return `rgb(${c})`; };
 $('hA').innerHTML = `З поодиноких — до ${peakM.n} ${udar(peakM.n)} на місяць`;
-$('strikeHeat').innerHTML = PB.heat(cellsA, { years: YEARS, color: strikeColor, fmt: v => v ? String(v) : '', ink: v => v / sMax < .25 ? '#17191e' : 'rgba(8,10,15,.88)' })
+$('strikeHeat').innerHTML = PB.heat(cellsA, { years: YEARS, color: strikeColor, fmt: v => v ? String(v) : '' })
   + `<div class="heat-key"><span>0</span><span class="ramp" style="background:linear-gradient(90deg,${strikeColor(1)},${strikeColor(sMax / 2)},${strikeColor(sMax)})"></span><span>${sMax}</span></div>`;
 const yc = y => months.filter(mo => mo.y === y).reduce((a, mo) => a + mo.n, 0);
 $('sayA').innerHTML = `За 2022–2023 — лише ${yc(2022) + yc(2023)} ${udar(yc(2022) + yc(2023))}. Систематичною кампанія стала з 2024-го, а найбільше — <b>${peakM.n}</b> у ${MLOC[peakM.m]} ${peakM.y}.`;
