@@ -45,12 +45,12 @@ concurrency:
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30     # з запасом на повтори заливки, якщо хостинг не відповідає
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5   # v5 працює на Node 24 (Node 20 у GitHub застарів)
 
       # ---------- 1. Оновлення даних (за розкладом або вручну) ----------
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: github.event_name != 'push'
         with:
           node-version: 22
@@ -84,10 +84,24 @@ jobs:
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      # Якщо вчорашня чи ранкова заливка впала (хостинг не відповідав), дані вже в git,
+      # і наступна спроба бачила «нічого не змінилося» — сайт лишався б зі старими цифрами.
+      # Тому за розкладом порівнюємо дані на сайті з репозиторієм і заливаємо, якщо сайт відстає.
+      - name: Чи сайт відстає від репозиторію
+        id: stale
+        if: github.event_name == 'schedule' && steps.commit.outputs.changed != 'true'
+        run: |
+          if curl -sf --max-time 30 "https://calmnessuniverse.art/peremogium/data/data.js?nocache=$(date +%s)" | cmp -s - data/data.js; then
+            echo "stale=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Дані на сайті не збігаються з репозиторієм — заливаю повторно."
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+          fi
+
       # ---------- 2. Публікація на хостинг ----------
-      # За розкладом заливаємо лише нові цифри; правки дизайну (push) і ручний запуск — завжди
+      # За розкладом заливаємо нові цифри або тоді, коли сайт відстає; правки дизайну (push) і ручний запуск — завжди
       - name: Зібрати файли сайту
-        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
         run: |
           mkdir -p dist/data
           cp data/data.js data/data.json data/npz.js data/recruit.js data/tyl.js data/wallet.js data/nbu.js data/vpershe.js data/borders.js dist/data/
@@ -101,7 +115,7 @@ jobs:
           find dist -type f
 
       - name: Залити на хостинг
-        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
         env:
           PROTO: ${{ secrets.DEPLOY_PROTOCOL }}   # ftp, ftps або sftp
           HOST: ${{ secrets.DEPLOY_HOST }}
@@ -121,8 +135,19 @@ jobs:
             *)    PROTO=ftp; SETTINGS="" ;;
           esac
           PORT_ARG=""; [ -n "$PORT" ] && PORT_ARG="-p $PORT"
-          lftp --env-password -u "$USER" $PORT_ARG "$PROTO://$HOST" -e "
-            $SETTINGS
-            set net:max-retries 3; set net:timeout 30;
-            mirror --reverse --verbose --parallel=2 dist ${DIR:-.};
-            bye"
+          # Хостинг інколи кілька хвилин не відповідає по FTP (13 і 14 грудня) — тоді пробуємо ще, з паузою
+          for try in 1 2 3; do
+            if lftp --env-password -u "$USER" $PORT_ARG "$PROTO://$HOST" -e "
+              $SETTINGS
+              set net:max-retries 3; set net:timeout 30; set net:reconnect-interval-base 10;
+              mirror --reverse --verbose --parallel=2 dist ${DIR:-.};
+              bye"; then
+              exit 0
+            fi
+            if [ "$try" -lt 3 ]; then
+              echo "::warning::Заливка не вдалася (спроба $try з 3), повтор через $((try * 90)) с"
+              sleep $((try * 90))
+            fi
+          done
+          echo "::error::Хостинг не прийняв файли після 3 спроб. Дані вже в git — наступний запуск за розкладом заллє їх сам."
+          exit 1
