@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T05:51:28.961Z",
+  "generatedAt": "2026-12-14T08:19:45.780Z",
   "years": [
     2022,
     2023,
@@ -84,12 +84,12 @@
     "partial": {
       "2026": {
         "month": 12,
-        "value": 25737,
-        "asOf": "2026-12-13"
+        "value": 28448,
+        "asOf": "2026-12-14"
       }
     },
-    "asOf": "2026-12-13",
-    "totalSinceInvasion": 1684111,
+    "asOf": "2026-12-14",
+    "totalSinceInvasion": 1686822,
     "daily": {
       "start": "2022-02-25",
       "values": [
@@ -1844,7 +1844,8 @@
         2274,
         2275,
         1645,
-        1552
+        1552,
+        2711
       ],
       "estimated": [
         0,
@@ -3147,7 +3148,8 @@
       685,
       1210,
       1147,
-      663
+      663,
+      1143
     ],
     "start": "2025-01-01",
     "vehicles_fuel_tanks": [
@@ -3861,7 +3863,8 @@
       426,
       661,
       365,
-      212
+      212,
+      715
     ],
     "artillery_systems": [
       20,
@@ -4574,7 +4577,8 @@
       24,
       33,
       30,
-      14
+      14,
+      35
     ],
     "armoured_fighting_vehicles": [
       13,
@@ -5287,7 +5291,8 @@
       26,
       19,
       24,
-      5
+      5,
+      46
     ],
     "tanks": [
       4,
@@ -6000,7 +6005,8 @@
       0,
       0,
       2,
-      0
+      0,
+      3
     ],
     "mlrs": [
       0,
@@ -6712,6 +6718,7 @@
       2,
       1,
       4,
+      1,
       1,
       1
     ],
@@ -7426,7 +7433,8 @@
       0,
       2,
       1,
-      2
+      2,
+      0
     ],
     "special_military_equip": [
       3,
@@ -8139,17 +8147,18 @@
       3,
       5,
       4,
-      0
+      0,
+      6
     ],
     "totals": {
-      "uav_systems": 642147,
-      "vehicles_fuel_tanks": 189246,
-      "artillery_systems": 53563,
-      "armoured_fighting_vehicles": 26217,
-      "tanks": 12552,
-      "mlrs": 2347,
+      "uav_systems": 643290,
+      "vehicles_fuel_tanks": 189961,
+      "artillery_systems": 53598,
+      "armoured_fighting_vehicles": 26263,
+      "tanks": 12555,
+      "mlrs": 2348,
       "aa_warfare_systems": 1810,
-      "special_military_equip": 5015
+      "special_military_equip": 5021
     }
   },
   "oilGas": {
