@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,213 +18,132 @@
 <meta property="og:image:alt" content="Перемогіум — велика картина війни в цифрах">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pm-theme')==='light'?'light':'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/macpaw/fixel@main/fonts/webfonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/d3-hierarchy@3.1.2/dist/d3-hierarchy.min.js"></script>
 <script src="data/data.js"></script>
 <script src="assets/years.js"></script>
-<style>
-  :root {
-    color-scheme: light;
-    --bg: #f5f2ec;
-    --panel: #f5f2ec;
-    --panel-2: #f5f2ec;
-    --border: #d8d1c5;
-    --border-2: #c9c0b1;
-    --text: #17191e;
-    --text-2: #4a4e57;
-    --muted: #6c6f76;
-    --accent: #1f4fd1;
-    --y2025: #c08a1a;
-    --y2026: #1f4fd1;
-    --good: #2e7d4f;
-    --good-bg: rgba(46,125,79,.12);
-    --bad: #b8402a;
-    --mono: Inter, system-ui, sans-serif;
-    --r: 14px;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background:
-      radial-gradient(1200px 500px at 15% -10%, rgba(192,138,26,.1), transparent 60%),
-      radial-gradient(900px 400px at 100% 0%, rgba(31,79,209,.06), transparent 60%),
-      var(--bg);
-    color: var(--text);
-    font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
-  }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-
-  /* ---------- Header ---------- */
-  header { padding: 36px 0 24px; border-bottom: 1px solid var(--border); }
-  .brand-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 22px; }
-  .logo { display: inline-flex; color: var(--text); text-decoration: none; }
-  .logo svg { height: 26px; width: auto; display: block; }
-  .logo:hover { color: #000; }
-  nav.tabs { display: inline-flex; padding: 3px; background: var(--panel); border: 1px solid var(--border-2); border-radius: 10px; }
-  nav.tabs a { font: 500 13px Inter, sans-serif; color: var(--text-2); text-decoration: none; padding: 7px 13px; border-radius: 7px; }
-  nav.tabs a.on { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-2); }
-  nav.tabs a:hover { color: var(--text); }
-  .eyebrow { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-  h1 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; margin: 8px 0 10px; font-weight: 700; letter-spacing: -.015em; }
-  .sub { color: var(--text-2); max-width: 720px; margin: 0; }
-
-  /* ---------- Controls ---------- */
-  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 26px 0 18px; }
-  .seg { display: inline-flex; padding: 3px; background: var(--panel); border: 1px solid var(--border-2); border-radius: 10px; }
-  .seg button { font: 500 13px Inter, sans-serif; color: var(--text-2); background: none; border: 0; padding: 7px 16px; border-radius: 7px; cursor: pointer; }
-  .seg button.on { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-2); }
-  .seg button:hover { color: var(--text); }
-  .legend { display: flex; align-items: center; gap: 14px; font-size: 12px; color: var(--text-2); flex-wrap: wrap; }
-  .legend .c { display: inline-block; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
-
-  .panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: var(--r); padding: 22px 24px; }
-
-  /* ---------- Month view ---------- */
-  .month-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
-  .mhead { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; margin-bottom: 18px; }
-  .navbtn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--panel); color: var(--text-2); font-size: 18px; cursor: pointer; }
-  .navbtn:hover:not(:disabled) { color: var(--text); border-color: var(--muted); }
-  .navbtn:disabled { opacity: .25; cursor: default; }
-  .mtitle { font-size: 24px; font-weight: 650; letter-spacing: -.01em; }
-  .mtotal { font: 500 15px var(--mono); color: var(--text-2); margin-top: 2px; }
-
-  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .cal .wd { text-align: center; font-size: 12px; color: var(--muted); padding-top: 10px; }
-  .cal .wd.we { color: var(--text-2); }
-  .cell { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-  .cell .n { position: relative; z-index: 5; font: 500 clamp(12px, 1.6vw, 17px) Inter, sans-serif; color: var(--text-2); pointer-events: none; }
-  .cell.has .n { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
-  .cell.future .n { color: var(--muted); opacity: .6; }
-  .dot {
-    position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%) scale(var(--s, 1));
-    background: var(--c); opacity: .9; border: 0; padding: 0; cursor: pointer;
-    transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .2s, filter .2s;
-  }
-  .dot:hover, .dot:focus-visible { opacity: 1; filter: brightness(1.2); outline: none; z-index: 3; }
-  .dot.rec { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #17191e; opacity: 1; }
-  .boom { position: absolute; z-index: 6; transform: translate(-50%, -50%); font-size: clamp(16px, 2.2vw, 26px); line-height: 1; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); animation: pop .5s .35s both cubic-bezier(.2,1.6,.4,1); }
-  @keyframes pop { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
-  .rgrid { gap: 4px; }
-  .rgrid .cell { border-radius: 10px; }
-  .rgrid .rcell { cursor: pointer; }
-  .rgrid .rcell:hover, .rgrid .rcell:focus-visible { background: rgba(23,25,30,.08); outline: none; }
-  .rgrid .future { opacity: .35; }
-  .rdot { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--panel); pointer-events: none; }
-  .rn { position: absolute; left: 4px; top: 2px; z-index: 2; font: 600 11px Inter, sans-serif; color: var(--text); text-shadow: 0 1px 3px rgba(0,0,0,.8); pointer-events: none; }
-  .ybars { display: grid; gap: 7px; margin-bottom: 4px; }
-  .yb { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; align-items: center; font: 12px var(--mono); color: var(--text-2); }
-  .yb .track { height: 8px; border-radius: 4px; background: rgba(23,25,30,.064); overflow: hidden; }
-  .yb .fill { height: 100%; border-radius: 4px; }
-  .yb b { color: var(--text); font-weight: 600; }
-  .tip .trow { display: block; font: 12px var(--mono); }
-  .tip .trow i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-  .legend .ramp { display: inline-block; width: 90px; height: 8px; border-radius: 4px; vertical-align: middle; margin: 0 6px; }
-  .dot.today-partial { background: transparent; box-shadow: inset 0 0 0 2px var(--c); mix-blend-mode: normal; opacity: .8; }
-
-  /* Side stats */
-  .side h3 { font: 600 13px/16px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 0 0 12px; }
-  .kv { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text-2); }
-  .kv:last-of-type { border-bottom: 0; }
-  .kv b { font: 600 13px var(--mono); color: var(--text); white-space: nowrap; text-align: right; }
-  .kv b.r { color: var(--bad); } .kv b.g { color: var(--good); }
-  .explain { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(31,79,209,.06); border: 1px solid rgba(31,79,209,.18); font-size: 13.5px; color: var(--text-2); }
-  .explain b { color: var(--text); font-weight: 600; }
-  .explain .lbl { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 4px; }
-
-  /* ---------- Year view ---------- */
-  .yhead { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 6px; }
-  .ytotal { text-align: center; font: 500 15px var(--mono); color: var(--text-2); margin-bottom: 20px; }
-  .year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .mini { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 12px 8px; cursor: pointer; text-align: left; color: inherit; font: inherit; transition: border-color .2s; }
-  .mini:hover:not(:disabled) { border-color: var(--border-2); }
-  .mini:disabled { cursor: default; opacity: .45; }
-  .mini .mh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 6px; }
-  .mini .mn { font-weight: 600; font-size: 14px; }
-  .mini .boom { font-size: clamp(11px, 1.3vw, 16px); }
-  .mini.best { border-color: rgba(184,64,42,.55); box-shadow: 0 0 0 1px rgba(184,64,42,.25), 0 0 24px rgba(184,64,42,.12); }
-  .mini.best:hover { border-color: rgba(184,64,42,.8); }
-  .fire { display: inline-block; animation: popIn .5s .35s both cubic-bezier(.2,1.6,.4,1); }
-  @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
-  .mini .mt { font: 12px var(--mono); color: var(--text-2); white-space: nowrap; }
-  .mini .cal .cell .n { display: none; }
-  .mini .dot { cursor: inherit; pointer-events: none; display: block; }
-  .mini .cal { width: 100%; }
-
-  /* Tooltip */
-  .tip { position: fixed; z-index: 50; pointer-events: none; background: #f5f2ec; border: 1px solid #c9c0b1; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: var(--text-2); opacity: 0; transition: opacity .12s; white-space: nowrap; }
-  .tip b { display: block; font: 600 12px Inter, sans-serif; color: var(--text); margin-bottom: 2px; }
-  .tip .v { font: 600 13px var(--mono); color: var(--text); }
-
-  .note { font-size: 12px; color: var(--muted); margin-top: 16px; }
-  .note a { color: #17191e; text-decoration: none; border-bottom: 1px solid rgba(23,25,30,.3); }
-  footer { padding: 30px 0 50px; color: var(--muted); font: 12px var(--mono); border-top: 1px solid var(--border); margin-top: 34px; }
-  .err { margin: 40px 0; padding: 20px; border: 1px solid var(--bad); border-radius: var(--r); color: var(--bad); }
-
-  @media (max-width: 1050px) {
-    .month-layout { grid-template-columns: minmax(0, 1fr); }
-    .year-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 680px) {
-    .wrap { padding: 0 16px; }
-    .panel { padding: 16px 12px; }
-    .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .mini { padding: 10px 8px 6px; }
-    .mini .mt { font-size: 11px; }
-    .mtitle { font-size: 20px; }
-  }
-</style>
-<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/nich.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
-<link rel="stylesheet" href="assets/gazeta.css">
+<style>
+main { --c: var(--orange); }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 48px 0 24px; }
+.legend { display: flex; align-items: center; gap: 8px 16px; font-size: var(--f12); color: var(--ink2); flex-wrap: wrap; }
+.legend .c { display: inline-block; border-radius: 50%; vertical-align: middle; margin-right: 6px; }
+.legend .ramp { display: inline-block; width: 90px; height: 8px; border-radius: 4px; vertical-align: middle; margin: 0 6px; }
+.panel { background: var(--card); border: 1px solid var(--stroke); border-radius: var(--r); padding: 24px; min-width: 0; }
+/* місяць */
+.month-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gut); align-items: start; }
+.mhead { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; text-align: center; margin-bottom: 16px; }
+.navbtn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--stroke2); background: var(--card); color: var(--ink2); font-size: 18px; cursor: pointer; }
+.navbtn:hover:not(:disabled) { color: var(--ink); border-color: var(--ink3); }
+.navbtn:disabled { opacity: .25; cursor: default; }
+.mtitle { font-family: "Fixel Display", "Onest", sans-serif; font-size: var(--f28); font-weight: 800; letter-spacing: -.02em; }
+.mtotal { font-size: var(--f14); color: var(--ink2); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal .wd { text-align: center; font-size: var(--f12); color: var(--ink3); padding-top: 8px; }
+.cal .wd.we { color: var(--ink2); }
+.cell { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+.cell .n { position: relative; z-index: 5; font: 600 clamp(12px, 1.5vw, 16px) "Onest", sans-serif; color: var(--ink2); pointer-events: none; }
+.cell.has .n { color: #111114; }
+.cell.future .n { color: var(--ink3); opacity: .6; }
+.dot { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%) scale(var(--s, 1)); background: var(--c); border: 0; padding: 0; cursor: pointer; transition: transform .45s cubic-bezier(.2,.8,.2,1), filter .2s; }
+.dot:hover, .dot:focus-visible { filter: brightness(1.15); outline: none; z-index: 3; }
+.dot.rec { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
+.boom { position: absolute; z-index: 6; transform: translate(-50%, -50%); font-size: clamp(16px, 2.2vw, 24px); line-height: 1; pointer-events: none; animation: pop .4s .3s both cubic-bezier(.2,1.6,.4,1); }
+@keyframes pop { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
+/* роки поруч */
+.rgrid { gap: 4px; }
+.rgrid .cell { border-radius: 10px; }
+.rgrid .rcell { cursor: pointer; }
+.rgrid .rcell:hover, .rgrid .rcell:focus-visible { background: var(--card2); outline: none; }
+.rgrid .future { opacity: .35; }
+.rdot { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--card); pointer-events: none; }
+.rn { position: absolute; left: 4px; top: 2px; z-index: 2; font: 600 11px "Onest", sans-serif; color: var(--ink); pointer-events: none; }
+.ybars { display: grid; gap: 8px; margin: 16px 0 4px; }
+.yb { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: var(--f12); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.yb span { font-weight: 700; }
+.yb .track { height: 10px; border-radius: 3px; background: var(--card2); overflow: hidden; }
+.yb .fill { height: 100%; border-radius: 3px; }
+.yb b { color: var(--ink); font-weight: 700; }
+/* бокова картка */
+.side h3 { font-size: var(--f20); font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.side .kv b.r { color: var(--orange); }
+.more { display: inline-block; margin-top: 16px; font-size: var(--f14); font-weight: 600; color: var(--ink); text-decoration: none; }
+.more:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* рік */
+.yhead { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 4px; }
+.ytotal { text-align: center; font-size: var(--f14); color: var(--ink2); margin-bottom: 24px; font-variant-numeric: tabular-nums; }
+.year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.mini { display: flex; flex-direction: column; align-items: stretch; background: var(--card2); border: 1px solid var(--stroke); border-radius: 14px; padding: 12px 12px 8px; cursor: pointer; font: inherit; color: var(--ink); text-align: left; }
+.mini:hover:not(:disabled) { border-color: var(--stroke2); }
+.mini:disabled { cursor: default; opacity: .45; }
+.mini .mh { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 6px; }
+.mini .mn { font-weight: 700; font-size: var(--f14); }
+.mini .mt { font-size: var(--f12); color: var(--ink2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mini .boom { font-size: clamp(11px, 1.3vw, 16px); }
+.mini.best { border-color: var(--orange); box-shadow: 0 0 24px color-mix(in srgb, var(--orange) 22%, transparent); }
+.fire { display: inline-block; animation: popIn .5s .35s both cubic-bezier(.2,1.6,.4,1); }
+@keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+.mini .cal .cell .n { display: none; }
+.mini .dot { cursor: inherit; pointer-events: none; display: block; }
+.note { font-size: var(--f12); color: var(--ink3); margin-top: 16px; line-height: 1.5; }
+.note a { color: var(--ink2); }
+/* підказка календаря */
+.ctip { position: fixed; z-index: 1100; pointer-events: none; background: #18191f; color: #fff; border: 1px solid #2f313c; border-radius: 10px; padding: 8px 12px; font-size: var(--f12); line-height: 1.45; opacity: 0; transition: opacity .1s; max-width: 260px; }
+.ctip b { display: block; font-size: var(--f12); margin-bottom: 2px; }
+.ctip .v { font-weight: 700; font-size: var(--f14); font-variant-numeric: tabular-nums; }
+.ctip .trow { display: block; font-variant-numeric: tabular-nums; }
+.ctip .trow i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+@media (max-width: 1080px) { .month-layout { grid-template-columns: minmax(0, 1fr); } .year-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .panel { padding: 16px 12px; } .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .mini { padding: 10px 8px 6px; } .mtitle { font-size: var(--f20); } .toolbar { margin-top: 40px; } }
+</style>
 </head>
 <body>
-<div class="wrap">
+<header class="top"></header>
 
-<header>
-  <div class="brand-row">
-    <a class="logo" href="./" aria-label="Перемогіум — на головну"><!--logo:start--><svg viewBox="6.5 -76.7 903.9 78.4" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.50-75L87.80-75L87.80 0L64.50 0L64.50-54.40L29.80-54.40L29.80 0L6.50 0L6.50-75ZM129.20-45.70L170.30-45.70L170.30-29.30L129.20-29.30L127.40-18.60L173.80-18.60L173.80 0L102.70 0L108.30-37.50L102.70-75L173.30-75L173.30-56.40L127.40-56.40L129.20-45.70ZM189.10-75L232.00-75Q241.80-75 248.85-71.70Q255.90-68.40 259.60-62.45Q263.30-56.50 263.30-48.40L263.30-48.40Q263.30-40.40 259.60-34.40Q255.90-28.40 248.85-25.10Q241.80-21.80 232.00-21.80L232.00-21.80L212.40-21.80L212.40 0L189.10 0L189.10-75ZM212.40-56.60L212.40-40.20L230.50-40.20Q234.90-40.20 237.35-42.40Q239.80-44.60 239.80-48.40L239.80-48.40Q239.80-52.40 237.35-54.50Q234.90-56.60 230.50-56.60L230.50-56.60L212.40-56.60ZM300-45.70L341.10-45.70L341.10-29.30L300-29.30L298.20-18.60L344.60-18.60L344.60 0L273.50 0L279.10-37.50L273.50-75L344.10-75L344.10-56.40L298.20-56.40L300-45.70ZM436.50-75L472.50-75L472.50 0L450.30 0L450.30-54.70L427.80 0L404.60 0L382.00-54.60L382.00 0L359.90 0L359.90-75L395.80-75L416.20-23.10L436.50-75ZM531.40 1.70L531.40 1.70Q517.90 1.70 507.75-3.20Q497.60-8.10 491.95-16.90Q486.30-25.70 486.30-37.50L486.30-37.50Q486.30-49.30 491.95-58.10Q497.60-66.90 507.75-71.80Q517.90-76.70 531.40-76.70L531.40-76.70Q544.90-76.70 555.05-71.80Q565.20-66.90 570.85-58.10Q576.50-49.30 576.50-37.50L576.50-37.50Q576.50-25.70 570.85-16.90Q565.20-8.10 555.05-3.20Q544.90 1.70 531.40 1.70ZM531.40-19L531.40-19Q538.10-19 542.95-21.25Q547.80-23.50 550.40-27.65Q553-31.80 553-37.50L553-37.50Q553-43.20 550.40-47.35Q547.80-51.50 542.95-53.75Q538.10-56 531.40-56L531.40-56Q524.70-56 519.85-53.75Q515-51.50 512.40-47.35Q509.80-43.20 509.80-37.50L509.80-37.50Q509.80-31.80 512.40-27.65Q515-23.50 519.85-21.25Q524.70-19 531.40-19ZM590.40-75L648.90-75L648.90-54.30L613.70-54.30L613.70 0L590.40 0L590.40-75ZM661.40 0L661.40-75L684.70-75L684.70 0L661.40 0ZM744.60 0L719.50 0L728.90-16.50L695.30-75L720.90-75L741.70-38.50L762.30-75L787.40-75L744.60 0ZM874.40-75L910.40-75L910.40 0L888.20 0L888.20-54.70L865.70 0L842.50 0L819.90-54.60L819.90 0L797.80 0L797.80-75L833.70-75L854.10-23.10L874.40-75Z"/></svg><!--logo:end--></a>
-    <span class="pill">🧪 Експеримент. Не є офіційним джерелом.</span>
-    <nav class="tabs" aria-label="Розділи">
-      <a href="./">Головна</a>
-      <a href="year.html" class="on" aria-current="page">Фронт</a>
-      <a href="tyl.html">Тил</a>
-      <a href="vpershe.html">Вперше</a>
-      <a href="npz.html">НПЗдець</a>
-      <a href="recruit.html">срекрутинг</a>
-      <a href="wallet.html">Гаманець рф</a>
-    </nav>
+<main class="wrap">
+  <nav class="subtabs" data-subtabs aria-label="Фронт"></nav>
+  <section class="phead g12">
+    <div class="t">
+      <div class="eyebrow">Фронт · календар</div>
+      <h1>Календар втрат рф</h1>
+      <p class="lede">Кожен день — коло: що більше й яскравіше, то більше втрат. Місяць, рік або той самий місяць в усі роки війни поруч.</p>
+    </div>
+    <div class="k"><div class="kcard"><div class="kl">Рекорд війни за добу</div><div class="kn" id="k-n" data-count></div><p id="k-p"></p></div></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="seg" id="viewSeg" role="tablist">
+      <button data-v="month" class="on" role="tab">Місяць</button>
+      <button data-v="year" role="tab">Рік</button>
+      <button data-v="years" role="tab">Роки поруч</button>
+    </div>
+    <div class="legend" id="legend"></div>
   </div>
-  <h1>Календар втрат рф</h1>
-  <p class="sub">Кожен день — коло: що більше й яскравіше, то більше втрат.</p>
-</header>
 
-<div class="toolbar">
-  <div class="seg" id="viewSeg" role="tablist">
-    <button data-v="month" class="on" role="tab">Місяць</button>
-    <button data-v="year" role="tab">Рік</button>
-    <button data-v="years" role="tab">Роки поруч</button>
-  </div>
-  <div class="legend" id="legend"></div>
-</div>
+  <div id="view"></div>
 
-<div id="view"></div>
+  <section class="sec">
+    <div class="sh g12"><h2>Звідки цифри</h2><p class="lead">Щоденні зведення Генштабу ЗСУ. Втрати показано в той день, коли вони сталися.</p></div>
+    <article class="card"><p class="note" id="note" style="margin:0;font-size:var(--f14);color:var(--ink2)"></p></article>
+  </section>
+</main>
 
-<p class="note" id="note"></p>
-<footer id="footer"></footer>
-</div>
+<footer class="foot"></footer>
+<div class="ctip" id="ctip" role="tooltip"></div>
 
-<div class="tip" id="tip" role="tooltip"></div>
-
+<script src="assets/nich.js"></script>
 <script>
 (() => {
 const D = window.PEREMOGIUM_DATA;
 if (!D || !D.personnel.daily) {
-  document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div class="err">Не вдалося завантажити дані (data/data.js). Запустіть <code>npm run update</code>.</div>');
+  document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="err">Не вдалося завантажити дані (data/data.js). Запустіть <code>npm run update</code>.</div>');
   return;
 }
 
@@ -249,15 +168,10 @@ const MAX = Math.max(...VALS);                      // спільний масш
 const recordDate = [...byDate].find(([, v]) => v === MAX)[0];
 const YEARS = [...new Set([...byDate.keys()].map(k => +k.slice(0, 4)))];
 
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-// Колір за величиною втрат: тьмяний червоний (мінімум за весь період) → яскравий червоний (рекорд).
+// Колір за величиною втрат: блідий помаранчевий (мінімум за весь період) → яскравий (рекорд). Кольори — з теми.
+const C = NZ.C; NZ.readC();
 const MIN = Math.min(...VALS);
-const RAMP = ['#efe3d8', '#c9583c', '#6e1f2a'].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-function heat(v) {
-  const t = Math.max(0, Math.min(1, (v - MIN) / (MAX - MIN))) * (RAMP.length - 1);
-  const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i;
-  return 'rgb(' + RAMP[i].map((c, j) => Math.round(c + (RAMP[i + 1][j] - c) * f)).join(',') + ')';
-}
+const heat = v => NZ.mix(C.orange, C.card2, .18 + .82 * Math.max(0, Math.min(1, (v - MIN) / (MAX - MIN))) ** 1.2);
 const sp = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
 const pad = n => String(n).padStart(2, '0');
 const key = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
@@ -306,7 +220,7 @@ function go(next) {
 }
 
 // ---------- Підказка ----------
-const tip = document.getElementById('tip');
+const tip = document.getElementById('ctip');
 function showTip(el) {
   const k = el.dataset.k, v = byDate.get(k), dt = new Date(k + 'T00:00:00Z');
   const y = dt.getUTCFullYear(), m = dt.getUTCMonth(), d = dt.getUTCDate();
@@ -377,7 +291,7 @@ function renderMonth() {
       <div class="kv"><span>Найменше втрат</span><b>${sp(st.mn.v)} · ${st.mn.d} ${MGEN[m]}</b></div>
       ${prevYear ? `<div class="kv"><span>${MFA[m]} ${y - 1}${st.complete ? '' : `, перші ${st.n} ${plural(st.n, ['день', 'дні', 'днів'])}`}</span><b>${sp(prevYear.tot)}</b></div>
       <div class="kv"><span>Зміна за рік</span><b class="${diff >= 0 ? 'g' : ''}">${diff >= 0 ? '+' : '−'}${Math.abs(diff).toFixed(0)}%</b></div>` : ''}
-      <div class="explain"><span class="lbl">Людською мовою</span>
+      <div class="aha">
         У ${MLOC[m]} ${y} рф щодоби втрачала в середньому <b>${people(st.avg)}</b> —
         приблизно ${sp(st.avg / 500)} ${plural(st.avg / 500, ['батальйон', 'батальйони', 'батальйонів'])} щодня.
         ${prevYear ? (diff >= 0
@@ -424,9 +338,9 @@ function renderYear() {
 // ================= РОКИ ПОРУЧ =================
 // Для кожної дати місяця — концентричні кола, по одному на кожен рік війни.
 const RYEARS = [...new Set([...allByDate.keys()].map(k => +k.slice(0, 4)))];
-const RPAL = { 2022: '#5f8f6e', 2023: '#8a6fb0', 2024: '#c2643f', 2025: '#c08a1a', 2026: '#1f4fd1' };
-const EXTRA = ['#7f9a5a', '#b5677d', '#4f8fa3', '#9a7a52'];
-const ycol = y => window.PEREMOGIUM_YEARS?.color(y) || RPAL[y] || EXTRA[(y - 2027) % EXTRA.length]; // спільні кольори років (assets/years.js)
+// кольори років: найновіший — помаранчевий (як втрати на всьому сайті), далі — решта палітри теми
+const YPAL = ['orange', 'yellow', 'violet', 'blue', 'green', 'pink', 'lime'];
+const ycol = y => C[YPAL[(RYEARS.at(-1) - y) % YPAL.length]];
 const RMAX = Math.max(...allByDate.values());
 // Щільна купка кіл для дати: площа кола ∝ втратам, роки в однаковому порядку.
 // (d3.packSiblings використовує поля x, y, r — тому рік зберігаємо як yr)
@@ -488,7 +402,7 @@ function renderYears() {
     <div class="panel side">
       <h3>${MFA[m]}: втрати рф за добу</h3>
       <div class="ybars">${bars}</div>
-      <div class="explain"><span class="lbl">Людською мовою</span>
+      <div class="aha">
         ${last.y === best.y ? `<b>${MFA[m]} ${last.y}-го — найважчий ${MFA[m].toLowerCase()} для рф за всю війну.</b> ` : ''}
         У ${MLOC[m]} ${last.y} рф втрачає в середньому <b>${people(last.s.avg)}</b> на добу${last.s.full ? '' : ` (поки ${last.s.n} ${plural(last.s.n, ['день', 'дні', 'днів'])})`} —
         ${ratio >= 1 ? `<b>у ${ratio.toFixed(1).replace('.', ',')} раза більше</b>` : `менше`}, ніж у ${MLOC[m]} ${first.y}.
@@ -518,7 +432,7 @@ function render() {
   hideTip();
   const lg = document.getElementById('legend');
   if (state.view === 'years') { lg.innerHTML = RYEARS.map(y => `<span><i class="c" style="width:12px;height:12px;background:${ycol(y)}"></i>${y}</span>`).join(''); renderYears(); }
-  else { lg.innerHTML = LEGEND_HTML; state.view === 'year' ? renderYear() : renderMonth(); }
+  else { lg.innerHTML = LEGEND(); state.view === 'year' ? renderYear() : renderMonth(); }
 }
 
 // Події підказки (делегування — працює і для миші, і для дотику)
@@ -537,11 +451,12 @@ addEventListener('hashchange', () => { readHash(); render(); });
 
 // Легенда розмірів
 const legendVals = [1000, 2000, Math.round(MAX / 10) * 10];
-const LEGEND_HTML = legendVals.map(v => {
+const LEGEND = () => legendVals.map(v => {
   const s = Math.round(28 * Math.sqrt(v / MAX));
   return `<span><i class="c" style="width:${s}px;height:${s}px;background:${heat(v)}"></i>${sp(v)}</span>`;
 }).join('') + `<span>менше<i class="ramp" style="background:linear-gradient(90deg, ${heat(MIN)}, ${heat((MIN + MAX) / 2)}, ${heat(MAX)})"></i>більше</span>`
   + `<span>🤯 найбільше втрат за місяць</span><span>🔥 найбільше втрат за рік</span>`;
+addEventListener('nz-theme', () => render());
 
 const dateUA = iso => { const d = new Date(iso); return `${d.getUTCDate()} ${MGEN[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 document.getElementById('note').innerHTML =
@@ -549,12 +464,15 @@ document.getElementById('note').innerHTML =
   `Ранкове зведення підбиває попередню добу, тому втрати показано в той день, коли вони сталися. Останній день у календарі — ${dateUA(lastDate.toISOString())}. ` +
   `Батальйон — умовно 500 осіб. Рекорд за весь період: ${people(MAX)} (${dateUA(recordDate)}), обведений чорним. ` +
   `«Роки поруч» — з 25 лютого 2022; у перші тижні війни зведення виходили нерегулярно, тож дні того часу приблизні.`;
-document.getElementById('footer').textContent = `Перемогіум · календар втрат · дані оновлено ${dateUA(D.generatedAt)}`;
+// заголовок: рекорд війни за добу
+{ const top = [...allByDate].reduce((a, b) => b[1] > a[1] ? b : a);
+  document.getElementById('k-n').innerHTML = `${sp(top[1])}<small>свинособак</small>`;
+  document.getElementById('k-p').innerHTML = `<b>${dateUA(top[0])}</b> — найбільше втрат рф за одну добу з 24 лютого 2022-го.`; }
 
 readHash();
 render();
+NZ.done({ asOf: dateUA(lastDate.toISOString()) });
 })();
 </script>
-<script src="assets/nav.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,506 +18,257 @@
 <meta property="og:image:alt" content="Перемогіум — велика картина війни в цифрах">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pm-theme')==='light'?'light':'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/macpaw/fixel@main/fonts/webfonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="data/data.js"></script>
 <script src="assets/years.js"></script>
-<style>
-  :root {
-    color-scheme: light;
-    --bg: #f5f2ec; --panel: #f5f2ec; --panel-2: #f5f2ec; --border: #d8d1c5; --border-2: #c9c0b1;
-    --text: #17191e; --text-2: #4a4e57; --muted: #6c6f76; --accent: #1f4fd1;
-    --y2022: #5f8f6e; --y2023: #8a6fb0; --y2024: #c2643f; --y2025: #c08a1a; --y2026: #1f4fd1; --cur: var(--y2026);
-    --good: #2e7d4f; --good-bg: rgba(46,125,79,.12); --bad: #b8402a; --bad-bg: rgba(184,64,42,.12);
-    --warn: #a8741a;
-    --mono: Inter, system-ui, sans-serif;
-    --r: 14px;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background:
-      radial-gradient(1200px 500px at 15% -10%, rgba(192,138,26,.1), transparent 60%),
-      radial-gradient(900px 400px at 100% 0%, rgba(31,79,209,.06), transparent 60%),
-      var(--bg);
-    color: var(--text); font: 15px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased; min-height: 100vh;
-  }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-
-  header { padding: 36px 0 26px; border-bottom: 1px solid var(--border); }
-  .brand-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 22px; }
-  .logo { display: inline-flex; color: var(--text); text-decoration: none; }
-  .logo svg { height: 26px; width: auto; display: block; }
-  nav.tabs { display: inline-flex; flex-wrap: wrap; padding: 3px; background: var(--panel); border: 1px solid var(--border-2); border-radius: 10px; }
-  nav.tabs a { font: 500 13px Inter, sans-serif; color: var(--text-2); text-decoration: none; padding: 7px 13px; border-radius: 7px; }
-  nav.tabs a.on { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-2); }
-  nav.tabs a:hover { color: var(--text); }
-  h1 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; margin: 0 0 10px; font-weight: 700; letter-spacing: -.015em; }
-  .sub { color: var(--text-2); max-width: 720px; margin: 0; }
-  .years-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; font: 12px var(--mono); color: var(--text-2); }
-  .years-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-
-  section { padding: 34px 0 6px; }
-  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
-  .eyebrow { font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-  h2 { font-size: 21px; margin: 6px 0 0; font-weight: 650; letter-spacing: -.01em; }
-  .sec-meta { font-size: 12px; color: var(--muted); }
-  .panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--border); border-radius: var(--r); padding: 18px 20px; min-width: 0; }
-
-  /* KPI */
-  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .kpi-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; min-height: 34px; }
-  .kpi-label { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
-  .badge { font: 600 12px var(--mono); padding: 3px 8px; border-radius: 7px; white-space: nowrap; }
-  .badge.good { color: var(--good); background: var(--good-bg); box-shadow: inset 0 0 0 1px rgba(46,125,79,.3); }
-  .badge.bad { color: var(--bad); background: var(--bad-bg); box-shadow: inset 0 0 0 1px rgba(184,64,42,.3); }
-  .kpi-val { font: 600 30px var(--mono); margin: 8px 0 10px; letter-spacing: -.02em; }
-  .kpi-val .v26 { color: color-mix(in srgb, var(--cur) 75%, #17191e); }
-  .kpi-val small { font: 400 13px Inter, sans-serif; color: var(--text-2); margin-left: 6px; letter-spacing: 0; }
-  .ybars { display: grid; gap: 6px; }
-  .yb { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 8px; align-items: center; font: 12px var(--mono); color: var(--text-2); }
-  .yb .track { height: 8px; border-radius: 4px; background: rgba(23,25,30,.064); overflow: hidden; }
-  .yb .fill { height: 100%; border-radius: 4px; }
-  .yb b { color: var(--text); font-weight: 600; white-space: nowrap; }
-  .yb.cur b, .yb.cur span:first-child { color: color-mix(in srgb, var(--cur) 75%, #17191e); }
-  .yb .lib { color: var(--good); font-weight: 600; }
-  .yb .na { color: var(--muted); }
-  .kpi-human { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-2); font-size: 13px; color: var(--text-2); line-height: 1.45; }
-  .kpi-human b { color: var(--text); }
-
-  /* Charts */
-  .charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-  .ch-title { font-weight: 600; font-size: 15px; }
-  .ch-sub { font-size: 12px; color: var(--muted); margin: 3px 0 10px; }
-  .chart-box { position: relative; height: 320px; }
-  .explain { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(31,79,209,.06); border: 1px solid rgba(31,79,209,.18); font-size: 13.5px; color: var(--text-2); }
-  .explain b { color: var(--text); font-weight: 600; }
-  .explain .lbl { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--accent); text-transform: uppercase; display: block; margin-bottom: 4px; }
-
-  /* Table */
-  .tbl-scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--border-2); white-space: nowrap; }
-  td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); font-family: var(--mono); white-space: nowrap; color: var(--text-2); }
-  th:first-child, td:first-child { text-align: left; font-family: Inter, sans-serif; }
-  td:first-child { color: var(--text); font-weight: 600; }
-  td .d { display: block; font: 11px Inter, sans-serif; color: var(--muted); }
-  td.lib { color: var(--good); }
-  tr.cur td { background: color-mix(in srgb, var(--cur) 6%, transparent); }
-  tr.cur td:first-child { color: color-mix(in srgb, var(--cur) 75%, #17191e); }
-  .dotc { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
-
-  /* Notes */
-  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .notes .panel { border-color: rgba(168,116,26,.25); }
-  .h-tag { font: 600 11px var(--mono); letter-spacing: .08em; color: var(--warn); text-transform: uppercase; }
-  .notes h3 { font-size: 15px; margin: 8px 0 6px; }
-  .notes p { margin: 0; font-size: 13px; color: var(--text-2); }
-
-  .sources ol { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 13px; }
-  .sources li { margin: 7px 0; }
-  .sources a { color: #17191e; text-decoration: none; border-bottom: 1px solid rgba(23,25,30,.3); }
-  footer { padding: 30px 0 50px; color: var(--muted); font: 12px var(--mono); border-top: 1px solid var(--border); margin-top: 34px; }
-  .err { margin: 40px 0; padding: 20px; border: 1px solid var(--bad); border-radius: var(--r); color: var(--bad); }
-
-  @media (max-width: 1050px) {
-    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .charts, .notes { grid-template-columns: minmax(0, 1fr); }
-  }
-  @media (max-width: 680px) {
-    .wrap { padding: 0 16px; }
-    .kpis { grid-template-columns: minmax(0, 1fr); }
-    .chart-box { height: 260px; }
-    .kpi-val { font-size: 26px; }
-  }
-
-  /* ---------- «Газета» ---------- */
-  header { border-bottom: 0; padding-bottom: 0; }
-  .controls { gap: 8px; }
-  .chips { gap: 4px 16px; margin-bottom: 16px; }
-  .chip { padding: 0; border: 0; border-radius: 0; background: none; font: 600 12px/16px var(--sans); }
-  .legend { font: 400 12px/16px var(--sans); color: var(--ink-2); gap: 8px 20px; margin-bottom: 8px; }
-  .legend .bx { border-radius: 0; }
-  .ch-title .sq { display: none; }
-  .ch-foot { font: 400 12px/20px var(--sans); color: var(--grey); }
-  .split i { border-radius: 0; }
-  .kpi-foot { font: 400 12px/16px var(--sans); }
-  .insights { gap: 48px 32px; }
-  .ins-head { gap: 12px; margin-bottom: 16px; font: 600 20px/24px var(--serif); align-items: baseline; }
-  .num, .num.c1, .num.c2, .num.c3, .num.c4 { padding: 0; border-radius: 0; background: none; font: 400 20px/24px var(--serif); color: var(--grey); }
-  .kv { padding: 8px 0; font: 400 13px/16px var(--sans); border-bottom-color: var(--hair); }
-  .kv b { font: 600 13px/16px var(--sans); }
-  .callout, .callout.c1, .callout.c2, .callout.c3, .callout.c4 { margin-top: 16px; padding: 8px 0 0; border: 0; border-top: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: 400 15px/24px var(--serif); }
-  .callout::before { font-family: var(--sans); }
-  .honest { gap: 48px 32px; }
-  .honest .panel { border-top: 2px solid var(--ink); }
-  .honest h3 { font: 600 20px/24px var(--serif); margin: 8px 0; }
-  .honest p { font: 400 15px/24px var(--serif); color: var(--ink-2); }
-  .honest .fig { margin-top: 16px; font: 600 25px/32px var(--serif); font-variant-numeric: lining-nums tabular-nums; }
-  .honest .fig small { font: 400 13px/16px var(--sans); margin-top: 4px; }
-  #statTbl td { font-size: 13px; }
-  #statTbl td:first-child { font-size: 15px; }
-  #statTbl .hint { font: 400 12px/16px var(--sans); }
-  #statTbl td.chg { font-family: var(--sans); }
-  summary { padding: 0; border: 0; border-bottom: 1px solid var(--hair-2); font: 400 13px/16px var(--sans); color: var(--ink-2); }
-  summary:hover { border-bottom-color: var(--ink); color: var(--ink); }
-</style>
-<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/nich.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
-<script src="assets/blocks.js"></script>
-<link rel="stylesheet" href="assets/blocks.css">
-<link rel="stylesheet" href="assets/gazeta.css">
+<style>
+main { --c: var(--blue); }
+.tile .more { margin-top: 16px; font-size: var(--f14); font-weight: 600; color: var(--ink); text-decoration: none; }
+.tile .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.heatw { overflow-x: auto; margin-top: 24px; }
+td .lib { color: var(--green); }
+</style>
 </head>
 <body>
-<div class="wrap">
+<header class="top"></header>
 
-<header>
-  <div class="brand-row">
-    <a class="logo" href="./" aria-label="Перемогіум — на головну"><!--logo:start--><svg viewBox="6.5 -76.7 903.9 78.4" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.50-75L87.80-75L87.80 0L64.50 0L64.50-54.40L29.80-54.40L29.80 0L6.50 0L6.50-75ZM129.20-45.70L170.30-45.70L170.30-29.30L129.20-29.30L127.40-18.60L173.80-18.60L173.80 0L102.70 0L108.30-37.50L102.70-75L173.30-75L173.30-56.40L127.40-56.40L129.20-45.70ZM189.10-75L232.00-75Q241.80-75 248.85-71.70Q255.90-68.40 259.60-62.45Q263.30-56.50 263.30-48.40L263.30-48.40Q263.30-40.40 259.60-34.40Q255.90-28.40 248.85-25.10Q241.80-21.80 232.00-21.80L232.00-21.80L212.40-21.80L212.40 0L189.10 0L189.10-75ZM212.40-56.60L212.40-40.20L230.50-40.20Q234.90-40.20 237.35-42.40Q239.80-44.60 239.80-48.40L239.80-48.40Q239.80-52.40 237.35-54.50Q234.90-56.60 230.50-56.60L230.50-56.60L212.40-56.60ZM300-45.70L341.10-45.70L341.10-29.30L300-29.30L298.20-18.60L344.60-18.60L344.60 0L273.50 0L279.10-37.50L273.50-75L344.10-75L344.10-56.40L298.20-56.40L300-45.70ZM436.50-75L472.50-75L472.50 0L450.30 0L450.30-54.70L427.80 0L404.60 0L382.00-54.60L382.00 0L359.90 0L359.90-75L395.80-75L416.20-23.10L436.50-75ZM531.40 1.70L531.40 1.70Q517.90 1.70 507.75-3.20Q497.60-8.10 491.95-16.90Q486.30-25.70 486.30-37.50L486.30-37.50Q486.30-49.30 491.95-58.10Q497.60-66.90 507.75-71.80Q517.90-76.70 531.40-76.70L531.40-76.70Q544.90-76.70 555.05-71.80Q565.20-66.90 570.85-58.10Q576.50-49.30 576.50-37.50L576.50-37.50Q576.50-25.70 570.85-16.90Q565.20-8.10 555.05-3.20Q544.90 1.70 531.40 1.70ZM531.40-19L531.40-19Q538.10-19 542.95-21.25Q547.80-23.50 550.40-27.65Q553-31.80 553-37.50L553-37.50Q553-43.20 550.40-47.35Q547.80-51.50 542.95-53.75Q538.10-56 531.40-56L531.40-56Q524.70-56 519.85-53.75Q515-51.50 512.40-47.35Q509.80-43.20 509.80-37.50L509.80-37.50Q509.80-31.80 512.40-27.65Q515-23.50 519.85-21.25Q524.70-19 531.40-19ZM590.40-75L648.90-75L648.90-54.30L613.70-54.30L613.70 0L590.40 0L590.40-75ZM661.40 0L661.40-75L684.70-75L684.70 0L661.40 0ZM744.60 0L719.50 0L728.90-16.50L695.30-75L720.90-75L741.70-38.50L762.30-75L787.40-75L744.60 0ZM874.40-75L910.40-75L910.40 0L888.20 0L888.20-54.70L865.70 0L842.50 0L819.90-54.60L819.90 0L797.80 0L797.80-75L833.70-75L854.10-23.10L874.40-75Z"/></svg><!--logo:end--></a>
-    <span class="pill">🧪 Експеримент. Не є офіційним джерелом.</span>
-    <nav class="tabs" aria-label="Розділи">
-      <a href="./">Головна</a>
-      <a href="year.html" class="on" aria-current="page">Фронт</a>
-      <a href="tyl.html">Тил</a>
-      <a href="vpershe.html">Вперше</a>
-      <a href="npz.html">НПЗдець</a>
-      <a href="recruit.html">срекрутинг</a>
-      <a href="wallet.html">Гаманець рф</a>
-    </nav>
-  </div>
-  <h1>2026 проти всієї війни</h1>
-  <p class="sub">Кожен рік повномасштабної війни окремо — у середньому за добу, щоб роки можна було чесно порівнювати.</p>
-  <div class="years-legend" id="yearsLegend"></div>
-</header>
-
-<section>
-  <div class="sec-head">
-    <div><div class="eyebrow"><span class="sec-n">1</span><span>Головне</span></div><h2>Яким за рахунком є 2026-й</h2></div>
-    <div class="sec-meta" id="kpiMeta"></div>
-  </div>
-  <div class="kpis" id="kpis"></div>
-</section>
-
-<section>
-  <div class="sec-head">
-    <div><div class="eyebrow"><span class="sec-n">2</span><span>Динаміка</span></div><h2>Як змінювалося з 2022 року</h2></div>
-  </div>
-  <div class="charts">
-    <div class="panel blk">
-      <h3 id="hA"></h3>
-      <div class="ch-sub">Окупована площа разом із Кримом і ОРДЛО, тис. км² · карта DeepState</div>
-      <div class="chart-box"><canvas id="chA"></canvas></div>
-      <p class="say" id="sayA"></p>
-      <div id="moreA"></div>
+<main class="wrap">
+  <nav class="subtabs" data-subtabs aria-label="Фронт"></nav>
+  <section class="phead g12">
+    <div class="t">
+      <div class="eyebrow">Фронт · уся війна</div>
+      <h1 id="h1"></h1>
+      <p class="lede" id="lede"></p>
     </div>
-    <div class="panel blk">
-      <h3 id="hB"></h3>
-      <div class="ch-sub">Убиті й поранені рф, у середньому за добу, по місяцях · Генштаб ЗСУ</div>
-      <div class="grow" id="lossHeat"></div>
-      <p class="say" id="sayB"></p>
+    <div class="k"><div class="kcard" style="--c:var(--orange)"><div class="kl" id="k-l"></div><div class="kn" id="k-n" data-count></div><p id="k-p"></p></div></div>
+  </section>
+
+  <div class="facts g12" id="facts"></div>
+  <div class="dots"></div>
+
+  <section class="sec" id="dyn">
+    <div class="sh g12"><h2>З 2022 року</h2><p class="lead" id="dyn-lead"></p></div>
+    <div class="g12 cards57">
+      <article class="card anim">
+        <div class="ch"><span>Окупована площа разом із Кримом і ОРДЛО, тис. км²</span></div>
+        <h3 id="hA"></h3>
+        <div class="chart" id="c-area"></div>
+        <div class="aha" id="ahaA"></div>
+        <p class="src">Знімок карти DeepState на 1-ше число кожного місяця, з травня 2022-го. Остання точка — найсвіжіший знімок.</p>
+      </article>
+      <article class="card anim" style="--c:var(--orange)">
+        <div class="ch"><span>Втрати рф на добу, у середньому за місяць</span></div>
+        <h3 id="hB"></h3>
+        <div class="heatw"><div id="c-heat"></div></div>
+        <div class="leg" id="heat-leg"></div>
+        <div class="aha" id="ahaB"></div>
+        <p class="src">Убиті й поранені · Генштаб ЗСУ. Лютий 2022-го — з 24-го; поточний місяць неповний, обведений пунктиром.</p>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <div class="sec-head">
-    <div><div class="eyebrow"><span class="sec-n">3</span><span>Таблиця</span></div><h2>Усі роки поруч</h2></div>
-    <div class="sec-meta">«За добу» — щоб неповні роки можна було порівнювати</div>
-  </div>
-  <div class="panel"><div class="tbl-scroll"><table id="tbl"></table></div></div>
-</section>
+  <section class="sec" id="tbl">
+    <div class="sh g12"><h2>Усі роки поруч</h2><p class="lead">«За добу» — щоб неповні роки можна було чесно порівнювати.</p></div>
+    <article class="card"><div class="tbl" style="margin-top:0"><table id="table"></table></div></article>
+  </section>
 
-<section>
-  <div class="sec-head">
-    <div><div class="eyebrow"><span class="sec-n">4</span><span>Важливо знати</span></div><h2>Як читати ці цифри</h2></div>
-  </div>
-  <div class="notes" id="notes"></div>
-</section>
+  <section class="sec">
+    <div class="sh g12"><h2>Як читати ці цифри</h2><p class="lead">Три застереження, без яких порівняння років буде нечесним.</p></div>
+    <div class="g12 notes" id="notes"></div>
+  </section>
 
-<section class="sources">
-  <div class="sec-head"><div><div class="eyebrow"><span class="sec-n">5</span><span>Джерела</span></div><h2>Звідки цифри</h2></div></div>
-  <div class="panel" id="sourcesBox"></div>
-</section>
+  <section class="sec">
+    <div class="sh g12"><h2>Звідки цифри</h2><p class="lead">Втрати — Генштаб ЗСУ, територія — карта DeepState, гроші рф — Мінфін рф.</p></div>
+    <article class="card"><ol class="srcs" id="srcs"></ol></article>
+  </section>
+</main>
 
-<footer id="footer"></footer>
-</div>
+<footer class="foot"></footer>
 
+<script src="assets/nich.js"></script>
 <script>
 (() => {
+const { $, $$, nf, esc, sum, plural, MON, MONF, GEN, LOC, C, mix, f1, open, T, L, hbar, poly, note, hit, tipRow, tipH, tw, ticks } = NZ;
 const D = window.PEREMOGIUM_DATA;
-if (!D || !D.personnel.monthly[2022]) {
-  document.querySelector('.wrap').insertAdjacentHTML('afterbegin', '<div class="err">Не вдалося завантажити дані (data/data.js). Запустіть <code>npm run update</code>.</div>');
-  return;
-}
+if (!D || !D.personnel.monthly[2022]) { $('main').insertAdjacentHTML('afterbegin', '<div class="err">Не вдалося завантажити дані (data/data.js).</div>'); return; }
 
-// ================= ДОВІДНИКИ =================
-// Роки — з даних (новий рік з'являється сам). Поточний — найновіший рік, за який уже є хоч день даних.
+/* ================= Роки ================= */
+// поточний — найновіший рік, за який уже є хоч день даних
 const hasData = y => (D.personnel.monthly[y]?.length || D.personnel.partial?.[y]) && (D.territory.monthly[y]?.length || D.territory.partial?.[y]);
-const LATEST = Math.max(...D.years);
-const CUR = hasData(LATEST) ? LATEST : LATEST - 1;
+const LATEST = Math.max(...D.years), CUR = hasData(LATEST) ? LATEST : LATEST - 1;
 const YEARS = D.years.filter(y => y <= CUR);
 window.PEREMOGIUM_WAR_YEAR = CUR;
-document.documentElement.style.setProperty('--cur', window.PEREMOGIUM_YEARS?.color(CUR) || '#1f4fd1');
 const PAIR_HREF = CUR === (window.PEREMOGIUM_YEARS?.pairs?.[0] ?? CUR) ? 'year.html' : 'year.html?y=' + CUR;
 document.title = `${CUR} проти всієї війни · Перемогіум`;
-document.querySelector('h1').textContent = `${CUR} проти всієї війни`;
-document.querySelector('section h2').textContent = `Яким за рахунком є ${CUR}-й`;
-const MS = ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
-const MGEN = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const WAR_START = Date.UTC(2022, 1, 24);
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const COLOR = Object.fromEntries(YEARS.map(y => [y, css('--y' + y)]));
-const sp = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
-const dec = (n, d = 1) => n.toFixed(d).replace('.', ',');
-const sum = a => a.reduce((s, x) => s + (x ?? 0), 0);
-const plural = (n, [one, few, many]) => { n = Math.abs(Math.round(n)) % 100; const d = n % 10; return n > 10 && n < 20 ? many : d === 1 ? one : d >= 2 && d <= 4 ? few : many; };
-const dateUA = iso => { const d = new Date(iso); return `${d.getUTCDate()} ${MGEN[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
-const times = r => r >= 10 ? `у ${Math.round(r)} ${plural(r, ['раз', 'рази', 'разів'])}` : `у ${dec(r)} раза`;
-const fade = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0');
-// Скільки днів місяця входить у період війни (лютий 2022 — з 24-го)
-const monthDays = (y, m) => {
-  const start = Math.max(Date.UTC(y, m, 1), WAR_START), end = Date.UTC(y, m + 1, 1);
-  return Math.max(0, Math.round((end - start) / 864e5));
-};
+const sp = n => nf(Math.round(n)), dec = (n, d = 1) => nf(n, d).replace('-', '−');
+const times = r => r >= 10 ? `у ${Math.round(r)} ${plural(Math.round(r), ['раз', 'рази', 'разів'])}` : `у ${nf(r, 1)} раза`;
 const listYears = ys => ys.length <= 1 ? ys.join('') : ys.slice(0, -1).join(', ') + ' і ' + ys.at(-1);
+const monthDays = (y, m) => Math.max(0, Math.round((Date.UTC(y, m + 1, 1) - Math.max(Date.UTC(y, m, 1), WAR_START)) / 864e5));
 
-// ================= ДАНІ ПО РОКАХ =================
-// Неповний поточний місяць 2026: беремо, якщо є для обох джерел.
+/* ================= Дані по роках ================= */
 const t0 = Date.parse(D.personnel.daily.start + 'T00:00:00Z');
 const dayVal = new Map(D.personnel.daily.values.map((v, i) => [new Date(t0 + i * 864e5).toISOString().slice(0, 10), v]));
-const NF = Math.min(D.territory.monthly[CUR].length, D.personnel.monthly[CUR].length);
-const tp = D.territory.partial?.[CUR];
+const NF = Math.min(D.territory.monthly[CUR].length, D.personnel.monthly[CUR].length), tp = D.territory.partial?.[CUR];
 const ppVals = []; for (let d = 1; d <= 31; d++) { const v = dayVal.get(`${CUR}-${String(NF + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`); if (v == null) break; ppVals.push(v); }
 const HAS_P = !!(tp && tp.month === NF + 1 && ppVals.length);
-
 const Y = {};
 for (const y of YEARS) {
   const tm = [...D.territory.monthly[y]], pm = [...D.personnel.monthly[y]];
   const tdays = tm.map((v, m) => v == null ? 0 : monthDays(y, m)), pdays = pm.map((v, m) => v == null ? 0 : monthDays(y, m));
-  if (y === CUR) {
-    tm.length = pm.length = tdays.length = pdays.length = NF;
-    if (HAS_P) { tm.push(tp.value); tdays.push(new Date(tp.asOf).getUTCDate()); pm.push(sum(ppVals)); pdays.push(ppVals.length); }
-  }
-  const t = sum(tm), td = sum(tdays), p = sum(pm), pd = sum(pdays);
-  // що рф захопила і що звільнено (геометрично, окремо одне від одного)
+  if (y === CUR) { tm.length = pm.length = tdays.length = pdays.length = NF; if (HAS_P) { tm.push(tp.value); tdays.push(new Date(tp.asOf).getUTCDate()); pm.push(sum(ppVals)); pdays.push(ppVals.length); } }
   const gm = [...(D.territory.gained?.[y] || [])], lm = [...(D.territory.liberated?.[y] || [])];
   if (y === CUR) { gm.length = lm.length = NF; if (HAS_P) { gm.push(D.territory.partialGained?.[CUR]?.value ?? null); lm.push(D.territory.partialLiberated?.[CUR]?.value ?? null); } }
-  const g = sum(gm), lib = sum(lm);
-  // втрати за ті самі місяці, за які є дані про захоплене (для «ціни» км²)
-  const pSameG = sum(pm.map((v, m) => gm[m] == null ? 0 : v));
-  // з початку року (oilGas) — для року, за який ще немає повного значення в oilGasYears; решта — повні роки
-  const OIL_CUR = D.oilGas.year === y && D.oilGasYears?.years?.[y] == null;
-  const oilY = OIL_CUR ? D.oilGas.value : D.oilGasYears?.years?.[y];
-  // доходи бюджету — за календарні дні (а не з початку вторгнення)
-  const calDays = n => Math.round((Date.UTC(y, n, 1) - Date.UTC(y, 0, 1)) / 864e5);
-  const oilDays = OIL_CUR ? calDays(D.oilGas.months) : calDays(12);
-  Y[y] = {
-    tm, pm, tdays, pdays, t, td, p, pd,
-    tr: t / td,                                   // км² за добу (мінус — звільнено більше)
-    pr: p / pd,                                   // втрати за добу
-    g, lib,
-    price: g > 0 ? pSameG / g : null,             // військових рф на 1 захоплений км²
-    oil: oilY, oilPart: OIL_CUR, oilPerDay: oilY != null ? oilY * 1000 / oilDays : null, // млрд ₽ на добу
-    tFrom: tm.findIndex(v => v != null), pFrom: pm.findIndex(v => v != null),
-  };
+  const t = sum(tm), td = sum(tdays), p = sum(pm), pd = sum(pdays), g = sum(gm), lib = sum(lm), pSameG = sum(pm.map((v, m) => gm[m] == null ? 0 : v));
+  // нафтогаз: з початку року для поточного (oilGas), повні роки — з oilGasYears; на календарну добу
+  const OIL_CUR = D.oilGas.year === y && D.oilGasYears?.years?.[y] == null, oilY = OIL_CUR ? D.oilGas.value : D.oilGasYears?.years?.[y];
+  const calDays = n => Math.round((Date.UTC(y, n, 1) - Date.UTC(y, 0, 1)) / 864e5), oilDays = OIL_CUR ? calDays(D.oilGas.months) : calDays(12);
+  Y[y] = { tm, pm, tdays, pdays, t, p, tr: t / td, pr: p / pd, g, lib, price: g > 0 ? pSameG / g : null, oil: oilY, oilPart: OIL_CUR, oilPerDay: oilY != null ? oilY * 1000 / oilDays : null, tFrom: tm.findIndex(v => v != null) };
 }
-const C = Y[CUR];
-const prev = YEARS.filter(y => y !== CUR);
+const CY = Y[CUR], prev = YEARS.filter(y => y !== CUR);
+const lastDay = HAS_P ? ppVals.length : new Date(Date.UTC(CUR, NF, 0)).getUTCDate(), lastMonth = HAS_P ? NF : NF - 1;
 
-// ================= ШАПКА =================
-document.getElementById('yearsLegend').innerHTML = YEARS.map(y => `<span><i style="background:${COLOR[y]}"></i>${y}${y === CUR ? ' (поточний)' : ''}</span>`).join('');
-const lastDay = HAS_P ? ppVals.length : new Date(Date.UTC(CUR, NF, 0)).getUTCDate();
-const lastMonth = HAS_P ? NF : NF - 1;
-document.getElementById('kpiMeta').textContent = `${CUR} — з 1 січня по ${lastDay} ${MGEN[lastMonth]} · 2022 — з 24 лютого · порівнюємо в середньому за добу`;
-
-// ================= КАРТКИ =================
-function bars(rows, fmtV, { lib = null } = {}) {
-  const vals = rows.map(r => r.v).filter(v => v != null && v > 0), mx = Math.max(...vals, 1);
-  return `<div class="ybars">${rows.map(({ y, v }) => {
-    const cur = y === CUR ? ' cur' : '';
-    if (v == null) return `<div class="yb${cur}"><span>${y}</span><div class="track"></div><span class="na">—</span></div>`;
-    if (v <= 0 && lib) return `<div class="yb${cur}"><span>${y}</span><div class="track"></div><span class="lib">${lib}</span></div>`;
-    return `<div class="yb${cur}"><span>${y}</span><div class="track"><div class="fill" style="width:${v / mx * 100}%;background:${COLOR[y]}"></div></div><b>${fmtV(v)}</b></div>`;
-  }).join('')}</div>`;
-}
-function card({ label, badge, good, val, unit, barsHtml, human, more }) {
-  return `<div class="panel">
-    <div class="kpi-top"><div class="kpi-label">${label}</div>${badge ? `<span class="badge ${good ? 'good' : 'bad'}">${badge}</span>` : ''}</div>
-    <div class="kpi-val"><span class="v26">${val}</span><small>${unit} у ${CUR}</small></div>
-    ${barsHtml}
-    <div class="kpi-human">${human}</div>
-    ${more ? `<a class="more" href="${more[0]}">${more[1]} →</a>` : ''}
-  </div>`;
-}
-
-// 1. Темп наступу
 const advYears = prev.filter(y => Y[y].tr > 0), libYears = prev.filter(y => Y[y].tr <= 0);
-const slowerThan = advYears.filter(y => C.tr < Y[y].tr), fasterThan = advYears.filter(y => C.tr >= Y[y].tr);
-const slowestAdv = C.tr > 0 && fasterThan.length === 0;
-// 2. Втрати
+const slowerThan = advYears.filter(y => CY.tr < Y[y].tr), slowestAdv = CY.tr > 0 && advYears.every(y => CY.tr < Y[y].tr);
 const persRank = [...YEARS].sort((a, b) => Y[b].pr - Y[a].pr).indexOf(CUR) + 1;
-// 3. Ціна км²
 const priceYears = prev.filter(y => Y[y].price != null);
-const cheapest = priceYears.length ? priceYears.reduce((a, b) => Y[b].price < Y[a].price ? b : a) : null;
-const lastPrev = priceYears.at(-1);
-// Ціна за останні 4 тижні — те саме вікно й метод, що на головній (втрати ÷ захоплене за DeepState)
+const cheapest = priceYears.length ? priceYears.reduce((a, b) => Y[b].price < Y[a].price ? b : a) : null, lastPrev = priceYears.at(-1);
+const priceRank = CY.price != null ? [...priceYears, CUR].sort((a, b) => Y[b].price - Y[a].price).indexOf(CUR) + 1 : null;
 const price4 = (() => {
   const L4 = D.territory.last4w; if (!L4?.gained) return null;
   const isoD = t => new Date(t).toISOString().slice(0, 10), dm = d => `${+d.slice(8, 10)}.${d.slice(5, 7)}`;
   const loss = D.personnel.daily.values.reduce((a, v, i) => { const d = isoD(t0 + i * 864e5); return d > L4.from && d <= L4.to ? a + v : a; }, 0);
   return { v: loss / L4.gained, span: `${dm(L4.from)}–${dm(L4.to)}` };
 })();
-const priceRank = C.price != null ? [...priceYears, CUR].sort((a, b) => Y[b].price - Y[a].price).indexOf(CUR) + 1 : null;
-// 4. Нафтогаз
-const oilYears = YEARS.filter(y => Y[y].oilPerDay != null);
-const oilRank = [...oilYears].sort((a, b) => Y[a].oilPerDay - Y[b].oilPerDay).indexOf(CUR) + 1; // 1 = найменше
+const oilYears = YEARS.filter(y => Y[y].oilPerDay != null), oilRank = [...oilYears].sort((a, b) => Y[a].oilPerDay - Y[b].oilPerDay).indexOf(CUR) + 1;
 
-document.getElementById('kpis').innerHTML = [
-  card({
-    more: [PAIR_HREF, `${CUR} проти ${CUR - 1} детально`],
-    label: 'Темп наступу рф · км² на добу',
-    badge: slowestAdv ? 'найповільніший' : '', good: true,
-    val: dec(C.tr, 2), unit: 'км²/добу',
-    barsHtml: bars(YEARS.map(y => ({ y, v: Y[y].tr })), v => dec(v, 1), { lib: 'звільнено' }),
-    human: (slowerThan.length ? (() => { const near = slowerThan.reduce((a, b) => Y[b].tr < Y[a].tr ? b : a);
-      return `Росія просувається повільніше, ніж у ${listYears(slowerThan)} роках: навіть порівняно з ${near}-м — <b>${times(Y[near].tr / C.tr)} повільніше</b>. `; })() : '') +
-      (libYears.length ? `У ${listYears(libYears)} Україна звільнила більше, ніж втратила.` : ''),
-  }),
-  card({
-    more: [`calendar.html#roky-${String(lastMonth + 1).padStart(2, '0')}`, 'Кожен день по роках'],
-    label: 'Втрати рф · осіб на добу',
-    badge: persRank === 1 ? 'рекорд війни' : `${persRank}-е місце`, good: true,
-    val: sp(C.pr), unit: 'осіб/добу',
-    barsHtml: bars(YEARS.map(y => ({ y, v: Y[y].pr })), v => sp(v)),
-    human: persRank === 1
-      ? `<b>Найвищі втрати рф за всю війну.</b> У 2022-му було ${sp(Y[2022].pr)} на добу — тепер ${times(C.pr / Y[2022].pr)} більше.`
-      : `${persRank}-й результат за роки війни.`,
-  }),
-  card({
-    label: 'Ціна 1 км² · для рф',
-    badge: priceRank === 1 ? 'найдорожче' : '', good: true,
-    val: C.price != null ? sp(C.price) : '—', unit: 'осіб/км²',
-    barsHtml: bars(YEARS.map(y => ({ y, v: Y[y].price })), v => sp(v)),
-    human: (price4 ? `<b>${sp(price4.v)} осіб/км²</b> — за останні 4 тижні (${price4.span}). ` : '') +
-      (C.price != null && priceYears.length
-      ? `Скільки військових рф втрачає за кожен км², який вона захопила. ` +
-        (priceRank === 1 ? `<b>Найдорожче за всю війну</b>: ` : '') +
-        `окупація 1 км² коштує їй ${times(C.price / Y[lastPrev].price)} ${C.price >= Y[lastPrev].price ? 'дорожче' : 'дешевше'}, ніж у ${lastPrev}-му` +
-        (cheapest !== lastPrev ? `, і ${times(C.price / Y[cheapest].price)} дорожче, ніж у ${cheapest}-му.` : '.')
-      : 'Немає даних для порівняння.'),
-  }),
-  card({
-    label: 'Нафтогаз рф · млрд ₽ на добу',
-    badge: C.oilPerDay != null && oilRank === 1 ? 'найменше за війну' : '', good: true,
-    val: C.oilPerDay != null ? dec(C.oilPerDay) : '—', unit: 'млрд ₽/добу',
-    barsHtml: bars(YEARS.map(y => ({ y, v: Y[y].oilPerDay })), v => dec(v)),
-    human: `Головне джерело грошей на війну. ` + (C.oilPerDay == null
-      ? `Мінфін рф ще не опублікував дані за ${CUR} рік (зазвичай — на початку наступного місяця).`
-      : oilRank === 1
-      ? `<b>Найменше за всю війну</b>: ${times(Math.max(...oilYears.map(y => Y[y].oilPerDay)) / C.oilPerDay)} менше, ніж у найкращий для рф рік.`
-      : `${oilRank}-й найменший результат за роки війни.`) + (C.oilPerDay != null && D.oilGas.year === CUR ? ` ${CUR} — за ${D.oilGas.period}.` : ''),
-  }),
-].join('');
+/* ================= Заголовок ================= */
+$('#h1').textContent = `${CUR} проти всієї війни`;
+$('#lede').innerHTML = `Кожен рік повномасштабної війни окремо — у середньому за добу, щоб роки можна було чесно порівнювати. ${CUR}-й — з 1 січня по ${lastDay} ${GEN[lastMonth]}, 2022-й — з 24 лютого.`;
+$('#k-l').textContent = `Втрати рф у ${CUR}-му, на добу`;
+$('#k-n').innerHTML = `${sp(CY.pr)}<small>свинособак</small>`;
+$('#k-p').innerHTML = persRank === 1 ? `<b>Рекорд війни.</b> У 2022-му було ${sp(Y[2022].pr)} на добу — тепер ${times(CY.pr / Y[2022].pr)} більше.` : `${persRank}-й результат за роки війни.`;
 
-// ================= ГРАФІКИ =================
-Chart.defaults.color = css('--muted');
-Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
-Chart.defaults.font.size = 12;
-const gridC = 'rgba(23,25,30,.08)';
-const tip = {
-  backgroundColor: '#f5f2ec', borderColor: '#c9c0b1', borderWidth: 1, padding: 10, cornerRadius: 0,
-  titleColor: '#17191e', bodyColor: '#4a4e57', titleFont: { family: 'Inter', weight: '600', size: 12 },
-  bodyFont: { family: 'Inter', size: 12 }, boxPadding: 4, usePointStyle: true,
-};
-
-// A. Окупована площа — одна лінія через усю війну, відрізки забарвлені роками
-const bnd = Object.entries(D.territory.boundaries).sort(([a], [b]) => a.localeCompare(b));
-const ptsA = bnd.map(([k, v]) => ({ k, y: +k.slice(0, 4), m: +k.slice(5, 7) - 1, a: v.area }));
-ptsA.push({ k: D.territory.asOf, y: +D.territory.asOf.slice(0, 4), m: +D.territory.asOf.slice(5, 7) - 1, a: D.territory.occupiedNow, now: true });
-const labelA = p => p.now ? `${+p.k.slice(8, 10)} ${MS[p.m].toLowerCase()} ${p.y}` : `1 ${MS[p.m].toLowerCase()} ${p.y}`;
-const segColor = c => COLOR[ptsA[c.p1DataIndex].y] || COLOR[CUR];
-new Chart(document.getElementById('chA'), {
-  type: 'line',
-  data: { labels: ptsA.map(labelA), datasets: [{
-    data: ptsA.map(p => +(p.a / 1000).toFixed(2)), borderWidth: 2.5, tension: .25, fill: false,
-    pointRadius: ptsA.map(p => p.now ? 4 : 0), pointHoverRadius: 5,
-    pointBackgroundColor: ptsA.map(p => COLOR[p.y]), pointBorderColor: ptsA.map(p => COLOR[p.y]),
-    segment: { borderColor: segColor },
-  }] },
-  options: {
-    maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
-    plugins: { legend: { display: false }, tooltip: { ...tip, callbacks: {
-      title: it => ptsA[it[0].dataIndex].now ? `Зараз (${dateUA(D.territory.asOf)})` : `На ${labelA(ptsA[it[0].dataIndex])}`,
-      label: c => ` окуповано ${sp(ptsA[c.dataIndex].a)} км²`,
-    } } },
-    scales: {
-      x: { grid: { display: false }, border: { color: '#c9c0b1' }, ticks: { autoSkip: false, maxRotation: 0,
-        callback: (v, i) => ptsA[i].m === 0 && !ptsA[i].now ? String(ptsA[i].y) : (i === 0 ? 'тра 2022' : '') } },
-      y: { grid: { color: gridC }, border: { display: false }, ticks: { maxTicksLimit: 6, callback: v => v + 'k' } },
-    },
-  },
+/* ================= Плитки: кожен рік поруч ================= */
+const TILES = [
+  { c: 'blue', k: 'Темп наступу', n: `${dec(CY.tr)}<small>км² на добу</small>`, key: 'tr', fmt: v => dec(v), lib: 'звільнено',
+    p: slowerThan.length ? (() => { const near = slowerThan.reduce((a, b) => Y[b].tr < Y[a].tr ? b : a); return `${slowestAdv ? '<b>Найповільніший</b> наступ рф за війну' : `Повільніше, ніж у ${listYears(slowerThan)}`}: ${times(Y[near].tr / CY.tr)} повільніше, ніж у ${near}-му.`; })() : 'Швидше, ніж у попередні роки.',
+    sub: libYears.length ? `У ${listYears(libYears)} Україна звільнила більше, ніж втратила.` : '', more: [PAIR_HREF, `${CUR} проти ${CUR - 1} детально`] },
+  { c: 'orange', k: 'Втрати рф', n: `${sp(CY.pr)}<small>на добу</small>`, key: 'pr', fmt: sp,
+    p: persRank === 1 ? `<b>Найвищі втрати рф</b> за всю війну.` : `${persRank}-й результат за роки війни.`, more: [`calendar.html#roky-${String(lastMonth + 1).padStart(2, '0')}`, 'Кожен день по роках'] },
+  { c: 'orange', k: 'Ціна 1 км²', n: CY.price != null ? `${sp(CY.price)}<small>за км²</small>` : '—', key: 'price', fmt: sp,
+    p: (priceRank === 1 ? '<b>Найдорожче за всю війну.</b> ' : '') + (lastPrev ? `${times(Math.max(CY.price, Y[lastPrev].price) / Math.min(CY.price, Y[lastPrev].price))} ${CY.price >= Y[lastPrev].price ? 'дорожче' : 'дешевше'}, ніж у ${lastPrev}-му.` : ''),
+    sub: price4 ? `За останні 4 тижні (${price4.span}) — ${sp(price4.v)} свинособак за км².` : '' },
+  { c: 'violet', k: 'Нафтогаз рф', n: CY.oilPerDay != null ? `${dec(CY.oilPerDay)}<small>млрд ₽ на добу</small>` : '—', key: 'oilPerDay', fmt: v => dec(v),
+    p: CY.oilPerDay == null ? `Мінфін рф ще не опублікував дані за ${CUR}-й.` : oilRank === 1 ? `<b>Найменше за всю війну</b>: ${times(Math.max(...oilYears.map(y => Y[y].oilPerDay)) / CY.oilPerDay)} менше, ніж у найкращий для рф рік.` : `${oilRank}-й найменший результат за роки війни.`,
+    sub: D.oilGas.year === CUR ? `${CUR} — за ${D.oilGas.period}.` : '' },
+];
+$('#facts').innerHTML = TILES.map((t, i) => `<div class="tile t-${t.c} anim"><span class="tk"><span>${t.k}</span></span><b class="tn" data-count>${t.n}</b><p>${t.p}${t.sub ? ' ' + t.sub : ''}</p><div class="viz" data-i="${i}"></div>${t.more ? `<a class="more" href="${t.more[0]}">${t.more[1]} →</a>` : ''}</div>`).join('');
+NZ.chart('.facts .viz', el => {
+  const t = TILES[+el.dataset.i], W = el.clientWidth, acc = getComputedStyle(el).color, soft = mix(acc, C.card, .3), bh = 14, gap = 8, lw = 40;
+  const rows = YEARS.map(y => ({ y, v: Y[y][t.key] })), mx = Math.max(...rows.map(r => r.v ?? 0), 1e-9), vw = 56, bw = W - lw - vw, H = rows.length * (bh + gap) - gap + 4;
+  let s = open(W, H, `${t.k} по роках`) + '<g class="gl">';
+  rows.forEach((r, i) => { const y = 2 + i * (bh + gap); if (r.v != null && r.v > 0) s += `<path d="${hbar(lw, y, Math.max(2, r.v / mx * bw), bh, 3)}" fill="${r.y === CUR ? acc : soft}"/>`; });
+  s += '</g>';
+  rows.forEach((r, i) => {
+    const y = 2 + i * (bh + gap), on = r.y === CUR, w = r.v > 0 ? Math.max(2, r.v / mx * bw) : 0;
+    s += T(0, y + bh / 2 + 4, String(r.y), { fs: 12, fw: on ? 700 : 500, fill: on ? C.ink : C.ink2 });
+    s += r.v == null ? T(lw, y + bh / 2 + 4, '—', { fs: 12, fill: C.ink3 }) : r.v <= 0 && t.lib ? T(lw, y + bh / 2 + 4, t.lib, { fs: 12, fw: 600, fill: C.green }) : T(lw + w + 6, y + bh / 2 + 4, t.fmt(r.v), { fs: 12, fw: on ? 700 : 500, fill: on ? C.ink : C.ink2 });
+  });
+  el.innerHTML = s + '</svg>';
 });
-const peakA = ptsA.reduce((a, b) => b.a > a.a ? b : a), lowA = ptsA.reduce((a, b) => b.a < a.a ? b : a);
-const backPct = (D.territory.occupiedNow - lowA.a) / (peakA.a - lowA.a) * 100;
-document.getElementById('hA').textContent = `Росія знову окупувала ${dec(backPct, 0)}% звільненого`;
-document.getElementById('sayA').innerHTML = `Після звільнень 2022–2023-го окупована площа зменшилася до ${sp(lowA.a)} км². За ${CUR} рік окупована площа зросла лише на <b>${sp(C.t)} км²</b>.`;
-document.getElementById('moreA').innerHTML = PB.more(`<p>Найбільше окупації було ${labelA(peakA)} — ${sp(peakA.a)} км²; мінімум — ${labelA(lowA)}, ${sp(lowA.a)} км². Відтоді рф знову окупувала ${sp(D.territory.occupiedNow - lowA.a)} км².</p>`);
 
-// B. Втрати за добу по місяцях, лінія на кожен рік
-// найважчий місяць для рф за всю війну (в середньому за добу)
-let worst = null;
-for (const y of YEARS) Y[y].pm.forEach((v, m) => { if (v == null || !Y[y].pdays[m]) return; const r = v / Y[y].pdays[m]; if (!worst || r > worst.r) worst = { y, m, r }; });
-const MLOC = ['січні','лютому','березні','квітні','травні','червні','липні','серпні','вересні','жовтні','листопаді','грудні'];
-const cellsB = {}; let lMax = 0;
-for (const y of YEARS) Y[y].pm.forEach((v, m) => { if (v == null || !Y[y].pdays[m]) return; const r = v / Y[y].pdays[m]; cellsB[`${y}-${String(m + 1).padStart(2, '0')}`] = r; lMax = Math.max(lMax, r); });
-// Паперова шкала втрат: світлий пісок → теракота → бордо
-const LR = [[239, 227, 216], [201, 88, 60], [110, 31, 42]];
-const lossColor = v => { const t = Math.min(1, v / lMax) ** 1.2, k = t < .5 ? 0 : 1, u = t < .5 ? t * 2 : (t - .5) * 2;
-  return `rgb(${LR[k].map((x, i) => Math.round(x + (LR[k + 1][i] - x) * u))})`; };
-document.getElementById('hB').textContent = persRank === 1 ? `${CUR}-й — найкривавіший для рф рік` : `${CUR}-й — ${persRank}-й за втратами рф рік`;
-document.getElementById('lossHeat').innerHTML = PB.heat(cellsB, { years: YEARS, color: lossColor, fmt: v => v >= 1000 ? dec(v / 1000, 1) + 'k' : String(Math.round(v)) })
-  + `<div class="heat-key"><span>менше</span><span class="ramp" style="background:linear-gradient(90deg,${lossColor(lMax * .15)},${lossColor(lMax * .6)},${lossColor(lMax)})"></span><span>${sp(lMax)} на добу</span></div>`;
-document.getElementById('sayB').innerHTML = `Найважче рф було у ${MLOC[worst.m]} ${worst.y}${worst.y === CUR && HAS_P && worst.m === NF ? ' (ще триває)' : ''}: <b>${sp(worst.r)} на добу</b>. У 2022-му в середньому було ${sp(Y[2022].pr)}.`;
+/* ================= Окупована площа ================= */
+const bnd = Object.entries(D.territory.boundaries).sort(([a], [b]) => a.localeCompare(b));
+const ptsA = bnd.map(([k, v]) => ({ k, t: Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, 1), y: +k.slice(0, 4), m: +k.slice(5, 7) - 1, a: v.area }));
+ptsA.push({ k: D.territory.asOf, t: Date.parse(D.territory.asOf + 'T00:00:00Z'), y: +D.territory.asOf.slice(0, 4), m: +D.territory.asOf.slice(5, 7) - 1, a: D.territory.occupiedNow, now: true });
+const labelA = p => p.now ? NZ.dateUA(D.territory.asOf) : `1 ${GEN[p.m]} ${p.y}`;
+const peakA = ptsA.reduce((a, b) => b.a > a.a ? b : a), lowA = ptsA.reduce((a, b) => b.a < a.a ? b : a), nowA = ptsA.at(-1);
+const backPct = (nowA.a - lowA.a) / (peakA.a - lowA.a) * 100;
+$('#hA').textContent = `Рф знову окупувала ${Math.round(backPct)}% звільненого`;
+$('#ahaA').innerHTML = `Після звільнень 2022–2023-го окупована площа зменшилася до ${sp(lowA.a)} км² (${labelA(lowA)}). Відтоді рф знову окупувала ${sp(nowA.a - lowA.a)} км² — а за ${CUR}-й окупована площа зросла лише на <b>${sp(CY.t)} км²</b>.`;
+NZ.chart('#c-area', el => {
+  const W = el.clientWidth, H = W < 480 ? 250 : 300, Lp = 44, R = 12, top = 40, B = 28, ph = H - top - B, pw = W - Lp - R;
+  const lo = Math.floor(lowA.a / 1000 / 5) * 5 - 5, hi = Math.ceil(peakA.a / 1000 / 5) * 5 + 2, x = t => Lp + (t - ptsA[0].t) / (nowA.t - ptsA[0].t) * pw, y = v => top + (hi - v / 1000) / (hi - lo) * ph;
+  let s = open(W, H, 'Окупована площа з травня 2022 року, тис. км²');
+  for (let v = lo; v <= hi; v += 5) s += L(Lp, y(v * 1000), W - R, y(v * 1000), C.grid) + T(Lp - 8, y(v * 1000) + 4, v + ' тис.', { a: 'end', fs: 12, fill: C.ink3 });
+  YEARS.forEach(yr => { const t = Date.UTC(yr, 0, 1); if (t > ptsA[0].t) s += L(x(t), top, x(t), y(lo * 1000) + 6, C.axis, { dash: '2 3' }); s += T(Math.max(Lp, x(Math.max(t, ptsA[0].t))) + 4, H - 8, String(yr), { fs: 12, fw: yr === CUR ? 700 : 500, fill: yr === CUR ? C.ink : C.ink2 }); });
+  const past = ptsA.filter(p => p.t <= Date.UTC(CUR, 0, 1)), cur = ptsA.filter(p => p.t >= Date.UTC(CUR, 0, 1));
+  s += `<path class="fade" d="M${f1(x(ptsA[0].t))},${f1(y(lo * 1000))}L${ptsA.map(p => f1(x(p.t)) + ',' + f1(y(p.a))).join('L')}L${f1(x(nowA.t))},${f1(y(lo * 1000))}Z" fill="${C.blue}" opacity=".08"/>`;
+  s += poly(past.map(p => [x(p.t), y(p.a)]), C.ink2, { w: 2 }) + poly(cur.map(p => [x(p.t), y(p.a)]), C.blue, { w: 3 });
+  s += note(x(peakA.t), y(peakA.a), [sp(peakA.a) + ' км²', 'пік, ' + labelA(peakA)], { dx: 8, dy: -10, a: 'start' });
+  s += note(x(lowA.t), y(lowA.a), [sp(lowA.a) + ' км²', 'мінімум, ' + labelA(lowA)], { dx: 0, dy: 34, a: 'middle' });
+  s += note(x(nowA.t), y(nowA.a), [sp(nowA.a), 'зараз'], { dx: -4, dy: -22, a: 'end', c: C.blue });
+  ptsA.forEach((p, i) => { const x0 = i ? (x(ptsA[i - 1].t) + x(p.t)) / 2 : Lp, x1 = i < ptsA.length - 1 ? (x(p.t) + x(ptsA[i + 1].t)) / 2 : W - R; s += hit(x0, top, x1 - x0, ph, tipH(p.now ? 'Зараз, ' + labelA(p) : 'На ' + labelA(p)) + tipRow(p.y === CUR ? C.blue : C.ink2, sp(p.a) + ' км²', 'окуповано')); });
+  el.innerHTML = s + '</svg>';
+});
 
-// ================= ТАБЛИЦЯ =================
-const MSL = m => MS[m].toLowerCase();
-let tb = `<tr><th>Рік</th><th>Росія захопила</th><th>Україна звільнила</th><th>Втрати рф</th><th>За добу</th><th>Ціна 1 км²</th><th>Нафтогаз рф</th></tr>`;
+/* ================= Теплова карта втрат ================= */
+let worst = null, lMax = 0; const cells = {};
+for (const y of YEARS) Y[y].pm.forEach((v, m) => { if (v == null || !Y[y].pdays[m]) return; const r = v / Y[y].pdays[m]; cells[y + '-' + m] = r; lMax = Math.max(lMax, r); if (!worst || r > worst.r) worst = { y, m, r }; });
+$('#hB').textContent = persRank === 1 ? `${CUR}-й — найкривавіший для рф рік` : `${CUR}-й — ${persRank}-й за втратами рф рік`;
+$('#ahaB').innerHTML = `Найважче рф було у ${LOC[worst.m]} ${worst.y}-го${worst.y === CUR && HAS_P && worst.m === NF ? ' (місяць ще триває)' : ''}: <b>${sp(worst.r)} на добу</b>. У 2022-му в середньому було ${sp(Y[2022].pr)}.`;
+const heatCol = v => { const k = Math.min(1, v / lMax); return mix(C.orange, C.card2, .12 + .88 * k ** 1.3); };
+$('#heat-leg').innerHTML = `<span>менше</span><span style="display:inline-block;width:120px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--card2),var(--orange))"></span><span>${sp(lMax)} на добу</span>`;
+NZ.chart('#c-heat', el => {
+  const W = Math.max(el.parentElement.clientWidth, 300), nar = W < 480, lw = nar ? 30 : 44, rw = nar ? 34 : 64, cw = (W - lw - rw) / 12, chh = Math.max(24, Math.min(36, cw)), gap = 2;
+  const H = 20 + YEARS.length * (chh + gap);
+  let s = open(W, H, 'Втрати рф на добу по місяцях і роках');
+  MON.forEach((m, i) => s += T(lw + cw * i + cw / 2, 12, nar ? m[0] : m, { a: 'middle', fs: 12, fill: C.ink3 }));
+  s += T(W, 12, nar ? 'тис.' : 'за рік, тис.', { a: 'end', fs: 12, fill: C.ink3 });
+  YEARS.forEach((yr, r) => {
+    const y = 20 + r * (chh + gap), on = yr === CUR;
+    s += T(0, y + chh / 2 + 4, nar ? '’' + String(yr).slice(2) : String(yr), { fs: 13, fw: on ? 800 : 600, fill: on ? C.ink : C.ink2 });
+    for (let m = 0; m < 12; m++) {
+      const v = cells[yr + '-' + m], x = lw + cw * m, part = yr === CUR && HAS_P && m === NF;
+      if (v == null) { s += `<rect x="${f1(x + 1)}" y="${f1(y)}" width="${f1(cw - gap)}" height="${f1(chh)}" rx="4" fill="none" stroke="${C.stroke}"/>`; continue; }
+      const fill = heatCol(v), dark = v / lMax > .55;
+      s += `<rect class="fade" x="${f1(x + 1)}" y="${f1(y)}" width="${f1(cw - gap)}" height="${f1(chh)}" rx="4" fill="${fill}"${part ? ` stroke="${C.ink}" stroke-dasharray="3 2"` : ''}/>`;
+      if (cw >= 26) s += T(x + cw / 2, y + chh / 2 + 4, v >= 1000 ? nf(v / 1000, 1) : String(Math.round(v)), { a: 'middle', fs: nar ? 10 : 11, fw: 700, fill: dark ? C.on : C.ink2 });
+      s += hit(x, y, cw, chh, tipH(`${MONF[m]} ${yr}${part ? `, до ${ppVals.length}-го` : ''}`) + tipRow(fill, sp(v), 'на добу') + `<div class="h">${sp(Y[yr].pm[m])} за ${part ? ppVals.length + ' дн.' : 'місяць'}</div>`);
+    }
+    s += T(W, y + chh / 2 + 4, nf(Y[yr].pr / 1000, 1), { a: 'end', fs: 12, fw: on ? 800 : 600, fill: on ? C.orange : C.ink2 });
+  });
+  el.innerHTML = s + '</svg>';
+});
+$('#dyn-lead').innerHTML = `Окупована площа майже не росте: за ${CUR}-й — <b>+${sp(CY.t)} км²</b>. А втрати рф — <b style="color:var(--orange)">${persRank === 1 ? 'найвищі за війну' : `${persRank}-і за війну`}</b>.`;
+
+/* ================= Таблиця ================= */
+let tb = `<tr><th>Рік</th><th>Рф захопила</th><th>Звільнили</th><th>Втрати рф</th><th>За добу</th><th>Ціна 1 км²</th><th>Нафтогаз рф</th></tr>`;
 for (const y of [...YEARS].reverse()) {
-  const r = Y[y], lib = r.t <= 0;
-  const period = y === CUR ? `1 січ – ${lastDay} ${MSL(lastMonth)}` : y === 2022 ? 'з 24 лютого' : 'весь рік';
-  const tPeriod = r.tFrom > 0 && y !== CUR ? `з ${MSL(r.tFrom)}` : '';
-  tb += `<tr class="${y === CUR ? 'cur' : ''}">
-    <td><span class="dotc" style="background:${COLOR[y]}"></span>${y}<span class="d">${period}</span></td>
-    <td>${sp(r.g)} км²${tPeriod ? `<span class="d">${tPeriod}</span>` : ''}</td>
-    <td class="lib">${sp(r.lib)} км²<span class="d">${lib ? 'більше, ніж захопила рф' : `чиста зміна: +${sp(r.t)} км²`}</span></td>
-    <td>${sp(r.p)}</td>
-    <td>${sp(r.pr)}</td>
-    <td>${r.price != null ? sp(r.price) : '—'}</td>
-    <td>${r.oil != null ? dec(r.oil, 2) + ' трлн ₽' : '—'}${Y[y].oilPart ? `<span class="d">${D.oilGas.period}</span>` : ''}</td>
-  </tr>`;
+  const r = Y[y], lib = r.t <= 0, period = y === CUR ? `1 січ – ${lastDay} ${MON[lastMonth]}` : y === 2022 ? 'з 24 лютого' : 'весь рік';
+  const tPeriod = r.tFrom > 0 && y !== CUR ? `з ${MON[r.tFrom]}` : '';
+  tb += `<tr class="${y === CUR ? 'cur' : ''}"><td>${y}<span class="d">${period}</span></td><td>${sp(r.g)} км²${tPeriod ? `<span class="d">${tPeriod}</span>` : ''}</td>
+    <td><span class="lib">${sp(r.lib)} км²</span><span class="hint">${lib ? 'більше, ніж захопила рф' : `чиста зміна: +${sp(r.t)} км²`}</span></td>
+    <td>${sp(r.p)}</td><td>${sp(r.pr)}</td><td>${r.price != null ? sp(r.price) : '—'}</td><td>${r.oil != null ? nf(r.oil, 2) + ' трлн ₽' : '—'}${r.oilPart ? `<span class="d">${D.oilGas.period}</span>` : ''}</td></tr>`;
 }
-document.getElementById('tbl').innerHTML = tb;
+$('#table').innerHTML = tb;
 
-// ================= ВАЖЛИВО ЗНАТИ =================
-const note = (tag, ttl, text) => `<div class="panel"><div class="h-tag">⚠ ${tag}</div><h3>${ttl}</h3><p>${text}</p></div>`;
-document.getElementById('notes').innerHTML = [
-  note('2022 рік', 'Територія — лише з травня', `Архів DeepState починається у квітні 2022, тож перші тижні вторгнення не враховано, а «захоплене» 2022-го — приблизне.`),
-  note('Звільнення', '2022 і 2023 — у плюс для України', `Україна звільнила більше, ніж росія захопила, тому «темп наступу» для них не рахуємо. «Ціна км²» — від захопленого, звільнене не віднімаємо.`),
-  note('Дані', 'Неповний ' + CUR + ' рік', `Тому порівнюємо в середньому за добу. Втрати — оцінка Генштабу ЗСУ, методика однакова для всіх років.`),
+/* ================= Як читати ================= */
+const nt = (tag, ttl, text) => `<article class="card"><span class="tag">${tag}</span><h3>${ttl}</h3><p>${text}</p></article>`;
+$('#notes').innerHTML = [
+  nt('2022 рік', 'Територія — лише з травня', 'Архів DeepState починається у квітні 2022-го, тож перші тижні вторгнення не враховано, а «захоплене» 2022-го — приблизне.'),
+  nt('Звільнення', '2022 і 2023 — у плюс для України', 'Україна звільнила більше, ніж рф захопила, тому «темп наступу» для них не рахуємо. «Ціна км²» — від захопленого, звільнене не віднімаємо.'),
+  nt('Дані', `Неповний ${CUR}-й`, 'Тому порівнюємо в середньому за добу. Втрати — оцінка Генштабу ЗСУ, методика однакова для всіх років.'),
 ].join('');
 
-// ================= ДЖЕРЕЛА =================
-const og = D.oilGasYears?.sources || [];
-document.getElementById('sourcesBox').innerHTML = PB.more(`<ol>
-  <li><b>Втрати рф</b> — щоденні зведення <a href="https://www.facebook.com/GeneralStaff.ua" target="_blank" rel="noopener">Генштабу ЗСУ</a>, архів <a href="https://russianwarship.rip/" target="_blank" rel="noopener">russianwarship.rip</a>, з 24 лютого 2022 до ${dateUA(D.personnel.asOf)}.</li>
-  <li><b>Територія</b> — знімки карти <a href="https://deepstatemap.live/" target="_blank" rel="noopener">DeepState</a> на 1-ше число кожного місяця, з травня 2022. Рахуємо окуповане з 2022 року разом із Кримом і ОРДЛО; жартівливі позначки на карті (Курили тощо) не враховуємо. «Захопила» і «звільнила» рахуємо, накладаючи сусідні знімки карти один на одного.</li>
-  <li><b>Нафтогазові доходи рф</b> — Мінфін рф через ${og.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(', ')}; ${D.oilGas.year} — ${D.oilGas.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>`).join(', ')}. ${D.oilGasYears?.notes?.[2022] ? '2022: ' + D.oilGasYears.notes[2022] + '.' : ''}</li></ol>`, 'Показати джерела й методику (3)');
-document.getElementById('footer').textContent = `Перемогіум · ${CUR} проти всієї війни · дані оновлено ${dateUA(D.generatedAt)}`;
+/* ================= Джерела ================= */
+const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`, og = D.oilGasYears?.sources || [];
+$('#srcs').innerHTML = `
+  <li><b>Втрати рф</b> — щоденні зведення ${a('https://www.facebook.com/GeneralStaff.ua', 'Генштабу ЗСУ')}, архів ${a('https://russianwarship.rip/', 'russianwarship.rip')}, з 24 лютого 2022-го до ${NZ.dateUA(D.personnel.asOf)}.</li>
+  <li><b>Територія</b> — знімки карти ${a('https://deepstatemap.live/', 'DeepState')} на 1-ше число кожного місяця, з травня 2022-го. Рахуємо окуповане разом із Кримом і ОРДЛО; жартівливі позначки на карті (Курили тощо) не враховуємо. «Захопила» і «звільнили» рахуємо, накладаючи сусідні знімки один на одного.</li>
+  <li><b>Нафтогазові доходи рф</b> — Мінфін рф через ${og.map(s => a(s.url, s.title)).join(', ')}; ${D.oilGas.year} — ${D.oilGas.sources.map(s => a(s.url, s.title)).join(', ')}. ${D.oilGasYears?.notes?.[2022] ? '2022: ' + esc(D.oilGasYears.notes[2022]) + '.' : ''}</li>`;
+
+NZ.done({ asOf: NZ.dateUA(D.personnel.asOf) });
 })();
 </script>
-<script src="assets/nav.js"></script>
 </body>
 </html>
