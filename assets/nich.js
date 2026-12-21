@@ -80,7 +80,7 @@
 
   const head = $('header.top');
   if (head) head.innerHTML = `<div class="wrap">
-      <a class="logo" href="./" aria-label="Перемогіум — на головну">${LOGO}</a>
+      <div class="brand"><span data-cu-home></span><a class="logo" href="./" aria-label="Перемогіум — на головну">${LOGO}</a></div>
       <nav class="nav" aria-label="Розділи">${navHTML}</nav>
       <div class="tr">
         <div class="hlive" title="Свинособак з опівночі за Києвом — оцінка за темпом минулої доби" hidden><i class="pulse"></i><span>з опівночі</span><b data-tick>0</b><span>свинособак</span></div>
