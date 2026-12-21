@@ -6,7 +6,7 @@
    срекрутинг — лайм, НПЗ — жовтий, гроші рф — фіолетовий, тил — рожевий, звільнене — зелений. Текст — білий і сірі.
    Тема за замовчуванням — темна; світла вмикається кнопкою в шапці й запам'ятовується (localStorage «pm-theme»). */
 
-@font-face { font-family: "Fixel Display"; src: url("https://cdn.jsdelivr.net/gh/macpaw/fixel@main/fonts/webfonts/FixelDisplay-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Fixel Display"; src: url("fonts/FixelDisplay-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 
 :root {
   --bg: #0a0a0d; --card: #131419; --card2: #191a21; --stroke: #24262f; --stroke2: #383b4a;

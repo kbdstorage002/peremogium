@@ -20,7 +20,7 @@
 
 Дизайн «Нічна зміна» — спільний для всіх сторінок: `assets/nich.css` і `assets/nich.js` (шапка, меню, футер, тема, графіки, мітка свіжості ручних даних).
 Меню: «Фронт» — одна вкладка для `year.html`, `war.html` і `calendar.html`; перемикач між ними `assets/nich.js` додає під меню сам.
-Шрифт Onest лежить на нашому хостингу (`assets/fonts`, збирається `npm run fonts` з пакета `@fontsource/onest`), без Google Fonts.
+Шрифти лежать на нашому хостингу (`assets/fonts`): Onest збирається `npm run fonts` з пакета `@fontsource/onest`, Fixel Display ExtraBold (MacPaw, OFL) — файл з github.com/macpaw/fixel. Без Google Fonts і CDN.
 Головні цифри розділів (для головної, «Мене накрило» і сторіз) рахуються в одному місці — `assets/headlines.js`.
 
 ## Як оновлюються дані
