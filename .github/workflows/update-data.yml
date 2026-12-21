@@ -29,7 +29,7 @@ concurrency:
 # Сторінки сайту — один список для збирання, міток версії, прев'ю й sitemap.
 # Нова сторінка: додати сюди (і в NAV у assets/nich.js, якщо їй потрібна вкладка).
 env:
-  PAGES: index.html year.html war.html calendar.html npz.html recruit.html wallet.html tyl.html vpershe.html nakrylo.html share.html
+  PAGES: index.html year.html war.html calendar.html npz.html mist.html recruit.html wallet.html tyl.html vpershe.html nakrylo.html share.html
 
 jobs:
   update-and-deploy:
