@@ -22,7 +22,8 @@
   const logo = () => logoPath ??= new Path2D(document.querySelector('.logo svg path')?.getAttribute('d') || '');
 
   const ready = document.fonts
-    ? Promise.all(['800 100px "Fixel Display"', '400 40px Onest', '500 40px Onest', '600 40px Onest', '700 40px Onest'].map(f => document.fonts.load(f))).catch(() => {})
+    // з текстом-зразком: інакше браузер вантажить лише латинську частину шрифту, а кирилиця малюється запасним
+    ? Promise.all(['800 100px "Fixel Display"', '400 40px Onest', '500 40px Onest', '600 40px Onest', '700 40px Onest'].map(f => document.fonts.load(f, 'Аа Її Єє Ґґ 0123456789 ₽ €'))).catch(() => {})
     : Promise.resolve();
 
   /* нерозривні пробіли, щоб «у 4,6 раза» чи «8,43 трлн» не розривало між рядками */
