@@ -1,14 +1,20 @@
 name: Оновлення даних і публікація
 
 on:
+  # Головний ранковий запуск — ззовні: cron-job.org о 7:00 і 7:40 за Києвом викликає
+  # workflow_dispatch з auto=true (див. НОТАТКИ.md, «Оновлення о 8:00»). Розклад GitHub ненадійний:
+  # у грудні 2026 з чотирьох ранкових слотів він запускав один, о 12–14-й за Києвом.
+  # Тож schedule лишається запасним. Генштаб публікує зведення о ~6:30 за Києвом.
+  # Комітимо й заливаємо лише тоді, коли цифри справді змінилися (scripts/data-changed.mjs),
+  # тож зайві запуски нічого не ламають і не смітять у git.
   schedule:
-    # Кілька спроб щоранку: GitHub запускає розклад із запізненням (на «круглій» годині — до 2–4 год),
-    # а зведення Генштабу виходить близько 7–8 ранку. Хвилина 7, а не 0 — там черга коротша.
-    # UTC 04:07–07:07 = 06:07–09:07 за Києвом узимку, 07:07–10:07 улітку.
-    # Комітимо й заливаємо лише тоді, коли цифри справді змінилися (scripts/data-changed.mjs),
-    # тож зайві запуски нічого не ламають і не смітять у git.
-    - cron: '7 4,5,6,7 * * *'
-  workflow_dispatch: {}     # ручний запуск з вкладки Actions
+    - cron: '7 4,5,6,7 * * *'   # UTC = 06:07–09:07 за Києвом узимку
+  workflow_dispatch:        # ручний запуск з вкладки Actions — або ранковий ззовні з auto=true
+    inputs:
+      auto:
+        description: 'Як за розкладом: чекати зведення, заливати лише нові цифри'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:                  # зміни дизайну чи даних одразу йдуть на сайт
@@ -29,12 +35,13 @@ concurrency:
 # Сторінки сайту — один список для збирання, міток версії, прев'ю й sitemap.
 # Нова сторінка: додати сюди (і в NAV у assets/nich.js, якщо їй потрібна вкладка).
 env:
+  AUTO: ${{ github.event_name == 'schedule' || inputs.auto == true }}   # ранковий запуск (розклад або cron-job.org)
   PAGES: index.html year.html war.html calendar.html npz.html mist.html recruit.html wallet.html tyl.html vpershe.html nakrylo.html share.html
 
 jobs:
   update-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30     # з запасом на повтори заливки, якщо хостинг не відповідає
+    timeout-minutes: 60     # до 45 хв очікування зведення + повтори заливки, якщо хостинг не відповідає
     steps:
       - uses: actions/checkout@v5   # v5 працює на Node 24 (Node 20 у GitHub застарів)
 
@@ -46,6 +53,9 @@ jobs:
           cache: npm
       - if: github.event_name != 'push'
         run: npm ci
+      - name: Дочекатися сьогоднішнього зведення Генштабу
+        if: env.AUTO == 'true'
+        run: node scripts/wait-genstaff.mjs 45
       - if: github.event_name != 'push'
         run: npm run update
       - name: Оновити удари по НПЗ (Вікіпедія)
@@ -80,7 +90,7 @@ jobs:
       # Ручні дані (нафтогаз, «Гаманець», «Тил», «срекрутинг») ніхто не оновить сам.
       # Якщо строк минув — відкриваємо issue (GitHub надішле лист), коли оновили — закриваємо.
       - name: Нагадати про застарілі ручні дані
-        if: github.event_name == 'schedule'
+        if: env.AUTO == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -101,7 +111,7 @@ jobs:
       # Тому за розкладом порівнюємо дані на сайті з репозиторієм і заливаємо, якщо сайт відстає.
       - name: Чи сайт відстає від репозиторію
         id: stale
-        if: github.event_name == 'schedule' && steps.commit.outputs.changed != 'true'
+        if: env.AUTO == 'true' && steps.commit.outputs.changed != 'true'
         run: |
           if curl -sf --max-time 30 "https://calmnessuniverse.art/peremogium/data/data.js?nocache=$(date +%s)" | cmp -s - data/data.js; then
             echo "stale=false" >> "$GITHUB_OUTPUT"
@@ -111,9 +121,9 @@ jobs:
           fi
 
       # ---------- 2. Публікація на хостинг ----------
-      # За розкладом заливаємо нові цифри або тоді, коли сайт відстає; правки дизайну (push) і ручний запуск — завжди
+      # Ранковий запуск заливає нові цифри або тоді, коли сайт відстає; правки дизайну (push) і ручний запуск — завжди
       - name: Зібрати файли сайту
-        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
+        if: env.AUTO != 'true' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
         run: |
           mkdir -p dist/data
           cp data/*.js data/data.json dist/data/
@@ -128,14 +138,14 @@ jobs:
       # Прев'ю посилань: картинка з сьогоднішньою цифрою для кожної сторінки (og.html + безголовий Chrome).
       # Спершу кладемо запасну assets/og.png — якщо Chrome не впорається, прев'ю однаково буде.
       - name: Намалювати прев'ю посилань
-        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
+        if: env.AUTO != 'true' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
         run: |
           mkdir -p dist/assets/og
           for page in $PAGES; do cp assets/og.png "dist/assets/og/${page%.html}.png"; done
           node scripts/build-og.mjs dist/assets/og || echo "::warning::Частину прев'ю не намальовано — лишилася запасна картинка"
 
       - name: Sitemap і текст дня
-        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
+        if: env.AUTO != 'true' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
         run: |
           BASE=https://calmnessuniverse.art/peremogium/
           TODAY=$(date -u +%Y-%m-%d)
@@ -152,7 +162,7 @@ jobs:
           find dist -type f | sort
 
       - name: Залити на хостинг
-        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
+        if: env.AUTO != 'true' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
         env:
           PROTO: ${{ secrets.DEPLOY_PROTOCOL }}   # ftp, ftps або sftp
           HOST: ${{ secrets.DEPLOY_HOST }}

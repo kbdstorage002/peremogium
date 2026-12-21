@@ -2,7 +2,8 @@
 // Оновлює data/data.json і data/data.js для сторінки.
 //
 // Джерела:
-//   • Втрати рф — щоденні зведення Генштабу ЗСУ через архів russianwarship.rip
+//   • Втрати рф — щоденні зведення Генштабу ЗСУ через архів russianwarship.rip;
+//     якщо архів ще не підхопив сьогоднішнє зведення — з Telegram-каналу Генштабу
 //   • Територія — знімки карти DeepState (deepstatemap.live): площа окупованого
 //     на 1-ше число кожного місяця; приріст за місяць = різниця двох знімків
 //   • Нафтогазові доходи рф — вручну, data/manual.json
@@ -13,6 +14,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as turf from '@turf/turf';
+import { fetchChannel, checkAgainst, kyivToday } from './lib/genstaff-telegram.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
@@ -265,6 +267,27 @@ async function fetchDeepState(today) {
     latest: { area: latestArea, at: latest.createdAt }, boundaries: areas };
 }
 
+// Сьогоднішнє зведення з Telegram, якщо архів його ще не має (див. scripts/lib/genstaff-telegram.mjs).
+// Додає запис у recs лише тоді, коли кожна цифра = вчорашня + приріст у дужках. Повертає дату або null.
+async function todayFromTelegram(recs) {
+  const today = kyivToday();
+  if (recs[today]) return null;
+  let s;
+  try {
+    s = (await fetchChannel(UA)).find(x => x.date === today);
+  } catch (e) {
+    log(`Telegram Генштабу недоступний: ${e.message}`);
+    return null;
+  }
+  if (!s) { log(`Зведення за ${today} ще немає ні в архіві, ні в Telegram`); return null; }
+  const prevDate = Object.keys(recs).filter(d => d < today).sort().at(-1);
+  const problem = checkAgainst(s, recs[prevDate], prevDate);
+  if (problem) { log(`Зведення за ${today} з Telegram не беру: ${problem}`); return null; }
+  recs[today] = s.stats;
+  log(`Зведення за ${today} — з Telegram Генштабу (в архіві ще немає)`);
+  return today;
+}
+
 // ---------- main ----------
 async function main() {
   const today = new Date();
@@ -272,6 +295,7 @@ async function main() {
 
   log('Генштаб ЗСУ…');
   const gsRecs = await fetchGenStaff(`${YEARS[0] - 1}-12-31`, ymd(today));
+  const fromTelegram = await todayFromTelegram(gsRecs);
   const personnel = genStaffMonthly(gsRecs, 'personnel_units', today);
   log(`Генштаб: дані до ${personnel.lastDate}`);
 
@@ -282,7 +306,9 @@ async function main() {
     generatedAt: today.toISOString(),
     years: YEARS,
     personnel: {
-      source: 'Генштаб ЗСУ (через russianwarship.rip)',
+      source: fromTelegram
+        ? `Генштаб ЗСУ (через russianwarship.rip; зведення за ${fromTelegram} — з Telegram-каналу Генштабу)`
+        : 'Генштаб ЗСУ (через russianwarship.rip)',
       unit: 'осіб',
       monthly: personnel.monthly,
       partial: personnel.partial,
