@@ -12,18 +12,16 @@
 <meta property="og:url" content="https://calmnessuniverse.art/peremogium/recruit.html">
 <meta property="og:title" content="срекрутинг · Перемогіум">
 <meta property="og:description" content="Скільки росія платить за кожного, хто їде «на СВО»: бонуси, вербувальники, «гробові». Людей дедалі менше, мільйонів дедалі більше. Ринкова економіка.">
-<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og.png">
+<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og/recruit.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Перемогіум — велика картина війни в цифрах">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pm-theme')==='light'?'light':'dark'}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/macpaw/fixel@main/fonts/webfonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/onest.css">
 <script src="data/data.js"></script>
 <script src="data/recruit.js"></script>
 <script src="assets/years.js"></script>
@@ -252,7 +250,7 @@ $('#moreD').innerHTML = `<p>Бонуси всього — наш розраху�
 NZ.chart('#c-chg', el => {
   const W = el.clientWidth, lw = Math.min(180, W * .4), bh = 24, gap = 16, H = CH.length * (bh + gap) - gap + 8, mn = Math.min(-25, ...CH.map(c => c.v)), mx = Math.max(...CH.map(c => c.v)) * 1.25;
   const pw = W - lw, x = v => lw + (v - mn) / (mx - mn) * pw, x0 = x(0);
-  let s = open(W, H, 'Зміна за рік, %') + LN(x0, 0, x0, H, C.axis);
+  let s = open(W, H, 'Зміна за рік: ' + CH.map(c => `${c.k} ${c.v >= 0 ? '+' : '−'}${dec(Math.abs(c.v), 0)}%`).join('; ')) + LN(x0, 0, x0, H, C.axis);
   CH.forEach((c, i) => {
     const y = 4 + i * (bh + gap), a = Math.min(x0, x(c.v)), w = Math.abs(x(c.v) - x0), up = c.v >= 0;
     s += T(0, y + bh / 2 + 4, c.k, { fs: 13, fw: 600, fill: C.ink });
@@ -270,7 +268,7 @@ $('#ahaE').innerHTML = `Торік набір не закрив <b>${th(gap(PREV
 $('#moreE').innerHTML = `<p>Генштаб рахує вбитих і поранених разом, а частина поранених повертається в стрій. Тому це не «мінус ${th(gap(CUR))} солдатів», а тренд.</p>`;
 NZ.chart('#c-bal', el => {
   const W = el.clientWidth, lw = 48, pw = W - lw - 92, bh = 40, gp = 52, top = 26, max = ticks(Math.max(Ls[PREV], Ls[CUR]) * 1.02, 4).max, H = top + 2 * bh + gp + 8;
-  let s = open(W, H, `Набір проти втрат, ${PER}`) + `<defs><pattern id="hatchL" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${mix(C.orange, C.card, .1)}"/><rect width="2" height="6" fill="${mix(C.orange, C.card, .7)}"/></pattern></defs>`;
+  let s = open(W, H, `Набір проти втрат за ${PER}: ${PREV} — набрано ${th(rec[PREV])}, втрачено ${th(Ls[PREV])}; ${CUR} — набрано ${th(rec[CUR])}, втрачено ${th(Ls[CUR])}`) + `<defs><pattern id="hatchL" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${mix(C.orange, C.card, .1)}"/><rect width="2" height="6" fill="${mix(C.orange, C.card, .7)}"/></pattern></defs>`;
   [PREV, CUR].forEach((yr, k) => {
     const y = top + k * (bh + gp), wl = Ls[yr] / max * pw, wr = rec[yr] / max * pw;
     s += T(0, y + bh / 2 + 5, String(yr), { fs: 14, fw: 700, fill: k ? C.ink : C.ink2 });
@@ -356,7 +354,7 @@ $('#srcs').innerHTML = R.sources.map(s => `<li><a href="${s.url}" target="_blank
   `<li>Втрати рф — щоденні зведення Генштабу ЗСУ (архів russianwarship.rip); окупована площа — знімки карти DeepState на 1-ше число місяця.</li>
    <li>Позначка ${tag('derived')} — наша арифметика з цифр джерел: набір × середній бонус, рекрути на км², «гробові» × оцінка загиблих. Точність — порядок величини.</li>`;
 
-NZ.done({ asOf: NZ.dateUA(R.asOf) });
+NZ.done({ asOf: NZ.dateUA(R.asOf), asOfISO: R.asOf, refresh: R.refresh });
 })();
 </script>
 </body>

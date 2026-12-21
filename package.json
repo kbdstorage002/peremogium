@@ -4,11 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test tests/*.test.mjs",
     "update": "node scripts/update-data.mjs",
     "update:npz": "node scripts/update-npz.mjs",
     "update:nbu": "node scripts/update-nbu.mjs",
-    "logo": "node scripts/build-logo.mjs"
+    "logo": "node scripts/build-logo.mjs",
+    "fonts": "node scripts/build-fonts.mjs",
+    "og": "node scripts/build-og.mjs",
+    "daily-text": "node scripts/daily-text.mjs",
+    "check:manual": "node scripts/check-manual.mjs"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +23,7 @@
     "@turf/turf": "^7.4.0"
   },
   "devDependencies": {
+    "@fontsource/onest": "^5.3.2",
     "@fontsource/unbounded": "^5.3.0",
     "opentype.js": "^1.3.4"
   }

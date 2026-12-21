@@ -12,35 +12,24 @@ on:
   push:
     branches: [main]
     paths:                  # зміни дизайну чи даних одразу йдуть на сайт
-      - 'index.html'
-      - 'year.html'
-      - 'calendar.html'
-      - 'war.html'
-      - 'npz.html'
-      - 'recruit.html'
-      - 'tyl.html'
-      - 'wallet.html'
-      - 'nakrylo.html'
-      - 'share.html'
-      - 'vpershe.html'
-      - 'data/data.js'
-      - 'data/data.json'
-      - 'data/npz.js'
-      - 'data/recruit.js'
-      - 'data/tyl.js'
-      - 'data/wallet.js'
-      - 'data/nbu.js'
-      - 'data/vpershe.js'
-      - 'data/borders.js'
+      - '*.html'
+      - 'data/*.js'
+      - 'data/*.json'
       - 'assets/**'
       - '.github/workflows/update-data.yml'
 
 permissions:
   contents: write
+  issues: write       # нагадування про застарілі ручні дані (scripts/check-manual.mjs)
 
 concurrency:
   group: update-and-deploy
   cancel-in-progress: false
+
+# Сторінки сайту — один список для збирання, міток версії, прев'ю й sitemap.
+# Нова сторінка: додати сюди (і в NAV у assets/nich.js, якщо їй потрібна вкладка).
+env:
+  PAGES: index.html year.html war.html calendar.html npz.html recruit.html wallet.html tyl.html vpershe.html nakrylo.html share.html
 
 jobs:
   update-and-deploy:
@@ -67,6 +56,10 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true   # якщо НБУ недоступний — лишаються вчорашні цифри
         run: npm run update:nbu
+      # Тести головних цифр і файлів даних (tests/): якщо щось не так — нічого не комітимо й не заливаємо
+      - name: Перевірити цифри (npm test)
+        run: node --test tests/*.test.mjs
+
       - name: Закомітити оновлені дані
         id: commit
         if: github.event_name != 'push'
@@ -83,6 +76,25 @@ jobs:
           # якщо тим часом у main з'явився інший коміт (правка дизайну) — стаємо поверх нього
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
           echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Ручні дані (нафтогаз, «Гаманець», «Тил», «срекрутинг») ніхто не оновить сам.
+      # Якщо строк минув — відкриваємо issue (GitHub надішле лист), коли оновили — закриваємо.
+      - name: Нагадати про застарілі ручні дані
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Ручні дані застаріли"
+          OPEN=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if node scripts/check-manual.mjs; then
+            [ -n "$OPEN" ] && gh issue close "$OPEN" --comment "Усі ручні дані знову свіжі."
+            exit 0
+          fi
+          node scripts/check-manual.mjs --markdown > /tmp/manual.md || true
+          echo "::warning::Ручні дані застаріли — див. issue «$TITLE»"
+          if [ -n "$OPEN" ]; then gh issue edit "$OPEN" --body-file /tmp/manual.md
+          else gh issue create --title "$TITLE" --body-file /tmp/manual.md; fi
 
       # Якщо вчорашня чи ранкова заливка впала (хостинг не відповідав), дані вже в git,
       # і наступна спроба бачила «нічого не змінилося» — сайт лишався б зі старими цифрами.
@@ -104,15 +116,40 @@ jobs:
         if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
         run: |
           mkdir -p dist/data
-          cp data/data.js data/data.json data/npz.js data/recruit.js data/tyl.js data/wallet.js data/nbu.js data/vpershe.js data/borders.js dist/data/
+          cp data/*.js data/data.json dist/data/
           cp -r assets dist/
           cp .htaccess dist/   # HTML без кешу браузера — щоб після публікації одразу було видно нове
-          # Мітка версії, щоб браузери не показували вчорашні цифри з кешу
-          for page in index.html year.html calendar.html war.html npz.html recruit.html tyl.html wallet.html nakrylo.html share.html vpershe.html; do
-            V=$(date -u +%Y%m%d%H%M)
-            sed -E "s#(data/data\.js|data/npz\.js|data/recruit\.js|data/tyl\.js|data/wallet\.js|data/nbu\.js|data/vpershe\.js|data/borders\.js|assets/nav\.css|assets/nav\.js|assets/years\.js|assets/section\.css|assets/blocks\.css|assets/blocks\.js|assets/headlines\.js|assets/storycard\.js|assets/gazeta\.css|assets/nich\.css|assets/nich\.js)\"#\1?v=$V\"#g" "$page" > "dist/$page"
+          # Мітка версії для всіх локальних скриптів, стилів і картинок, щоб браузери не показували вчорашнє з кешу
+          V=$(date -u +%Y%m%d%H%M)
+          for page in $PAGES; do
+            sed -E "s#((data|assets)/[A-Za-z0-9_./-]+\.(js|css|png))\"#\1?v=$V\"#g" "$page" > "dist/$page"
           done
-          find dist -type f
+
+      # Прев'ю посилань: картинка з сьогоднішньою цифрою для кожної сторінки (og.html + безголовий Chrome).
+      # Спершу кладемо запасну assets/og.png — якщо Chrome не впорається, прев'ю однаково буде.
+      - name: Намалювати прев'ю посилань
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
+        run: |
+          mkdir -p dist/assets/og
+          for page in $PAGES; do cp assets/og.png "dist/assets/og/${page%.html}.png"; done
+          node scripts/build-og.mjs dist/assets/og || echo "::warning::Частину прев'ю не намальовано — лишилася запасна картинка"
+
+      - name: Sitemap і текст дня
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'
+        run: |
+          BASE=https://calmnessuniverse.art/peremogium/
+          TODAY=$(date -u +%Y-%m-%d)
+          {
+            echo '<?xml version="1.0" encoding="UTF-8"?>'
+            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            for page in $PAGES; do
+              loc="$BASE$page"; [ "$page" = index.html ] && loc="$BASE"
+              echo "  <url><loc>$loc</loc><lastmod>$TODAY</lastmod></url>"
+            done
+            echo '</urlset>'
+          } > dist/sitemap.xml
+          node scripts/daily-text.mjs dist/daily.txt   # готовий текст для соцмереж: …/peremogium/daily.txt
+          find dist -type f | sort
 
       - name: Залити на хостинг
         if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true' || steps.stale.outputs.stale == 'true'

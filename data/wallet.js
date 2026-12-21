@@ -7,7 +7,8 @@
 //   • deficit — попередня оцінка виконання бюджету за місяці з початку року (Мінфін рф, ~10 числа);
 //   • inflation — Росстат за місяць (~середина наступного місяця), keyRate — після засідання ЦБ.
 window.WALLET_DATA = {
-  asOf: '2026-12-07',
+  asOf: '2026-12-18',
+  refresh: { every: 'раз на місяць', maxDays: 40 },   // мітка свіжості на сторінці й нагадування в Actions
   cur: 2026,
   prev: 2025,
 
@@ -21,49 +22,51 @@ window.WALLET_DATA = {
       { d: '2026-01-01', v: 4.085, label: 'січ 2026' },
       { d: '2026-10-01', v: 3.8, label: 'жов 2026' },
       { d: '2026-11-01', v: 3.578, label: 'лис 2026' },
+      { d: '2026-12-01', v: 3.484, label: 'гру 2026' },
     ],
-    liquidPctGdp: 1.5,          // на 1 листопада 2026
-    total: 13.055,              // увесь ФНБ на 1 листопада 2026, трлн ₽
-    totalPctGdp: 5.6,
-    asOf: '1 листопада 2026',
+    liquidPctGdp: 1.5,          // на 1 грудня 2026
+    total: 12.889,              // увесь ФНБ на 1 грудня 2026, трлн ₽
+    totalPctGdp: 5.5,
+    asOf: '1 грудня 2026',
   },
 
   // Дефіцит федерального бюджету, трлн ₽
   deficit: {
-    period: 'січ–жов',
-    ytd: { 2025: 4.19, 2026: 5.234 },
-    ytdPctGdp: { 2025: 1.9, 2026: 2.3 },
+    period: 'січ–лис',
+    ytd: { 2025: 4.276, 2026: 4.721 },
+    ytdPctGdp: { 2025: 2.0, 2026: 2.0 },
     year2025: { v: 5.645, pctGdp: 2.6, planOriginal: 1.173, planOriginalPctGdp: 0.5 },
-    expected2026PctGdp: 3.2,     // очікування Мінфіну рф на весь 2026 рік
-    revenueYtdChangePct: 10.8, spendingYtdChangePct: 13.4,
-    oilGasYtdChangePct: -14.1, nonOilYtdChangePct: 19.1,
+    expected2026PctGdp: 3.2,     // оцінка в проєкті бюджету 2027–2029 (вересень)
+    expected2026Text: 'менше ніж 3% ВВП',   // оновлена оцінка Мінфіну рф, 11.12.2026
+    revenueYtdChangePct: 12.3, spendingYtdChangePct: 12.9,
+    oilGasYtdChangePct: -10.2, nonOilYtdChangePct: 19.6,
   },
 
   // Ключова ставка ЦБ рф, % річних
   keyRate: {
-    now: 14, lastDecision: '23 жовтня 2026 — без змін, удруге поспіль', next: '18 грудня 2026',
+    now: 14, lastDecision: '18 грудня 2026 — без змін, утретє поспіль; ЦБ допустив підвищення', next: '12 лютого 2027',
     peak: 21, peakWhen: 'жовтень 2024 — червень 2025',
     forecast2027: '12,5–13,5',
   },
 
   // Інфляція в рф, % до того самого місяця торік (Росстат); ціль ЦБ — 4%
   inflation: {
-    last: { m: 'жовтень 2026', v: 6.87 }, prevMonth: { m: 'вересень 2026', v: 6.35 },
-    estimate: { m: 'на 30 листопада', v: 7.26, who: 'Мінекономрозвитку рф' },
+    last: { m: 'листопад 2026', v: 7.29 }, prevMonth: { m: 'жовтень 2026', v: 6.87 },
+    estimate: { m: 'на 14 грудня', v: 7.74, who: 'Мінекономрозвитку рф' },
     target: 4,
   },
 
   sources: [
-    { title: 'Interfax: ФНБ у жовтні 2026 — 13,055 трлн ₽, ліквідна частина 1,5% ВВП', url: 'https://www.interfax.ru/business/1127888' },
-    { title: 'The Moscow Times: ліквідні резерви рф у жовтні скоротилися до 1,5% ВВП', url: 'https://ru.themoscowtimes.com/2026/11/09/likvidnye-rezervy-rf-sokratilis-v-oktyabre-do-15-vvp-a210829' },
+    { title: 'Interfax: ФНБ на 1 грудня 2026 — 12,89 трлн ₽, ліквідна частина 3,484 трлн', url: 'https://www.interfax.ru/business/1134036' },
+    { title: 'The Moscow Times: ліквідні резерви рф трохи скоротилися в листопаді', url: 'https://ru.themoscowtimes.com/2026/12/08/likvidnye-rezervy-rf-nemnogo-sokratilis-v-noyabre-a813832' },
     { title: 'Interfax: ліквідні активи ФНБ на початок 2026 — 4,085 трлн ₽', url: 'https://www.interfax.ru/business/1068516' },
     { title: 'The Moscow Times: ліквідна частина ФНБ у 2024-му скоротилася на третину (2022 — 8,43 трлн)', url: 'https://ru.themoscowtimes.com/2025/01/16/likvidnaya-chast-fnb-rf-sokratilas-v-24g-esche-na-tret-a152482' },
-    { title: 'Ведомости: дефіцит бюджету за 10 місяців 2026 — 5,2 трлн ₽', url: 'https://www.vedomosti.ru/economics/news/2026/11/10/1244181-defitsit-byudzheta' },
-    { title: 'ПРАЙМ: дефіцит за січень–жовтень 2026 — 2,3% ВВП', url: 'https://1prime.ru/20261110/minfin-875083477.html' },
-    { title: 'The Moscow Times: дефіцит за січень–жовтень 2025 — 4,2 трлн ₽, 1,9% ВВП', url: 'https://ru.themoscowtimes.com/2025/11/11/defitsit-byudzheta-rf-za-yanvar-oktyabr-sostavil-42-trln-rubley-ili-19-vvp-minfin-a179714' },
+    { title: 'ПРАЙМ: дефіцит за січень–листопад 2026 — 4,721 трлн ₽', url: 'https://1prime.ru/20261211/defitsit-875952554.html' },
+    { title: 'Мінфін рф: попередня оцінка виконання бюджету за січень–листопад 2026', url: 'https://minfin.gov.ru/ru/press-center/?id_4=40820-predvaritelnaya_otsenka_ispolneniya_federalnogo_byudzheta_za_yanvar-noyabr_2026_goda' },
+    { title: 'Interfax: дефіцит за січень–листопад 2025 — 4,276 трлн ₽, 2% ВВП', url: 'https://www.interfax.ru/business/1062212' },
     { title: 'The Moscow Times: 2025 рік — рекордний дефіцит 5,65 трлн ₽', url: 'https://ru.themoscowtimes.com/2026/01/19/byudzhet-rf-zavershil-2025g-s-rekordnym-defitsitom-565-trln-r-a184859' },
-    { title: 'Фонтанка: очікуваний дефіцит 2026 року — оцінка Мінфіну', url: 'https://www.fontanka.ru/2026/11/10/76756944/' },
-    { title: 'РБК: ЦБ удруге поспіль зберіг ставку 14%', url: 'https://www.rbc.ru/finances/23/10/2026/6ad9c2b70c9f3ab561c8f2ad' },
-    { title: 'Эксперт: річна інфляція в рф у жовтні 2026 — 6,87%', url: 'https://expert.ru/news/godovaya-inflyatsiya-v-rossii-v-oktyabre-sostavila-687' },
+    { title: 'RB.ru: ЦБ утретє поспіль зберіг ставку 14% і допустив підвищення', url: 'https://rb.ru/news/bank-rossii-tretij-raz-podryad-sohranil-klyuchevuyu-stavku-na-urovne-14-regulyator-dopustil-eyo-dalnejshee-povyshenie/' },
+    { title: 'Банк Росії: календар рішень щодо ключової ставки', url: 'https://www.cbr.ru/DKP/cal_mp/' },
+    { title: 'Interfax: інфляція в рф у листопаді 2026 — 7,29% річних', url: 'https://www.interfax.ru/business/1136080' },
   ],
 };

@@ -12,18 +12,16 @@
 <meta property="og:url" content="https://calmnessuniverse.art/peremogium/tyl.html">
 <meta property="og:title" content="Тил · Перемогіум">
 <meta property="og:description" content="Наш бік у цифрах: антикорупційний суд, гривня, резерви, порти й допомога партнерів.">
-<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og.png">
+<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og/tyl.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Перемогіум — велика картина війни в цифрах">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pm-theme')==='light'?'light':'dark'}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/macpaw/fixel@main/fonts/webfonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/onest.css">
 <script src="data/data.js"></script>
 <script src="data/tyl.js"></script>
 <script src="data/nbu.js"></script>
@@ -191,7 +189,7 @@ const VB = [...vy.map(y => [String(y), H.verdicts[y].total]), [`I пів. ${PREV
 NZ.chart('#c-verd', el => {
   const W = el.clientWidth, Hh = 230, top = 32, B = 28, ph = Hh - top - B, gg = 32, n = VB.length, band = (W - gg) / n, bw = Math.min(56, band * .56), max = ticks(Math.max(...VB.map(v => v[1])) * 1.1, 4).max, y = v => top + ph - v / max * ph;
   const cx = i => band * i + band / 2 + (i >= ny ? gg : 0), nar = W < 420;
-  let s = open(W, Hh, 'Вироки ВАКС за роками й півріччями') + LN(0, y(0), W, y(0), C.axis) + '<g class="gb">';
+  let s = open(W, Hh, 'Вироки ВАКС: ' + VB.map(([l, v]) => `${l} — ${v}`).join('; ')) + LN(0, y(0), W, y(0), C.axis) + '<g class="gb">';
   VB.forEach(([l, v], i) => s += `<path d="${vbar(cx(i) - bw / 2, y(0), y(v), bw, 4)}" fill="${i === ny - 1 || i === n - 1 ? C.pink : C.prev}"/>`);
   s += '</g>';
   VB.forEach(([l, v], i) => s += T(cx(i), y(v) - 8, String(v), { a: 'middle', fs: 13, fw: 700, fill: C.ink, cls: 'fade' }) + T(cx(i), Hh - 8, nar ? l.replace('I пів. 20', '’') : l, { a: 'middle', fs: 12 }) + hit(cx(i) - band / 2, top, band, ph + B, tipH(l) + tipRow(C.pink, v + ' ' + plural(v, ['вирок', 'вироки', 'вироків']), 'ВАКС')));
@@ -227,7 +225,7 @@ if (N) {
   NZ.chart('#c-res', el => {
     const W = el.clientWidth, Hh = 240, Lp = 32, Rr = 16, top = 40, B = 28, ph = Hh - top - B, pw = W - Lp - Rr, n = RES.length, x = i => Lp + i / (n - 1) * pw, tk = ticks(Math.max(...RES.map(r => r[1])) * 1.02, 3), y = v => top + ph - v / tk.max * ph;
     const pts = RES.map((r, i) => [x(i), y(r[1])]);
-    let s = open(W, Hh, 'Міжнародні резерви НБУ, млрд доларів');
+    let s = open(W, Hh, `Міжнародні резерви НБУ, млрд доларів: ${dUA(RES[0][0])} — ${dec(RES[0][1])}; мінімум ${dUA(RES[minI][0])} — ${dec(RES[minI][1])}; ${dUA(resLast[0])} — ${dec(resLast[1])}`);
     tk.list.forEach(v => s += LN(Lp, y(v), W - Rr, y(v), v ? C.grid : C.axis) + T(Lp - 8, y(v) + 4, String(v), { a: 'end', fs: 12, fill: C.ink3 }));
     RES.forEach((r, i) => { if (r[0].endsWith('-01-01')) s += LN(x(i), y(0), x(i), y(0) + 4, C.axis) + T(x(i), Hh - 8, r[0].slice(0, 4), { a: 'middle', fs: 12 }); });
     s += `<path class="fade" d="M${f1(pts[0][0])},${f1(y(0))}L${pts.map(p => f1(p[0]) + ',' + f1(p[1])).join('L')}L${f1(pts.at(-1)[0])},${f1(y(0))}Z" fill="${C.pink}" opacity=".12"/>` + poly(pts, C.pink, { w: 2.5 });
@@ -247,7 +245,7 @@ if (N) {
   NZ.chart('#c-usd', el => {
     const W = el.clientWidth, Hh = 150, Lp = 28, top = 16, B = 26, ph = Hh - top - B, pw = W - Lp - 8, vals = um.map(k => U.monthly[k]), n = vals.length;
     const lo = Math.floor(Math.min(...vals) / 5) * 5, hi = Math.ceil(Math.max(...vals) / 5) * 5, x = i => Lp + i / (n - 1) * pw, y = v => top + ph - (v - lo) / (hi - lo) * ph;
-    let s = open(W, Hh, 'Курс гривні до долара, щомісяця');
+    let s = open(W, Hh, `Курс гривні до долара, щомісяця: ${um[0]} — ${dec(vals[0], 2)}; ${um.at(-1)} — ${dec(vals.at(-1), 2)}`);
     for (let v = lo; v <= hi; v += 5) s += LN(Lp, y(v), W - 8, y(v), v === lo ? C.axis : C.grid) + T(Lp - 6, y(v) + 4, String(v), { a: 'end', fs: 12, fill: C.ink3 });
     um.forEach((k, i) => { if (k.endsWith('-01') && (W > 360 || +k.slice(0, 4) % 2 === 0)) s += T(x(i), Hh - 6, k.slice(0, 4), { a: i ? 'middle' : 'start', fs: 12 }); });
     s += poly(vals.map((v, i) => [x(i), y(v)]), C.pink, { w: 2 }) + `<circle cx="${f1(x(n - 1))}" cy="${f1(y(vals.at(-1)))}" r="4" fill="${C.pink}"/>`;
@@ -315,7 +313,7 @@ $('#notes').innerHTML = NOTES.map(n => `<article class="card"><span class="tag">
 $('#srcs').innerHTML = TY.sources.map(s => `<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('') +
   `<li>Курс, інфляція й резерви — відкриті дані НБУ (<a href="https://bank.gov.ua/ua/open-data/api-dev" target="_blank" rel="noopener">API НБУ</a>), оновлюються на сайті щодня автоматично.</li>`;
 
-NZ.done({ asOf: dUA(TY.asOf) + (N ? ` · НБУ на ${dUA(N.generatedAt)}` : '') });
+NZ.done({ asOf: dUA(TY.asOf) + (N ? ` · НБУ на ${dUA(N.generatedAt)}` : ''), asOfISO: TY.asOf, refresh: TY.refresh && { ...TY.refresh, every: TY.refresh.every + ' (курс і резерви НБУ — щодня)' } });
 })();
 </script>
 </body>

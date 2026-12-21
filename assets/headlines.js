@@ -148,12 +148,12 @@
       text: `Стільки лишилося в ліквідній частині ФНБ на ${WL.fnb.asOf} — на ${Math.round((1 - last.v / first.v) * 100)}% менше, ніж на початку 2022-го (${dec(first.v, 2)} трлн). Це ${dec(WL.fnb.liquidPctGdp)}% ВВП рф.`,
       src: 'Мінфін рф',
     });
-    const df = WL.deficit;
+    const df = WL.deficit, dr = df.ytd[WL.cur] / df.ytd[WL.prev], dpct = Math.round(Math.abs(dr - 1) * 100);
     add({
-      id: 'deficit', section: 'Гаманець рф', href: 'wallet.html', color: C.wallet, tone: 'good',
-      say: df.ytd[WL.cur] / df.ytd[WL.prev] >= 1.1 ? `Діра в бюджеті рф на ${Math.round((df.ytd[WL.cur] / df.ytd[WL.prev] - 1) * 100)}% більша, ніж торік.` : null,
+      id: 'deficit', section: 'Гаманець рф', href: 'wallet.html', color: C.wallet, tone: dr >= 1 ? 'good' : 'honest',
+      say: dr >= 1.1 ? `Діра в бюджеті рф на ${dpct}% більша, ніж торік.` : null,
       big: dec(df.ytd[WL.cur], 1), unit: 'трлн ₽ дефіциту',
-      text: `Діра в бюджеті рф за ${df.period} ${WL.cur}-го — на ${Math.round((df.ytd[WL.cur] / df.ytd[WL.prev] - 1) * 100)}% більша, ніж торік (${dec(df.ytd[WL.prev], 1)} трлн). А 2025-й рф закінчила з дефіцитом ${dec(df.year2025.v, 1)} трлн, хоча планувала ${dec(df.year2025.planOriginal, 1)}.`,
+      text: `Діра в бюджеті рф за ${df.period} ${WL.cur}-го — ${dpct === 0 ? 'приблизно така сама, як' : `на ${dpct}% ${dr >= 1 ? 'більша' : 'менша'}, ніж`} торік (${dec(df.ytd[WL.prev], 1)} трлн). А 2025-й рф закінчила з дефіцитом ${dec(df.year2025.v, 1)} трлн, хоча планувала ${dec(df.year2025.planOriginal, 1)}.`,
       src: 'Мінфін рф',
     });
   }
@@ -161,10 +161,14 @@
   // ================= Тил =================
   if (TY) {
     const H = TY.hacc, yrs = Object.keys(H.verdicts).map(Number).sort(), ly = yrs.at(-1);
+    const hr = H.h1[CUR] / H.h1[PREV], hpct = Math.round(Math.abs(hr - 1) * 100);
+    const h1Txt = !(hr > 0) ? '' : hr >= 1
+      ? ` У першому півріччі ${CUR}-го — ${hpct ? `ще на ${hpct}% більше` : 'стільки ж'}, ніж торік: ${H.h1[CUR]} проти ${H.h1[PREV]}.`
+      : ` У першому півріччі ${CUR}-го — ${H.h1[CUR]} проти ${H.h1[PREV]} торік.`;
     add({
       id: 'hacc', section: 'Тил', href: 'tyl.html', color: C.tyl, tone: 'good',
       big: String(H.verdicts[ly].total), unit: `вироків ВАКС за ${ly}`,
-      text: `Найбільше за всю історію антикорупційного суду. У першому півріччі ${CUR}-го — ще на ${Math.round((H.h1[CUR] / H.h1[PREV] - 1) * 100)}% більше, ніж торік: ${H.h1[CUR]} проти ${H.h1[PREV]}. Скандали — це коли систему ловлять.`,
+      text: `Найбільше за всю історію антикорупційного суду.${h1Txt} Скандали — це коли систему ловлять.`,
       src: 'ВАКС, TI Ukraine',
     });
     const A = TY.aid;
@@ -188,11 +192,11 @@
     });
   }
   if (TY?.ports) {
-    const P = TY.ports;
+    const P = TY.ports, pc = P.h1.changePct;
     add({
-      id: 'ports', section: 'Тил', href: 'tyl.html#economy', color: C.tyl, tone: 'good',
+      id: 'ports', section: 'Тил', href: 'tyl.html#economy', color: C.tyl, tone: pc >= 0 ? 'good' : 'honest',
       big: dec(P.h1[CUR], 1), unit: 'млн т через порти',
-      text: `Стільки вантажів обробили наші морські порти за перше півріччя ${CUR}-го — на ${P.h1.changePct}% більше, ніж торік, попри атаки в середньому раз на ${P.attacksEveryDays} днів.`,
+      text: `Стільки вантажів обробили наші морські порти за перше півріччя ${CUR}-го — ${pc ? `на ${Math.abs(pc)}% ${pc > 0 ? 'більше' : 'менше'}, ніж` : 'стільки ж, як і'} торік, попри атаки в середньому раз на ${P.attacksEveryDays} днів.`,
       src: 'АМПУ',
     });
   }

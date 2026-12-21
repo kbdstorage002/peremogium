@@ -331,6 +331,24 @@ async function main() {
     if (!ok(data.territory)) problems.push(`немає території за ${y}`);
   }
   if (data.territory.occupiedNow < 100000 || data.territory.occupiedNow > 140000) problems.push(`дивна загальна площа: ${data.territory.occupiedNow}`);
+
+  // Аномалії: збій джерела часто виглядає як правдоподібна, але неможлива цифра.
+  // Краще лишити на сайті вчорашні дані (крок у Actions упаде, прийде лист), ніж показати хибні.
+  const daily = data.personnel.daily.values, last60 = daily.slice(-61, -1).filter(v => v > 0).sort((a, b) => a - b);
+  const median60 = last60[Math.floor(last60.length / 2)] || 1000, lastDay = daily.at(-1);
+  if (!(lastDay > 0) || lastDay > Math.max(4000, median60 * 4)) problems.push(`дивні добові втрати: ${lastDay} (медіана за 60 днів — ${median60})`);
+  if (daily.slice(-30).some(v => v < 0)) problems.push('відʼємні добові втрати за останні 30 днів');
+  for (const w of (data.territory.weekly || []).slice(-4)) if (Math.abs(w.net) > 800) problems.push(`дивний тиждень ${w.from}…${w.to}: ${w.net} км²`);
+  for (const v of data.territory.monthly[THIS_YEAR] || []) if (v != null && Math.abs(v) > 3000) problems.push(`дивний місяць ${THIS_YEAR}: ${v} км²`);
+  // Порівняння з тим, що вже лежить у репозиторії: накопичені цифри не зменшуються, площа не стрибає.
+  try {
+    const old = JSON.parse(await fs.readFile(path.join(DATA, 'data.json'), 'utf8'));
+    if (data.personnel.totalSinceInvasion < old.personnel.totalSinceInvasion) problems.push(`загальні втрати зменшилися: ${old.personnel.totalSinceInvasion} → ${data.personnel.totalSinceInvasion}`);
+    for (const k of EQUIPMENT) if (data.equipment.totals[k] < (old.equipment?.totals?.[k] ?? 0)) problems.push(`техніка «${k}» зменшилася: ${old.equipment.totals[k]} → ${data.equipment.totals[k]}`);
+    const dArea = Math.abs(data.territory.occupiedNow - old.territory.occupiedNow), dDays = (new Date(data.territory.asOf) - new Date(old.territory.asOf)) / 864e5;
+    if (dDays <= 14 && dArea > 1500) problems.push(`окупована площа змінилася на ${dArea.toFixed(0)} км² за ${dDays} дн.`);
+  } catch (e) { if (e.code !== 'ENOENT') log(`Порівняння з попередніми даними пропущено: ${e.message}`); }
+
   if (problems.length) throw new Error('Дані не пройшли перевірку: ' + problems.join('; '));
 
   await fs.writeFile(path.join(DATA, 'data.json'), JSON.stringify(data, null, 2));

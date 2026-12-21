@@ -7,6 +7,7 @@
 // оновити kluge.months/y{CUR,PREV}, federal.*, bonus.avg, asOf. Втрати й територію сторінка бере з data/data.js сама.
 window.RECRUIT_DATA = {
   asOf: '2026-11-25',
+  refresh: { every: 'коли виходить нова оцінка, раз на 1–3 місяці', maxDays: 100 },   // мітка свіжості й нагадування в Actions
   cur: 2026,
   prev: 2025,
 

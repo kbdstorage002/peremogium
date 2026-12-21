@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Перемогіум — прев'ю посилання</title>
+<meta name="robots" content="noindex">
+<!-- Службова сторінка: малює прев'ю посилання 1200×630 для og:image з сьогоднішніх даних.
+     og.html?page=wallet.html — цифра розділу «Гаманець рф». Actions знімає скриншот кожної сторінки
+     безголовим Chrome (scripts/build-og.mjs) і кладе в assets/og/<сторінка>.png. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="assets/fonts/onest.css">
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/macpaw/fixel@main/fonts/webfonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<script src="data/data.js"></script>
+<script src="data/npz.js"></script>
+<script src="data/recruit.js"></script>
+<script src="data/tyl.js"></script>
+<script src="data/nbu.js"></script>
+<script src="data/wallet.js"></script>
+<script src="assets/years.js"></script>
+<script src="assets/headlines.js"></script>
+<script src="assets/storycard.js"></script>
+<link rel="stylesheet" href="assets/nich.css">
+<style>
+html, body { margin: 0; padding: 0; background: #0a0a0d; overflow: hidden; }
+canvas { display: block; width: 1200px; height: 630px; }
+header.top, footer.foot { display: none !important; }
+</style>
+</head>
+<body>
+<header class="top"></header>
+<canvas id="og" width="1200" height="630"></canvas>
+<script src="assets/nich.js"></script>
+<script>
+(async () => {
+  const HL = window.PEREMOGIUM_HEADLINES, B = HL.byId;
+  const page = new URLSearchParams(location.search).get('page') || 'index.html';
+  // яка цифра на прев'ю якої сторінки (перша, що є; інакше — речення-висновок)
+  const MAP = {
+    'year.html': ['pace', 'price'], 'war.html': ['price', 'losses'], 'calendar.html': ['losses'],
+    'npz.html': ['npz'], 'recruit.html': ['recruit'], 'wallet.html': ['fnb', 'deficit', 'oil'], 'tyl.html': ['hacc', 'reserves', 'aid'],
+  };
+  const id = (MAP[page] || []).find(k => B[k]);
+  const lead = B[HL.verdictFrom];
+  const it = id ? B[id] : { section: 'Велика картина', verdict: HL.verdict, href: lead?.href, src: lead?.src || 'Генштаб ЗСУ, DeepState, Мінфін рф' };
+  const [y, m, d] = (HL.asOf || new Date().toISOString().slice(0, 10)).split('-').map(Number);
+  await window.PEREMOGIUM_STORY.ready;
+  window.PEREMOGIUM_STORY.draw(document.getElementById('og'), it, { format: 'og', date: `${d} ${NZ.GEN[m - 1]} ${y}` });
+  document.body.dataset.ready = '1';
+})();
+</script>
+</body>
+</html>

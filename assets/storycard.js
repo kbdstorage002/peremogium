@@ -11,7 +11,7 @@
 (() => {
   const SITE = 'calmnessuniverse.art/peremogium';
   const LOGO_VB = { x: 6.5, y: -76.7, w: 903.9, h: 78.4 };
-  const SIZE = { story: [1080, 1920], square: [1080, 1080] };
+  const SIZE = { story: [1080, 1920], square: [1080, 1080], og: [1200, 630] };   // og — прев'ю посилання (og.html, Actions)
   // «Нічна зміна»: темне тло, Fixel Display для головної цифри, Onest для тексту; колір — лише на цифрі
   const DISP = '"Fixel Display", Onest, system-ui, sans-serif', SANS = 'Onest, system-ui, sans-serif';
   const BG = '#0a0a0d', STROKE = '#24262f', INK = '#f4f4f7', INK2 = '#a6a9b7', INK3 = '#6f7383';
@@ -22,11 +22,13 @@
   const logo = () => logoPath ??= new Path2D(document.querySelector('.logo svg path')?.getAttribute('d') || '');
 
   const ready = document.fonts
-    ? Promise.all(['800 100px "Fixel Display"', '400 40px Onest', '600 40px Onest', '700 40px Onest'].map(f => document.fonts.load(f))).catch(() => {})
+    ? Promise.all(['800 100px "Fixel Display"', '400 40px Onest', '500 40px Onest', '600 40px Onest', '700 40px Onest'].map(f => document.fonts.load(f))).catch(() => {})
     : Promise.resolve();
 
+  /* нерозривні пробіли, щоб «у 4,6 раза» чи «8,43 трлн» не розривало між рядками */
+  const nb = s => String(s).replace(/(^|\s)(у|в|і|й|з|а|та|не|до|по|на|за|що|як|ще|від|без|для|про|під|при|рф) /giu, '$1$2\u00a0').replace(/(\d) (?=(раза|разів|рази|трлн|млрд|млн|тис|км|%))/g, '$1\u00a0');
   function wrap(ctx, text, maxW) {
-    const words = text.split(/\s+/), lines = []; let line = '';
+    const words = nb(text).split(/ +/), lines = []; let line = '';   // ділимо лише за звичайними пробілами
     for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
     if (line) lines.push(line);
     return lines;
@@ -37,6 +39,35 @@
     return px;
   }
 
+  /* Прев'ю посилання 1200×630: цифра ліворуч великим, текст під нею; без безпечних зон сторіз */
+  function drawOg(ctx, it, W, H, date, acc) {
+    const PAD = 64, s = 250 / LOGO_VB.w;
+    ctx.save(); ctx.translate(PAD - LOGO_VB.x * s, 56 - LOGO_VB.y * s); ctx.scale(s, s); ctx.fillStyle = INK; ctx.fill(logo()); ctx.restore();
+    ctx.textBaseline = 'top';
+    ctx.font = `500 22px ${SANS}`; ctx.fillStyle = INK3; ctx.textAlign = 'right'; ctx.fillText(date, W - PAD, 56); ctx.textAlign = 'left';
+    let y = 124;
+    ctx.fillStyle = acc; ctx.beginPath(); ctx.roundRect(PAD, y + 5, 14, 14, 3); ctx.fill();
+    ctx.font = `700 24px ${SANS}`; ctx.fillStyle = INK2;
+    ctx.fillText((it.tone === 'honest' ? 'Що не так добре · ' : '') + it.section, PAD + 28, y);
+    y += 56;
+    if (it.verdict) {
+      ctx.font = `800 64px ${DISP}`; ctx.fillStyle = INK;
+      wrap(ctx, it.verdict, W - PAD * 2).slice(0, 4).forEach((l, k) => ctx.fillText(l, PAD, y + k * 76));
+    } else {
+      const px = fitFont(ctx, it.big, 800, DISP, 168, W - PAD * 2);
+      ctx.fillStyle = acc; ctx.fillText(it.big, PAD - px * .03, y);
+      y += px * 1.06;
+      ctx.font = `600 32px ${SANS}`; ctx.fillStyle = INK2; ctx.fillText(it.unit, PAD, y);
+      y += 54;
+      ctx.font = `400 26px ${SANS}`; ctx.fillStyle = INK;
+      const lines = wrap(ctx, it.text, W - PAD * 2), max = Math.max(1, Math.floor((H - 110 - y) / 36));
+      lines.slice(0, max).forEach((l, k) => ctx.fillText(k === max - 1 && lines.length > max ? l.replace(/\s+\S*$/, '') + '…' : l, PAD, y + k * 36));
+    }
+    ctx.fillStyle = STROKE; ctx.fillRect(PAD, H - 84, W - PAD * 2, 2);
+    ctx.font = `400 20px ${SANS}`; ctx.fillStyle = INK3; ctx.fillText(`Джерело: ${it.src}`, PAD, H - 58);
+    ctx.font = `700 22px ${SANS}`; ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.fillText(SITE, W - PAD, H - 60); ctx.textAlign = 'left';
+  }
+
   function draw(cv, it, { format = 'story', date = '' } = {}) {
     const [W, H] = SIZE[format]; cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d'), sq = format === 'square', acc = accOf(it);
@@ -45,6 +76,7 @@
     const g = ctx.createRadialGradient(W / 2, -H * .05, 0, W / 2, -H * .05, H * .6);
     g.addColorStop(0, acc + '2e'); g.addColorStop(1, acc + '00');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (format === 'og') return drawOg(ctx, it, W, H, date, acc);
 
     const PAD = 90, top = sq ? 90 : 270, bottom = sq ? H - 80 : H - 250;   // безпечні зони сторіз (інтерфейс Instagram)
     const lw = sq ? 380 : 460, s = lw / LOGO_VB.w;

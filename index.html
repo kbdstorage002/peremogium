@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://calmnessuniverse.art/peremogium/">
 <meta property="og:title" content="Перемогіум — велика картина війни в цифрах">
 <meta property="og:description" content="Скільки свинособак «друга армія світу» платить за кожен км², як бадьоро вона повзе і чому її НПЗ раптом почали самозайматися. Війна на відстані місяців — у цифрах.">
-<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og.png">
+<meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Перемогіум — велика картина війни в цифрах">
@@ -23,11 +23,9 @@
   if (new URLSearchParams(location.search).has('y')) location.replace('year.html' + location.search);
   try { document.documentElement.dataset.theme = localStorage.getItem('pm-theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/macpaw/fixel@main/fonts/webfonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/onest.css">
 <script src="data/data.js"></script>
 <script src="data/npz.js"></script>
 <script src="data/recruit.js"></script>
@@ -284,6 +282,12 @@
     <h2>Ми все одно їх їбемо.</h2>
     <div class="bars" id="final-bars"></div>
     <p>Лягай, коли дадуть відбій. Завтра цифри будуть тут.</p>
+    <div class="cta">
+      <a class="fin" href="nakrylo.html">Мене накрило — покажи по одному</a>
+      <button class="fin o" type="button" id="share-site">Скинути тим, кого теж трусить</button>
+      <span class="copied" id="share-ok" role="status"></span>
+    </div>
+    <p class="shelter">Якщо зараз тривога — спершу в укриття. Цифри зачекають.</p>
   </section>
 </main>
 
@@ -730,9 +734,18 @@ NZ.chart('#c-res', el => {
 });
 
 /* ================= Підсумок ================= */
+/* «Скинути тим, кого теж трусить»: на телефоні — системне меню «Поділитися», на комп'ютері — копіюємо посилання */
+$('#share-site').addEventListener('click', async () => {
+  const data = { title: 'Перемогіум', text: 'Коли новини вибивають з колії — велика картина війни в цифрах.', url: 'https://calmnessuniverse.art/peremogium/' };
+  if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e?.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(`${data.text} ${data.url}`); $('#share-ok').textContent = 'Посилання скопійовано'; }
+  catch { $('#share-ok').textContent = data.url; }
+  setTimeout(() => $('#share-ok').textContent = '', 4000);
+});
+
 $('#final-bars').innerHTML = [
   ['#5a92ff', 'year.html', `<b>Повзе</b> у ${nf(slower, 1)} раза повільніше, ніж торік`],
-  ['#ff6d2e', 'year.html', `<b>Платить</b> у ${nf(price4w / avgPricePrev, 1)} раза більше за км²`],
+  ['#ff6d2e', 'year.html', `<b>Платить</b> за останні 4 тижні у ${nf(price4w / avgPricePrev, 1)} раза більше за км², ніж у ${PREV}-му`],
   ['#c6f135', 'recruit.html', `<b>Не встигає</b>: набір — ${pct(covC * 100)} втрат`],
   ['#ffd60a', 'npz.html', `<b>Горить</b>: ${npzYear} ${plural(npzYear, ['влучання', 'влучання', 'влучань'])} по НПЗ`],
   ['#a47dff', 'wallet.html', `<b>Худне</b>: «подушка» на ${Math.round((1 - fnbLast.v / fnbFirst.v) * 100)}% менша, ніж у ${fnbFirst.d.slice(0, 4)}-му`],

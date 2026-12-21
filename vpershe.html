@@ -19,11 +19,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pm-theme')==='light'?'light':'dark'}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="https://cdn.jsdelivr.net/gh/macpaw/fixel@main/fonts/webfonts/FixelDisplay-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/onest.css">
 <script src="data/data.js"></script>
 <script src="data/vpershe.js"></script>
 <script src="assets/storycard.js"></script>
@@ -275,7 +273,7 @@ newGame();
 $('#notes').innerHTML = D.honest.map(n => `<article class="card"><span class="tag">${n.t}</span><h3>${n.h}</h3><p>${n.p}</p></article>`).join('');
 $('#srcs').innerHTML = items.map(it => `<li>${dUA(it.date)} — ${esc(it.title)}: ${it.url ? `<a href="${it.url}" target="_blank" rel="noopener">${esc(it.src)}</a>` : esc(it.src)}</li>`).join('');
 
-NZ.done({ asOf: dUA(D.asOf), src: 'Кожна подія — з джерелом у розділі «Звідки факти». Список доповнюється вручну.' });
+NZ.done({ asOf: dUA(D.asOf), asOfISO: D.asOf, refresh: D.refresh, src: 'Кожна подія — з джерелом у розділі «Звідки факти». Список доповнюється вручну.' });
 })();
 </script>
 </body>
