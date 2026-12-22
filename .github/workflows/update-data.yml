@@ -36,7 +36,7 @@ concurrency:
 # Нова сторінка: додати сюди (і в NAV у assets/nich.js, якщо їй потрібна вкладка).
 env:
   AUTO: ${{ github.event_name == 'schedule' || inputs.auto == true }}   # ранковий запуск (розклад або cron-job.org)
-  PAGES: index.html year.html war.html calendar.html npz.html mist.html recruit.html wallet.html tyl.html vpershe.html nakrylo.html share.html
+  PAGES: index.html korotko.html year.html war.html calendar.html npz.html mist.html recruit.html wallet.html tyl.html vpershe.html nakrylo.html share.html
 
 jobs:
   update-and-deploy:

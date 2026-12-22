@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(ROOT, process.argv[2] || 'assets/og');
 const PORT = 8790 + Math.floor(Math.random() * 100);
-export const PAGES = ['index.html', 'year.html', 'war.html', 'calendar.html', 'npz.html', 'recruit.html', 'wallet.html', 'tyl.html', 'nakrylo.html', 'share.html'];
+export const PAGES = ['index.html', 'korotko.html', 'year.html', 'war.html', 'calendar.html', 'npz.html', 'recruit.html', 'wallet.html', 'tyl.html', 'nakrylo.html', 'share.html'];
 
 const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'google-chrome', 'google-chrome-stable', 'chromium']
   .find(c => { if (!c) return false; try { execFileSync(c, ['--version'], { stdio: 'ignore' }); return true; } catch { return false; } });
