@@ -41,18 +41,26 @@
 -->
 <style>
 /* ---------- перший екран ---------- */
-.hero { padding: 64px 0 0; align-items: end; }
+.hero { padding: 32px 0 0; align-items: center; }
+.hero h1 { font-size: var(--f40); margin-top: 12px; }
+.hero .lede { font-size: var(--f16); max-width: 72ch; margin-top: 12px; }
+.live { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; font-size: var(--f16); color: var(--ink); }
+.live[hidden] { display: none; }
+.live .pulse { transform: translateY(-2px); }
+.live b { color: var(--orange); font-weight: 800; font-variant-numeric: tabular-nums; }
+.live small { font-size: var(--f14); color: var(--ink3); }
 .hero .t { grid-column: 1 / span 8; }
 .hero .breathe { grid-column: 9 / span 4; }
 .greet { font-size: var(--f14); font-weight: 600; color: var(--ink2); display: flex; align-items: center; gap: 8px; }
 .greet::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mark); }
-@media (max-width: 640px) { .hero { padding-top: 40px; } }
+@media (max-width: 640px) { .hero { padding-top: 24px; } .live small { display: block; } }
+.facts { margin-top: 32px; }
 
 /* дихання: помітна точка, обведена картка */
-.breathe { border: 1px solid var(--stroke2); background: var(--card); border-radius: var(--r); padding: 24px; display: grid; grid-template-columns: 112px 1fr; gap: 24px; align-items: center; }
-.ring { width: 112px; height: 112px; position: relative; display: grid; place-items: center; }
+.breathe { border: 1px solid var(--stroke2); background: var(--card); border-radius: var(--r); padding: 16px 20px; display: grid; grid-template-columns: 88px 1fr; gap: 20px; align-items: center; }
+.ring { width: 88px; height: 88px; position: relative; display: grid; place-items: center; }
 .ring svg { position: absolute; inset: 0; }
-.ring .dot { width: 36px; height: 36px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 6px color-mix(in srgb, var(--yellow) 22%, transparent), 0 0 32px 4px color-mix(in srgb, var(--yellow) 55%, transparent); animation: idle 3.2s ease-in-out infinite; }
+.ring .dot { width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 6px color-mix(in srgb, var(--yellow) 22%, transparent), 0 0 32px 4px color-mix(in srgb, var(--yellow) 55%, transparent); animation: idle 3.2s ease-in-out infinite; }
 @keyframes idle { 50% { transform: scale(1.22); } }
 .ring.run .dot { animation: none; transition: transform 4s cubic-bezier(.45,0,.55,1); }
 .ring.in .dot, .ring.hold .dot { transform: scale(2.6); }
@@ -60,26 +68,27 @@
 .ring.out .dot { transform: scale(1); transition-duration: 6s; }
 #arc { opacity: 0; transition: opacity .2s; } .ring.run #arc { opacity: 1; }
 .ring .cnt { position: absolute; font-weight: 800; font-size: var(--f20); color: var(--mark-ink); }
-.breathe b { display: block; font-size: var(--f20); font-weight: 700; line-height: 1.2; }
+.breathe b { display: block; font-size: var(--f16); font-weight: 700; line-height: 1.2; }
 .breathe span { display: block; font-size: var(--f14); color: var(--ink2); margin-top: 4px; }
-.breathe button { margin-top: 16px; height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: 600 var(--f14) "Onest", sans-serif; cursor: pointer; }
+.breathe button { margin-top: 10px; height: 32px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font: 600 var(--f14) "Onest", sans-serif; cursor: pointer; }
 .breathe button.stop { background: var(--card2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--stroke2); }
 @media (max-width: 900px) { .hero .breathe { margin-top: 8px; } }
-@media (max-width: 400px) { .breathe { grid-template-columns: 88px 1fr; gap: 16px; padding: 16px; } .ring { width: 88px; height: 88px; } }
 @media (prefers-reduced-motion: reduce) { .ring .dot { animation: none; } }
 
-/* широка плитка «Тил» */
-.tile.wide { grid-column: span 12; min-height: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 var(--gut); align-items: end; }
-.tile.wide .tk { grid-column: 1 / -1; }
-.tile.wide .tn { grid-column: 1 / span 3; }
-.tile.wide p { grid-column: 4 / span 4; }
-.tile.wide .viz { grid-column: 9 / span 4; padding-top: 0; }
 /* велика плитка: графік забирає всю вільну висоту (svg абсолютно, щоб не розпирати рядок) */
 @media (min-width: 1081px) { .tile.big .viz { flex: 1; position: relative; min-height: 200px; } .tile.big .viz svg { position: absolute; left: 0; bottom: 0; } }
-@media (max-width: 900px) { .tile.wide { flex: 0 0 86%; scroll-snap-align: center; padding: 20px; display: flex; } }
+
+/* сусідні картки: заголовок, цифра, графік, легенда, висновок і джерело стоять на спільних лініях */
+@media (min-width: 901px) {
+  .rows { row-gap: 0; }
+  .rows > .card { display: grid; grid-row: span 7; grid-template-rows: subgrid; align-content: start; }
+  .rows > .card:nth-child(n+3) { margin-top: var(--gut); }
+  .rows .ch { grid-row: 1; } .rows .num { grid-row: 2; } .rows .delta { grid-row: 3; } .rows .chart { grid-row: 4; align-self: end; min-width: 0; }
+  .rows .leg { grid-row: 5; align-self: start; } .rows .aha { grid-row: 6; } .rows .src { grid-row: 7; }
+}
 
 /* загальний підсумок і стрічка днів */
-.sum { margin-bottom: 32px; }
+.sum { margin-bottom: var(--gut); }
 .sumg { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); align-items: end; margin-top: 16px; }
 .sl { grid-column: 1 / span 5; }
 .sumg .chart { grid-column: 7 / span 6; margin-top: 0; }
@@ -108,11 +117,12 @@
 }
 
 /* техніка */
-.tech { margin-top: 16px; }
+.tech { margin-top: 16px; flex: 1; display: flex; flex-direction: column; }
 .tech .hd, .tech .row { display: grid; grid-template-columns: 28px minmax(72px, 1fr) minmax(96px, 1.4fr) 56px 96px; gap: 12px; align-items: center; }
 .tech .hd { white-space: nowrap; font-size: var(--f12); color: var(--ink3); font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--stroke); }
 .tech .hd span:nth-child(n+4) { text-align: right; }
 .tech .row { padding: 12px 0; border-bottom: 1px solid var(--stroke); font-size: var(--f14); }
+.tech .row { flex: 1; }
 .tech .row:last-child { border-bottom: 0; }
 .tech .row svg.ic { width: 28px; height: 20px; color: var(--ink2); }
 .tech .row b { font-size: var(--f16); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
@@ -139,6 +149,7 @@
       <div class="greet" id="greet">Важкий день?</div>
       <h1><mark>Видихни.</mark> Цифри — на нашому боці.</h1>
       <p class="lede">У стрічці багато ситуативних новин. Але війну видно на відстані місяців — і на цій відстані рф слабшає. Ми зібрали цифри.</p>
+      <p class="live" id="live" hidden><i class="pulse"></i><span>Сьогодні з опівночі рф втратила приблизно <b data-tick>0</b> свинособак <small>оцінка за темпом минулої доби</small></span></p>
     </div>
     <aside class="breathe" aria-label="Вправа на дихання">
       <div class="ring" id="ring">
@@ -147,7 +158,7 @@
       </div>
       <div>
         <b id="bt">Подихай разом із точкою</b>
-        <span id="bs">Вдих 4 секунди, пауза 4, видих 6. Три кола — і стане легше.</span>
+        <span id="bs">Вдих 4 секунди, пауза 4, видих 6</span>
         <button type="button" id="bbtn">Почати</button>
       </div>
     </aside>
@@ -159,17 +170,6 @@
   <!-- ЗА ДОБУ -->
   <section class="sec" id="day" style="--c:var(--orange)">
     <div class="sh g12"><h2>За добу</h2><p class="lead" id="day-lead"></p></div>
-    <article class="card sum anim">
-      <div class="ch"><span>Втрати рф від початку вторгнення</span><a href="war.html">Усі роки →</a></div>
-      <div class="sumg">
-        <div class="sl">
-          <b class="big" id="total" data-count></b>
-          <p id="total-p"></p>
-          <div class="aha" id="years-aha"></div>
-        </div>
-        <div class="chart" id="c-years"></div>
-      </div>
-    </article>
     <div class="daysw"><div class="days" id="days"></div></div>
     <div class="dayhint" id="dayhint"></div>
     <div class="g12 cards75" style="margin-top:24px">
@@ -184,8 +184,8 @@
       <article class="card anim">
         <div class="ch"><span id="eq-h"></span><a href="year.html">Детальніше →</a></div>
         <div class="tech" id="tech"></div>
-        <p class="src">Смужки — останні 30 днів, пунктир — середнє за них. Праворуч — обрана доба проти цього середнього. Генштаб ЗСУ.</p>
         <div class="aha" id="eq-aha"></div>
+        <p class="src">Смужки — останні 30 днів, пунктир — середнє за них. Праворуч — обрана доба проти цього середнього. Генштаб ЗСУ.</p>
       </article>
     </div>
   </section>
@@ -193,7 +193,18 @@
   <!-- ФРОНТ -->
   <section class="sec" id="front" style="--c:var(--blue)">
     <div class="sh g12"><h2>Фронт</h2><p class="lead" id="front-lead"></p></div>
-    <div class="g12 cards2">
+    <article class="card sum anim" style="--c:var(--orange)">
+      <div class="ch"><span>Втрати рф від початку вторгнення</span><a href="war.html">Усі роки →</a></div>
+      <div class="sumg">
+        <div class="sl">
+          <b class="big" id="total" data-count></b>
+          <p id="total-p"></p>
+          <div class="aha" id="years-aha"></div>
+        </div>
+        <div class="chart" id="c-years"></div>
+      </div>
+    </article>
+    <div class="g12 cards2 rows">
       <article class="card anim" style="--c:var(--orange)">
         <div class="ch"><span>Ціна 1 км² для рф</span><a href="year.html">Детальніше →</a></div>
         <div class="num" id="price-n"></div>
@@ -218,12 +229,13 @@
   <!-- РЕСУРСИ РФ -->
   <section class="sec" id="res" style="--c:var(--violet)">
     <div class="sh g12"><h2>Ресурси рф</h2><p class="lead" id="res-lead"></p></div>
-    <div class="g12 cards2">
+    <div class="g12 cards2 rows">
       <article class="card anim" style="--c:var(--lime)">
         <div class="ch"><span id="rec-h"></span><a href="recruit.html">Детальніше →</a></div>
         <div class="num" id="rec-n"></div>
         <div class="delta" id="rec-d"></div>
         <div class="chart" id="c-rec"></div>
+        <div class="leg" id="rec-leg"></div>
         <div class="aha" id="rec-aha"></div>
         <p class="src">Набір — оцінка Я. Клюге за бюджетами регіонів рф; втрати — Генштаб ЗСУ</p>
       </article>
@@ -250,6 +262,7 @@
         <div class="num" id="fnb-n"></div>
         <div class="delta" id="fnb-d"></div>
         <div class="chart" id="c-fnb"></div>
+        <div class="leg"><span><i class="ln" style="background:var(--violet)"></i>ліквідна частина ФНБ, трлн ₽</span></div>
         <div class="aha" id="fnb-aha"></div>
         <p class="src">Ліквідна частина ФНБ на 1-ше число · відстань між точками — за часом · Мінфін рф</p>
       </article>
@@ -259,12 +272,13 @@
   <!-- ТИЛ -->
   <section class="sec" id="tyl" style="--c:var(--pink)">
     <div class="sh g12"><h2>Тил</h2><p class="lead" id="tyl-lead"></p></div>
-    <div class="g12 cards2">
+    <div class="g12 cards2 rows">
       <article class="card anim">
         <div class="ch"><span>Вироки ВАКС</span><a href="tyl.html">Детальніше →</a></div>
         <div class="num" id="vaks-n"></div>
         <div class="delta" id="vaks-d"></div>
         <div class="chart" id="c-vaks"></div>
+        <div class="aha" id="vaks-aha"></div>
         <p class="src">За рік і за перше півріччя · ВАКС</p>
       </article>
       <article class="card anim">
@@ -369,8 +383,7 @@ const npzBest = npzC.slice(0, npzAm + 1).reduce((b, v, i) => v > npzC[b] ? i : b
 const K = REC.kluge, recMonths = K.months;
 const lossTo = (y, n) => P.monthly[y].slice(0, n).reduce((a, b) => a + (b || 0), 0);
 const recP = { rc: K['y' + PREV] / 1000, ls: lossTo(PREV, recMonths) / 1000 }, recC = { rc: K['y' + CUR] / 1000, ls: lossTo(CUR, recMonths) / 1000 };
-const covP = recP.rc / recP.ls, covC = recC.rc / recC.ls, gapP = recP.ls - recP.rc, gapC = recC.ls - recC.rc;
-const recOct = Object.entries(K.oct).map(([y, v]) => [+y, v / 1000]);
+const covC = recC.rc / recC.ls, gapP = recP.ls - recP.rc, gapC = recC.ls - recC.rc;
 
 // нафтогаз
 const OG = DATA.oilGas, OGY = DATA.oilGasYears.years;
@@ -388,27 +401,26 @@ const RES = Object.entries(NBU.reserves).map(([d, v]) => [d, v / 1000]), resLast
 const resMax = RES.every(r => r[1] <= resLast[1]);
 
 /* ================= Плитки фактів ================= */
+const record = (() => { const prev = YEARS.slice(0, -1).reduce((a, b) => b[1] > a[1] ? b : a); return { prev, cur: YEARS.at(-1), beat: YEARS.at(-1)[1] > prev[1] }; })();
 const TILES = [
   { c: 'blue', href: '#front', k: 'Фронт', n: `у ${nf(slower, 1)} раза`, p: 'повільніше, ніж торік, росте окупована площа.', viz: 'net' },
   { c: 'orange', href: '#front', k: 'Ціна наступу', n: `у ${nf(price4w / avgPricePrev, 1)} раза`, p: `більше свинособак за км², ніж у середньому за ${PREV}-й.`, viz: 'price' },
-  { c: 'lime', href: '#res', k: 'срекрутинг', n: pct(covC * 100), p: `втрат покриває набір. Торік — ${pct(covP * 100)}.`, viz: 'cover' },
+  { c: 'orange', href: '#front', k: 'Втрати рф', n: nf(total), p: record.beat ? `убитих і поранених з початку вторгнення. ${CUR}-й — уже найкривавіший рік для рф.` : `убитих і поранених військових рф з початку вторгнення.`, viz: 'years' },
   { c: 'yellow', href: '#res', k: 'НПЗдець', n: nf(npzYear), p: `${plural(npzYear, ['влучання', 'влучання', 'влучань'])} по НПЗ рф у ${CUR}-му.${npzPass >= 0 ? ` Весь ${PREV}-й обігнали ще у ${LOC[npzPass].replace(/і$/, 'і')}.` : ''}`, viz: 'npz' },
   { c: 'violet', href: '#res', k: 'Гаманець рф', n: `−${Math.round((1 - fnbLast.v / fnbFirst.v) * 100)}%`, p: `«подушки» ФНБ з’їла війна з ${fnbFirst.label.replace('січ', 'січня')}-го.`, viz: 'fnb' },
-  { c: 'pink', href: '#tyl', k: 'Тил', n: `${h1b >= h1a ? '+' : '−'}${Math.abs(Math.round((h1b / h1a - 1) * 100))}%`, p: `вироків ВАКС у I півріччі ${h1Keys[1]}, ніж у I півріччі ${h1Keys[0]}. Скандал — це коли систему ловлять.`, viz: 'vaks' },
 ];
-// Порядок і ролі плиток — нові при кожному заході: велика й широка дістаються випадковим фактам, решта перемішується. Сітка та сама: велика ліворуч, широка внизу.
+// Порядок плиток новий при кожному заході: велика ліворуч дістається випадковому факту, решта чотири — сіткою 2×2.
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const [bigT, wideT, ...small] = shuffle(TILES.map(({ big, wide, ...t }) => t));
-bigT.big = 1; wideT.wide = 1;
-const ORDER = [bigT, ...small, wideT];
-$('#facts').innerHTML = ORDER.map(t => `<a class="tile${t.big ? ' big' : ''}${t.wide ? ' wide' : ''} t-${t.c} anim" href="${t.href}"><span class="tk"><span>${t.k}</span><span>→</span></span><b class="tn" data-count>${t.n}</b><p>${t.p}</p><div class="viz" data-viz="${t.viz}"></div></a>`).join('');
+const ORDER = shuffle([...TILES]);
+ORDER[0].big = 1;
+$('#facts').innerHTML = ORDER.map(t => `<a class="tile${t.big ? ' big' : ''} t-${t.c} anim" href="${t.href}"><span class="tk"><span>${t.k}</span><span>→</span></span><b class="tn" data-count>${t.n}</b><p>${t.p}</p><div class="viz" data-viz="${t.viz}"></div></a>`).join('');
 
 // велику плитку малюємо останньою: її графік міряє висоту, яку задають уже намальовані малі
 const tileViz = el => {
   const W = el.clientWidth, k = el.dataset.viz, acc = getComputedStyle(el).color, soft = mix(acc, C.card, .32);
   const t = (x, y, s, o = {}) => T(x, y, s, { fs: 12, fill: C.ink2, ...o });
   const isBig = !!el.closest('.tile.big'), tall = isBig && getComputedStyle(el).position === 'relative';
-  let H = tall ? Math.max(176, el.clientHeight - 24) : isBig ? (k === 'npz' || k === 'fnb' ? 170 : 120) : 96, s = '';
+  let H = tall ? Math.max(176, el.clientHeight - 24) : isBig ? (k === 'price' ? 120 : 170) : 112, s = '';
   const pair = (rows, max, fmt) => {
     if (tall) {
       const top = 32, B = 28, ph = H - top - B, cw = Math.min(140, W * .3), cx = i => W * (i ? .72 : .28);
@@ -416,26 +428,15 @@ const tileViz = el => {
       rows.forEach((r, i) => { const yv = top + ph - Math.max(3, r.v / max * ph); s += t(cx(i), yv - 10, fmt(r.v), { a: 'middle', fs: 16, fw: 700, fill: r.on ? C.ink : C.ink2 }) + t(cx(i), H - 4, r.l, { a: 'middle', fs: 14, fw: 600, fill: r.on ? C.ink : C.ink2 }); });
       return;
     }
-    const lw = 64, vw = Math.max(...rows.map(r => tw(fmt(r.v), 14))) + 12, bw = W - lw - vw, bh = isBig ? 36 : 22, gap = isBig ? 16 : 12, y0 = (H - 2 * bh - gap) / 2;
+    const lw = 64, vw = Math.max(...rows.map(r => tw(fmt(r.v), 14))) + 12, bw = W - lw - vw, bh = isBig ? 36 : 22, gap = isBig ? 16 : 12, y0 = H - 2 * bh - gap;
     s += `<g class="gl">`; rows.forEach((r, i) => { const y = y0 + i * (bh + gap); s += `<path d="${hbar(lw, y, Math.max(3, r.v / max * bw), bh, 5)}" fill="${r.on ? acc : soft}"/>`; }); s += `</g>`;
     rows.forEach((r, i) => { const y = y0 + i * (bh + gap); s += t(0, y + bh / 2 + 4, r.l, { fw: 600, fill: r.on ? C.ink : C.ink2 }) + t(lw + Math.max(3, r.v / max * bw) + 8, y + bh / 2 + 5, fmt(r.v), { fs: 14, fw: 700, fill: r.on ? C.ink : C.ink2 }); });
   };
-  if (k === 'price') pair([{ l: String(PREV), v: avgPricePrev }, { l: '4 тижні', v: price4w, on: 1 }], price4w, v => nf(Math.round(v)) + ' за км²');
-  else if (k === 'vaks') pair([{ l: `I пів ’${h1Keys[0].slice(2)}`, v: h1a }, { l: `I пів ’${h1Keys[1].slice(2)}`, v: h1b, on: 1 }], Math.max(h1a, h1b), v => nf(v));
-  else if (k === 'cover' && tall) {
-    const top = 28, ph = H - top - 4, y = v => top + ph - v * ph;
-    s += `<rect x="0.5" y="${top}" width="${W - 1}" height="${ph}" rx="10" fill="none" stroke="${C.stroke2}" stroke-dasharray="3 3"/>`;
-    s += `<g class="gb"><path d="${vbar(0, top + ph, y(covC), W, 10)}" fill="${acc}"/></g>`;
-    s += t(16, y(covC) + 28, `набір ${pct(covC * 100)}`, { fs: 16, fw: 700, fill: C.on });
-    s += L(0, y(covP), W, y(covP), C.ink, { w: 2 }) + t(W - 12, y(covP) - 8, `торік ${pct(covP * 100)}`, { a: 'end', fs: 14, fw: 600, fill: C.ink, halo: C.card });
-    s += t(0, top - 10, '100% = усі втрати рф', { fill: C.ink3 });
-  } else if (k === 'cover') {
-    const bh = isBig ? 36 : 24, y = isBig ? 48 : 36;
-    s += `<rect x="0" y="${y}" width="${W}" height="${bh}" rx="6" fill="none" stroke="${C.stroke2}" stroke-dasharray="3 3"/>`;
-    s += `<g class="gl"><path d="${hbar(0, y, covC * W, bh, 6)}" fill="${acc}"/></g>`;
-    s += t(10, y + bh / 2 + 4, `набір ${pct(covC * 100)}`, { fw: 700, fill: C.on });
-    s += L(covP * W, y - 6, covP * W, y + bh + 6, C.ink, { w: 2 }) + t(covP * W, y - 12, `торік ${pct(covP * 100)}`, { a: 'end', fw: 600, fill: C.ink });
-    s += t(W, y + bh + 22, '100% = усі втрати рф', { a: 'end', fill: C.ink3 });
+  if (k === 'price') pair([{ l: String(PREV), v: avgPricePrev }, { l: '4 тижні', v: price4w, on: 1 }], price4w, v => nf(Math.round(v)) + ' 🐽\u2002за км²');
+  else if (k === 'years') {
+    const top = 24, ph = H - top - 24, n = YEARS.length, band = W / n, bw = Math.min(72, band * .64), mx = Math.max(...YEARS.map(o => o[1])), y = v => top + ph - v / mx * ph, cx = i => band * i + band / 2;
+    s += L(0, y(0), W, y(0), C.axis) + `<g class="gb">`; YEARS.forEach(([, v], i) => s += `<path d="${vbar(cx(i) - bw / 2, y(0), y(v), bw, tall ? 6 : 4)}" fill="${i === n - 1 ? acc : soft}"/>`); s += `</g>`;
+    YEARS.forEach(([l, v], i) => { const on = i === n - 1; s += t(cx(i), y(v) - 8, isBig ? kTh(v) : nf(Math.round(v / 1000)), { a: 'middle', fs: tall ? 14 : 12, fw: on ? 700 : 600, fill: on ? C.ink : C.ink2 }) + t(cx(i), H - 2, l, { a: 'middle', fw: on ? 700 : 500, fill: on ? C.ink : C.ink2 }); });
   } else if (k === 'npz') {
     const top = 16, ph = H - top - 20, x = i => 4 + i * (W - 8) / 11, mx = Math.max(npzPrevYear, npzYear) * 1.1, y = v => top + ph - v / mx * ph;
     s += L(0, y(0), W, y(0), C.axis) + `<g class="fade">` + L(0, y(npzPrevYear), W, y(npzPrevYear), C.ink3, { dash: '3 3' }) + t(0, y(npzPrevYear) - 6, `весь ${PREV}-й: ${npzPrevYear}`, { halo: C.card }) + `</g>`;
@@ -446,10 +447,9 @@ const tileViz = el => {
     const v = FNB.map(p => p.v), tt = FNB.map(p => tOf(p.d)), top = 20, ph = H - top - 20, mx = Math.ceil(Math.max(...v)), x = i => 6 + (tt[i] - tt[0]) / (tt.at(-1) - tt[0]) * (W - 12), y = n => top + ph - n / mx * ph;
     s += L(0, y(0), W, y(0), C.axis) + poly(v.map((n, i) => [x(i), y(n)]), acc, { w: 2.5 });
     [0, v.length - 1].forEach(i => s += `<circle class="fade" cx="${f1(x(i))}" cy="${f1(y(v[i]))}" r="4" fill="${acc}" stroke="${C.card}" stroke-width="2"/>`);
-    s += t(x(0) + 10, y(v[0]) + 18, nf(v[0], 1) + ' трлн ₽', { fw: 700, fill: C.ink }) + t(W, y(v.at(-1)) - 10, nf(v.at(-1), 2), { a: 'end', fw: 700, fill: C.ink });
+    s += t(0, y(v[0]) - 10, nf(v[0], 1) + ' трлн ₽', { fw: 700, fill: C.ink }) + t(W, y(v.at(-1)) - 10, nf(v.at(-1), 2), { a: 'end', fw: 700, fill: C.ink });
     s += t(0, H - 2, FNB[0].d.slice(0, 4)) + t(W, H - 2, FNB.at(-1).d.slice(0, 4), { a: 'end' });
   } else if (k === 'net') {
-    if (!tall) H = W < 420 ? 130 : 180;
     const net = terrMonths.map(o => o.g - o.l), n = net.length, top = 28, ph = H - top - 24, band = W / n, bw = Math.max(3, Math.min(14, band * .6));
     const mx = Math.max(...net) * 1.05, mn = Math.min(0, ...net) * 1.1 - 10, y = v => top + (mx - v) / (mx - mn) * ph, cx = i => band * i + band / 2, i0 = terrMonths.findIndex(o => o.y === CUR);
     s += L(0, y(0), W, y(0), C.axis);
@@ -469,9 +469,8 @@ if ('ResizeObserver' in window) { const bv = $('.tile.big [data-viz]'); new Resi
 
 /* ================= За добу ================= */
 const nextMile = Math.ceil((total + 1) / 100000) * 100000, avg30 = mean(N30);
-const record = (() => { const prev = YEARS.slice(0, -1).reduce((a, b) => b[1] > a[1] ? b : a); return { prev, cur: YEARS.at(-1), beat: YEARS.at(-1)[1] > prev[1] }; })();
 $('#total').textContent = nf(total);
-$('#total-p').innerHTML = `убитих і поранених військових рф · Генштаб ЗСУ на ${NZ.dateUA(P.asOf).replace(/ \d{4}$/, '')}`;
+$('#total-p').innerHTML = `убитих і поранених військових рф<br>Генштаб ЗСУ на ${NZ.dateUA(P.asOf).replace(/ \d{4}$/, '')}`;
 $('#years-aha').innerHTML = record.beat
   ? `${CUR}-й уже став <b>найкривавішим роком війни для рф</b>: ${kTh(record.cur[1])} — більше, ніж за весь ${record.prev[0]}-й, попередній рекорд (${kTh(record.prev[1])}).`
   : `До рекорду ${record.prev[0]}-го (${kTh(record.prev[1])}) рф у ${CUR}-му лишилося втратити ще <b>${kTh(record.prev[1] - record.cur[1])}</b>.`;
@@ -536,7 +535,7 @@ NZ.chart('#c-loss', el => {
   tk.list.forEach(t => s += L(Lp, y(t), W - R, y(t), t ? C.grid : C.axis) + T(Lp - 8, y(t) + 4, t ? nf(t / 1000, t % 1000 ? 1 : 0) + ' тис.' : '0', { a: 'end', fs: 12, fill: C.ink3 }));
   s += `<g class="gb">`; loss.forEach((v, i) => s += `<path d="${vbar(Lp + band * i + (band - bw) / 2, y(0), y(v), bw)}" fill="${i === si ? C.orange : mix(C.orange, C.card, .42)}"/>`); s += `</g>`;
   s += poly(loss25.map((v, i) => [Lp + band * i + band / 2, y(v)]), C.ink3, { w: 1.5 });
-  s += `<g class="fade">` + L(Lp, y(av), W - R, y(av), C.ink, { dash: '4 4', op: .8 }) + T(W - R, y(av) - 6, 'середнє ' + nf(Math.round(av)), { a: 'end', fs: 12, fw: 600, fill: C.ink, halo: C.card }) + `</g>`;
+  s += `<g class="fade">` + L(Lp, y(av), W - R, y(av), C.ink, { dash: '4 4', op: .8 }) + T(si > n / 2 ? Lp + 4 : W - R, y(av) - 6, 'середнє ' + nf(Math.round(av)), { a: si > n / 2 ? 'start' : 'end', fs: 12, fw: 600, fill: C.ink, halo: C.card }) + `</g>`;
   top3.forEach((i, k) => s += T(Lp + band * i + band / 2, y(loss[i]) - 8, ['🥇', '🥈', '🥉'][k], { a: 'middle', fs: 14, cls: 'fade' }));
   if (!top3.includes(si)) s += T(Lp + band * si + band / 2, y(loss[si]) - 8, nf(loss[si]), { a: 'middle', fs: 12, fw: 700, fill: C.ink, halo: C.card, cls: 'fade' });
   dates.forEach((d, i) => { if ((i % 7 === 0 && n - 1 - i >= 4) || i === n - 1) { const dd = new Date(d); s += T(Lp + band * i + band / 2, H - 8, `${dd.getUTCDate()}.${String(dd.getUTCMonth() + 1).padStart(2, '0')}`, { a: i === n - 1 ? 'end' : 'middle', fs: 12 }); } });
@@ -579,7 +578,7 @@ const lastFullDays = new Date(Date.UTC(priceLast.y, priceLast.m + 1, 0)).getUTCD
 $('#price-aha').innerHTML = `У ${LOC[priceMin.m]} ${priceMin.y}-го км² коштував рф <b>${nf(Math.round(priceMin.price))} свинособак</b>, у ${LOC[priceLast.m]} ${priceLast.y}-го — <b>${nf(Math.round(priceLast.price))}</b>. ${kWord(priceK)[0].toUpperCase() + kWord(priceK).slice(1)} дорожче, а темп упав до ${nf(priceLast.g / lastFullDays, 1)} км² на добу.`;
 
 NZ.chart('#c-price', el => {
-  const W = el.clientWidth, H = 240, Lp = 36, R = 8, top = 40, B = 40, ph = H - top - B, pw = W - Lp - R;
+  const W = el.clientWidth, H = 260, Lp = 36, R = 8, top = 40, B = 40, ph = H - top - B, pw = W - Lp - R;
   const v = fullM.map(o => o.price), n = v.length, band = pw / n, bw = Math.max(3, Math.min(18, band * .64)), tk = ticks(Math.max(...v) * 1.15, 3), y = t => top + ph - t / tk.max * ph, cx = i => Lp + band * i + band / 2;
   const mav = ma(v, 3), i0 = fullM.findIndex(o => o.y === CUR), imin = fullM.indexOf(priceMin);
   let s = open(W, H, `Ціна 1 км² для рф по місяцях, ${PREV}–${CUR}, з трендом`);
@@ -637,26 +636,18 @@ $('#rec-n').innerHTML = `${nf(Math.round(recC.rc))} тис.<small>контрак
 $('#rec-d').innerHTML = `<b>${ratio(recC.rc, recP.rc)}</b>, ніж за ті самі місяці ${PREV}-го`;
 const bonus = REC.bonus.avg.at(-1);
 $('#rec-aha').innerHTML = `Торік набір не закрив <b>${nf(Math.round(gapP))} тис.</b> втрат, цього року — <b>${nf(Math.round(gapC))} тис.</b> Дірка ${gapK >= 1.95 ? `у ${nf(gapK, 1)} раза` : `на ${Math.round((gapK - 1) * 100)}%`} більша, хоча середній бонус уже ${nf(bonus.v, 1)} млн ₽.`;
+$('#rec-leg').innerHTML = `<span><i style="background:var(--lime)"></i>набір</span><span><i style="background:var(--orange)"></i>втрати, які набір не закрив</span><span>уся смуга = втрати рф</span>`;
 NZ.chart('#c-rec', el => {
-  const W = el.clientWidth, lw = 48, pw = W - lw - 88, bh = 36, gap = 48, max = ticks(Math.max(recP.ls, recC.ls) * 1.02, 4).max;
-  const rows = [[String(PREV), recP.rc, recP.ls, C.prev], [String(CUR), recC.rc, recC.ls, C.lime]];
-  const top = 24, mt = top + rows.length * bh + (rows.length - 1) * gap + 48, H = mt + 104;
+  const W = el.clientWidth, H = 264, bh = 56, block = 116, max = Math.max(recP.ls, recC.ls), th = v => nf(Math.round(v)) + ' тис.';
   let s = open(W, H, `Набір проти втрат, ${K.period} ${PREV} і ${CUR}`);
-  s += `<defs><pattern id="hatchO" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${mix(C.orange, C.card, .12)}"/><rect width="2" height="6" fill="${mix(C.orange, C.card, .7)}"/></pattern></defs>`;
-  rows.forEach(([yr, rc, ls, col], k) => {
-    const y = top + k * (bh + gap), wl = ls / max * pw, wr = rc / max * pw, g = ls - rc;
-    s += T(0, y + bh / 2 + 5, yr, { fs: 14, fw: 700, fill: k ? C.ink : C.ink2 });
-    s += `<rect x="${lw}" y="${y}" width="${f1(wl)}" height="${bh}" rx="6" fill="url(#hatchO)" stroke="${mix(C.orange, C.card, .55)}"/>`;
-    s += `<g class="gl"><path d="${hbar(lw, y, wr, bh, 6)}" fill="${col}"/></g>`;
-    s += T(lw + 12, y + bh / 2 + 5, `набір ${nf(Math.round(rc))} тис.`, { fs: 13, fw: 700, fill: k ? C.on : C.ink });
-    s += T(lw + wl, y - 8, `втрати ${nf(Math.round(ls))} тис.`, { a: 'end', fs: 12, fw: 600 });
-    s += T(lw + wl + 10, y + bh / 2 + 5, `−${nf(Math.round(g))} тис.`, { fs: 14, fw: 800, fill: C.orange, cls: 'fade' });
-    s += hit(lw, y, wl, bh, tipH(`${K.period} ${yr}`) + tipRow(col, nf(Math.round(rc)) + ' тис.', 'набір') + tipRow(C.orange, nf(Math.round(ls)) + ' тис.', 'втрати') + `<div class="h">покриття ${pct(rc / ls * 100)}, не закрито ${nf(Math.round(g))} тис.</div>`);
+  [[PREV, recP, C.prev, C.ink], [CUR, recC, C.lime, C.on]].forEach(([yr, { rc, ls }, col, on], k) => {
+    const y = 28 + k * (H - block), wl = ls / max * W, wr = rc / max * W, g = ls - rc, now = yr === CUR;
+    s += T(0, y - 12, String(yr), { fs: 14, fw: 700, fill: now ? C.ink : C.ink2 }) + T(W, y - 12, `не закрито ${th(g)}`, { a: 'end', fs: 14, fw: 700, fill: C.orange });
+    s += `<g class="gl">` + (g > 0 ? `<path d="${hbar(wr + 2, y, wl - wr - 2, bh, 8)}" fill="${now ? C.orange : mix(C.orange, C.card, .55)}"/>` : '') + `<rect x="0" y="${y}" width="${f1(Math.min(wr, wl))}" height="${bh}" rx="3" fill="${col}"/></g>`;
+    s += T(16, y + bh / 2 + 6, `набір ${th(rc)}`, { fs: 16, fw: 700, fill: on });
+    s += T(wl, y + bh + 20, `втрати ${th(ls)}`, { a: 'end', fs: 12, fw: 600 });
+    s += hit(0, y, wl, bh, tipH(`${K.period} ${yr}`) + tipRow(col, th(rc), 'набір') + tipRow(C.orange, th(ls), 'втрати') + `<div class="h">покриття ${pct(rc / ls * 100)}, не закрито ${th(g)}</div>`);
   });
-  const oc = recOct, step = Math.min(120, (W - lw - 48) / Math.max(1, oc.length - 1)), mnv = Math.min(...oc.map(o => o[1])), mxv = Math.max(...oc.map(o => o[1])), xs = i => lw + 16 + i * step, yv = v => mt + 60 - (v - mnv) / Math.max(1, mxv - mnv) * 30;
-  s += L(0, mt - 20, W, mt - 20, C.stroke) + T(0, mt + 4, 'Набір у жовтні, тис.', { fs: 12, fw: 600, fill: C.ink3 });
-  s += poly(oc.map(([, v], i) => [xs(i), yv(v)]), C.lime, { w: 2 });
-  oc.forEach(([yr, v], i) => s += `<circle cx="${f1(xs(i))}" cy="${f1(yv(v))}" r="4" fill="${i === oc.length - 1 ? C.lime : C.card}" stroke="${C.lime}" stroke-width="2"/>` + T(xs(i) + 10, yv(v) + 4, nf(v, v % 1 ? 1 : 0), { fs: 13, fw: 700, fill: C.ink, halo: C.card }) + T(xs(i), H - 6, String(yr), { a: 'middle', fs: 12 }));
   el.innerHTML = s + '</svg>';
 });
 
@@ -698,8 +689,8 @@ NZ.chart('#c-oil', el => {
   let s = open(W, H, 'Нафтогазові доходи рф на місяць по роках, з трендом');
   tk.list.forEach(t => s += L(Lp, y(t), W - R, y(t), t ? C.grid : C.axis) + T(Lp - 8, y(t) + 4, nf(t, 1), { a: 'end', fs: 12, fill: C.ink3 }));
   s += `<g class="gb">`; oil.forEach((o, i) => s += `<path d="${vbar(cx(i) - bw / 2, y(0), y(o.v), bw, 4)}" fill="${i === n - 1 ? C.violet : C.prev}"/>`); s += `</g>`;
-  oil.forEach((o, i) => s += T(cx(i), y(o.v) - 8, nf(o.v, 2), { a: 'middle', fs: 13, fw: 700, fill: i === n - 1 ? C.ink : C.ink2, cls: 'fade' }) + T(cx(i), H - 8, o.y, { a: 'middle', fs: 12, fw: i === n - 1 ? 700 : 500, fill: i === n - 1 ? C.ink : C.ink2 }));
   s += poly([[cx(0) - bw / 2, y(b - .5 * k)], [cx(n - 1) + bw / 2, y(b + k * (n - .5))]], C.violet, { w: 2, dash: '6 5', cls: 'fade' });
+  oil.forEach((o, i) => s += T(cx(i), y(o.v) - 8, nf(o.v, 2), { a: 'middle', fs: 13, fw: 700, fill: i === n - 1 ? C.ink : C.ink2, halo: C.card, cls: 'fade' }) + T(cx(i), H - 8, o.y, { a: 'middle', fs: 12, fw: i === n - 1 ? 700 : 500, fill: i === n - 1 ? C.ink : C.ink2 }));
   oil.forEach((o, i) => s += hit(Lp + band * i, top, band, ph, tipH(o.y + (o.partial ? `, ${OG.period}` : '')) + tipRow(i === n - 1 ? C.violet : C.prev, nf(o.v, 2) + ' трлн ₽', 'на місяць')));
   el.innerHTML = s + '</svg>';
 });
@@ -728,6 +719,7 @@ NZ.chart('#c-fnb', el => {
 $('#tyl-lead').innerHTML = `Скандал — це коли систему <b>ловлять</b>. І ловлять частіше: вироків ВАКС у I півріччі ${h1Keys[1]}-го ${ratio(h1b, h1a)}, ніж у I півріччі ${h1Keys[0]}-го.<span class="meta">антикорупційний лічильник · НБУ</span>`;
 $('#vaks-n').innerHTML = `${H.verdicts[vaksLastY].total}<small>вироків за ${vaksLastY}-й</small>`;
 $('#vaks-d').innerHTML = `<b>${ratio(H.verdicts[vaksLastY].total, H.verdicts[vaksFirstY].total)}</b>, ніж у ${vaksFirstY}-му`;
+$('#vaks-aha').innerHTML = `За I півріччя ${h1Keys[1]}-го — <b>${h1b} ${plural(h1b, ['вирок', 'вироки', 'вироків'])}</b>. За I півріччя ${h1Keys[0]}-го було ${h1a}.`;
 NZ.chart('#c-vaks', el => {
   const W = el.clientWidth, Hh = 200, top = 28, B = 28, ph = Hh - top - B, groupGap = 32, n = vaks.length, ny = vaksYears.length, band = (W - groupGap) / n, bw = Math.min(56, band * .56), max = ticks(Math.max(...vaks.map(v => v[1])) * 1.1, 4).max, y = v => top + ph - v / max * ph;
   const cx = i => band * i + band / 2 + (i >= ny ? groupGap : 0);
@@ -795,7 +787,7 @@ $('#final-bars').innerHTML = [
     for (let k = 0; k < sec; k++) timers.push(setTimeout(() => cnt.textContent = sec - k, k * 1000));
     timers.push(setTimeout(() => { if (i === 8) stop(true); else phase(i + 1); }, sec * 1000));
   };
-  const stop = done => { on = false; clear(); ring.className = 'ring'; cnt.textContent = ''; arc.style.transition = 'none'; arc.style.strokeDashoffset = 1; b.textContent = done ? 'Ще раз' : 'Почати'; b.classList.remove('stop'); t.textContent = done ? 'Молодець.' : 'Подихай разом із точкою'; s.textContent = done ? 'Тепер можна глянути цифри. Вони спокійні.' : 'Вдих 4 секунди, пауза 4, видих 6. Три кола — і стане легше.'; };
+  const stop = done => { on = false; clear(); ring.className = 'ring'; cnt.textContent = ''; arc.style.transition = 'none'; arc.style.strokeDashoffset = 1; b.textContent = done ? 'Ще раз' : 'Почати'; b.classList.remove('stop'); t.textContent = done ? 'Молодець.' : 'Подихай разом із точкою'; s.textContent = done ? 'Тепер можна глянути цифри. Вони спокійні.' : 'Вдих 4 секунди, пауза 4, видих 6'; };
   b.onclick = () => { if (on) return stop(false); on = true; round = 0; b.textContent = 'Зупинити'; b.classList.add('stop'); phase(0); };
 })();
 

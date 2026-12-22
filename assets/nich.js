@@ -83,7 +83,6 @@
       <div class="brand"><span data-cu-home></span><a class="logo" href="./" aria-label="Перемогіум — на головну">${LOGO}</a></div>
       <nav class="nav" aria-label="Розділи">${navHTML}</nav>
       <div class="tr">
-        <div class="hlive" title="Свинособак з опівночі за Києвом — оцінка за темпом минулої доби" hidden><i class="pulse"></i><span>з опівночі</span><b data-tick>0</b><span>свинособак</span></div>
         <a class="tbtn sup" href="${SUPPORT.url}" target="_blank" rel="noopener" title="Підтримати проєкт"><img src="assets/monobank.svg" alt="" width="16" height="16"><span>Підтримати</span></a>
         <button class="tbtn th" id="theme" type="button" aria-label="Змінити тему"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg><span>${root.dataset.theme === 'light' ? 'Темна тема' : 'Світла тема'}</span></button>
       </div>
@@ -112,13 +111,13 @@
     </div>`;
   }
 
-  /* ================= Живий лічильник у шапці ================= */
+  /* ================= Живий лічильник (на головній, у блоці «Видихни») ================= */
   const P = window.PEREMOGIUM_DATA?.personnel;
   const perSec = P?.daily?.values?.length ? P.daily.values.at(-1) / 86400 : 0;
   const kyivSec = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()); const g = k => +p.find(x => x.type === k).value; return g('hour') * 3600 + g('minute') * 60 + g('second'); };
   const liveNow = () => Math.floor(kyivSec() * perSec);
   if (perSec) {
-    $$('.hlive').forEach(e => e.hidden = false);
+    $$('.live').forEach(e => e.hidden = false);
     const step = () => $$('[data-tick]').forEach(e => e.textContent = nf(liveNow()));
     step(); setInterval(step, 1000);
   }
