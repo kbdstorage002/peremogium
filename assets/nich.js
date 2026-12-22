@@ -89,6 +89,10 @@
     </div>
     <nav class="mnav" aria-label="Розділи">${navHTML}</nav>`;
 
+  /* кнопку «на головну» (/home.js, defer) переносимо з кута сторінки до логотипа */
+  const seatHome = () => { const b = $('.cu-home'), slot = $('[data-cu-home]'); if (b && slot && !slot.contains(b)) slot.append(b); };
+  if (document.readyState === 'complete') seatHome(); else { document.addEventListener('DOMContentLoaded', seatHome); addEventListener('load', seatHome); }
+
   /* підвкладки «Фронту»: пари років будуються з даних (assets/years.js) */
   const sub = $('[data-subtabs]');
   if (sub && FRONT.includes(page)) {

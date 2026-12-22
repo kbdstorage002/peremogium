@@ -32,12 +32,16 @@
 <link rel="stylesheet" href="assets/nich.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
+<script>/* кнопку «на головну» — до логотипа, а не поверх нього (як у nich.js) */
+addEventListener('DOMContentLoaded', () => { const b = document.querySelector('.cu-home'), slot = document.querySelector('[data-cu-home]'); if (b && slot) slot.append(b); });</script>
 <style>
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; --c: var(--blue);
   background: radial-gradient(900px 600px at 50% -10%, color-mix(in srgb, var(--c) 14%, transparent), transparent 65%), var(--bg); transition: background .6s; }
 .k-front { --c: var(--blue); } .k-loss { --c: var(--orange); } .k-wallet { --c: var(--violet); } .k-npz { --c: var(--yellow); } .k-rec { --c: var(--lime); } .k-tyl { --c: var(--pink); } .k-good { --c: var(--green); }
 .ntop { display: flex; justify-content: space-between; align-items: center; height: 72px; max-width: 1248px; width: 100%; margin: 0 auto; padding: 0 24px; }
 .ntop .brand { display: flex; align-items: center; gap: 6px; }
+.brand .cu-home { position: static; padding: 6px 4px; margin-left: -4px; }
+@media (max-width: 1320px) { .brand .cu-home svg + svg { display: none; } }
 .ntop .logo { display: inline-flex; color: var(--ink); text-decoration: none; }
 .ntop .logo svg { height: 18px; width: auto; display: block; }
 .ntop .close { font-size: var(--f14); font-weight: 600; color: var(--ink2); text-decoration: none; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--stroke); }
