@@ -185,7 +185,7 @@
         <div class="ch"><span id="eq-h"></span><a href="year.html">Детальніше →</a></div>
         <div class="tech" id="tech"></div>
         <div class="aha" id="eq-aha"></div>
-        <p class="src">Смужки — останні 30 днів, пунктир — середнє за них. Праворуч — обрана доба проти цього середнього. Генштаб ЗСУ.</p>
+        <p class="src">Смужки — останні 30 днів, помаранчева лінія — тренд (середнє за 7 днів), пунктир — середнє за 30 днів. Праворуч — обрана доба проти середнього за 30 днів. Генштаб ЗСУ.</p>
       </article>
     </div>
   </section>
@@ -543,19 +543,22 @@ NZ.chart('#c-loss', el => {
   el.innerHTML = s + '</svg>';
 });
 
+let drawTech = () => {};
+NZ.chart('#tech', () => drawTech());   // перемалювати смужки при зміні ширини чи теми
 function tech() {
-  const si = DEC0 + sel, rows = EQS.map(([k, name, ic]) => { const a = dates.map(t => eqAt(k, t)), av = mean(a), v = a[si], r = av ? v / av - 1 : 0; return { k, name, ic, a, av, v, r }; });
+  const si = DEC0 + sel, rows = EQS.map(([k, name, ic]) => { const a = dates.map(t => eqAt(k, t)), av = mean(a), v = a[si], r = av ? v / av - 1 : 0, tr = dates.map(t => mean([0, 1, 2, 3, 4, 5, 6].map(j => eqAt(k, t - j * DAY)))); return { k, name, ic, a, av, v, r, tr }; });
   $('#tech').innerHTML = `<div class="hd"><span></span><span>Що</span><span>${dates.length} днів</span><span>За добу</span><span>До середнього</span></div>` + rows.map(o =>
     `<div class="row ${o.r >= .15 ? 'up' : ''}"><svg class="ic"><use href="#${o.ic}" fill="currentColor"/></svg><span>${o.name}</span><div class="spark" data-k="${o.k}"></div><b>${nf(o.v)}</b><span class="bd ${o.r >= .15 ? 'up' : ''}">${o.r >= 0 ? '+' : '−'}${Math.abs(Math.round(o.r * 100))}%</span></div>`).join('');
-  $$('#tech .spark').forEach(el => {
+  drawTech = () => $$('#tech .spark').forEach(el => {
     NZ.readC();
-    const o = rows.find(r => r.k === el.dataset.k), W = el.clientWidth, Hh = 32, n = o.a.length, band = W / n, bw = Math.max(1.5, band * .62), mx = Math.max(...o.a, 1) * 1.05, y = v => Hh - v / mx * Hh;
+    const o = rows.find(r => r.k === el.dataset.k), W = el.clientWidth, Hh = 32, n = o.a.length, band = W / n, bw = Math.max(1.5, band * .62), mx = Math.max(...o.a, ...o.tr, 1) * 1.05, y = v => Hh - v / mx * Hh;
     let s = open(W, Hh, o.name + ` за ${n} днів`) + `<g class="gb">`;
     o.a.forEach((v, i) => s += `<rect x="${f1(band * i + (band - bw) / 2)}" y="${f1(y(v))}" width="${f1(bw)}" height="${f1(Hh - y(v))}" rx="1" fill="${i === si ? C.orange : C.ink3}" opacity="${i === si ? 1 : .45}"/>`);
-    s += `</g>` + L(0, y(o.av), W, y(o.av), C.ink, { dash: '3 2', op: .7 });
-    o.a.forEach((v, i) => s += hit(band * i, 0, band, Hh, tipH(dm(dates[i])) + tipRow(C.orange, nf(v), o.name) + `<div class="h">середнє за ${n} днів: ${nf(o.av, o.av < 10 ? 1 : 0)}</div>`));
+    s += `</g>` + L(0, y(o.av), W, y(o.av), C.ink, { dash: '3 2', op: .7 }) + poly(o.tr.map((v, i) => [band * i + band / 2, y(v)]), C.orange, { w: 2 });
+    o.a.forEach((v, i) => s += hit(band * i, 0, band, Hh, tipH(dm(dates[i])) + tipRow(C.orange, nf(v), o.name) + `<div class="h">тренд, середнє за 7 днів: ${nf(o.tr[i], o.tr[i] < 10 ? 1 : 0)}<br>середнє за ${n} днів: ${nf(o.av, o.av < 10 ? 1 : 0)}</div>`));
     el.innerHTML = s + '</svg>';
   });
+  drawTech();
   // БпЛА з 1 січня проти того самого періоду минулого року
   const ytd = y => { let s = 0; for (let t = Date.UTC(y, 0, 1); t <= Date.UTC(y, MO, lastDay); t += DAY) s += eqAt('uav_systems', t); return s; };
   const uC = ytd(CUR), uP = ytd(PREV);
