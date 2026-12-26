@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:27:21.921Z",
+  "generatedAt": "2026-12-26T05:45:30.238Z",
   "years": [
     2022,
     2023,
@@ -8,7 +8,7 @@
     2026
   ],
   "personnel": {
-    "source": "Генштаб ЗСУ (через russianwarship.rip)",
+    "source": "Генштаб ЗСУ (через russianwarship.rip; зведення за 2026-12-26 — з Telegram-каналу Генштабу)",
     "unit": "осіб",
     "monthly": {
       "2022": [
@@ -84,12 +84,12 @@
     "partial": {
       "2026": {
         "month": 12,
-        "value": 46252,
-        "asOf": "2026-12-25"
+        "value": 47267,
+        "asOf": "2026-12-26"
       }
     },
-    "asOf": "2026-12-25",
-    "totalSinceInvasion": 1704626,
+    "asOf": "2026-12-26",
+    "totalSinceInvasion": 1705641,
     "daily": {
       "start": "2022-02-25",
       "values": [
@@ -1856,7 +1856,8 @@
         1899,
         1538,
         1448,
-        1167
+        1167,
+        1015
       ],
       "estimated": [
         0,
@@ -3171,7 +3172,8 @@
       410,
       1696,
       990,
-      452
+      452,
+      590
     ],
     "start": "2025-01-01",
     "vehicles_fuel_tanks": [
@@ -3897,7 +3899,8 @@
       279,
       320,
       164,
-      142
+      142,
+      155
     ],
     "artillery_systems": [
       20,
@@ -4622,7 +4625,8 @@
       12,
       41,
       17,
-      4
+      4,
+      6
     ],
     "armoured_fighting_vehicles": [
       13,
@@ -5347,7 +5351,8 @@
       82,
       20,
       52,
-      9
+      9,
+      7
     ],
     "tanks": [
       4,
@@ -6072,7 +6077,8 @@
       8,
       1,
       33,
-      4
+      4,
+      3
     ],
     "mlrs": [
       0,
@@ -6796,6 +6802,7 @@
       1,
       0,
       1,
+      0,
       0,
       0
     ],
@@ -7522,7 +7529,8 @@
       0,
       0,
       0,
-      2
+      2,
+      1
     ],
     "special_military_equip": [
       3,
@@ -8247,16 +8255,17 @@
       5,
       2,
       0,
-      7
+      7,
+      0
     ],
     "totals": {
-      "uav_systems": 654422,
-      "vehicles_fuel_tanks": 193588,
-      "artillery_systems": 53906,
-      "armoured_fighting_vehicles": 26535,
-      "tanks": 12614,
+      "uav_systems": 655012,
+      "vehicles_fuel_tanks": 193743,
+      "artillery_systems": 53912,
+      "armoured_fighting_vehicles": 26542,
+      "tanks": 12617,
       "mlrs": 2363,
-      "aa_warfare_systems": 1824,
+      "aa_warfare_systems": 1825,
       "special_military_equip": 5065
     }
   },
