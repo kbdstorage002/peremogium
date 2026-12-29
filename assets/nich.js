@@ -117,7 +117,7 @@
     </div>`;
   }
 
-  /* ================= Живий лічильник (на головній, у блоці «Видихни») ================= */
+  /* ================= Живий лічильник (на «Коротко»; смужку сьогоднішнього дня малює й головна) ================= */
   const P = window.PEREMOGIUM_DATA?.personnel;
   const perSec = P?.daily?.values?.length ? P.daily.values.at(-1) / 86400 : 0;
   const kyivSec = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()); const g = k => +p.find(x => x.type === k).value; return g('hour') * 3600 + g('minute') * 60 + g('second'); };
