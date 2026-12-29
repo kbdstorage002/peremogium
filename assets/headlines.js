@@ -158,7 +158,7 @@
     });
   }
 
-  // ================= Тил =================
+  // ================= Наш тил =================
   if (TY) {
     const H = TY.hacc, yrs = Object.keys(H.verdicts).map(Number).sort(), ly = yrs.at(-1);
     const hr = H.h1[CUR] / H.h1[PREV], hpct = Math.round(Math.abs(hr - 1) * 100);
@@ -166,14 +166,14 @@
       ? ` У першому півріччі ${CUR}-го — ${hpct ? `ще на ${hpct}% більше` : 'стільки ж'}, ніж торік: ${H.h1[CUR]} проти ${H.h1[PREV]}.`
       : ` У першому півріччі ${CUR}-го — ${H.h1[CUR]} проти ${H.h1[PREV]} торік.`;
     add({
-      id: 'hacc', section: 'Тил', href: 'tyl.html', color: C.tyl, tone: 'good',
+      id: 'hacc', section: 'Наш тил', href: 'tyl.html', color: C.tyl, tone: 'good',
       big: String(H.verdicts[ly].total), unit: `вироків ВАКС за ${ly}`,
       text: `Найбільше за всю історію антикорупційного суду.${h1Txt} Скандали — це коли систему ловлять.`,
       src: 'ВАКС, TI Ukraine',
     });
     const A = TY.aid;
     add({
-      id: 'aid', section: 'Тил', href: 'tyl.html#aid', color: C.aid, tone: 'good',
+      id: 'aid', section: 'Наш тил', href: 'tyl.html#aid', color: C.aid, tone: 'good',
       big: `≈€${A.total}`, unit: 'млрд допомоги',
       text: `Стільки партнери виділили Україні з 2022 року, з них €${A.military} млрд — військова. У вересні–жовтні ${CUR}-го виділення були приблизно на дві третини більші, ніж рік тому.`,
       src: 'Kiel Institute',
@@ -185,7 +185,7 @@
     const pre = R['2022-02-01'] ?? R['2022-01-01'];
     const d = new Date(lastK + 'T00:00:00Z');
     add({
-      id: 'reserves', section: 'Тил', href: 'tyl.html#economy', color: C.tyl, tone: 'good',
+      id: 'reserves', section: 'Наш тил', href: 'tyl.html#economy', color: C.tyl, tone: 'good',
       big: '$' + dec(v / 1000, 1), unit: 'млрд резервів НБУ',
       text: `Міжнародні резерви на ${d.getUTCDate()} ${MGEN[d.getUTCMonth()]} ${d.getUTCFullYear()}${ya ? ` — ${v >= ya ? 'більше' : 'менше'}, ніж рік тому ($${dec(ya / 1000, 1)} млрд)` : ''}${pre ? `, і ${v > pre ? 'значно більше' : 'менше'}, ніж перед вторгненням ($${dec(pre / 1000, 1)} млрд)` : ''}.`,
       src: 'НБУ',
@@ -194,7 +194,7 @@
   if (TY?.ports) {
     const P = TY.ports, pc = P.h1.changePct;
     add({
-      id: 'ports', section: 'Тил', href: 'tyl.html#economy', color: C.tyl, tone: pc >= 0 ? 'good' : 'honest',
+      id: 'ports', section: 'Наш тил', href: 'tyl.html#economy', color: C.tyl, tone: pc >= 0 ? 'good' : 'honest',
       big: dec(P.h1[CUR], 1), unit: 'млн т через порти',
       text: `Стільки вантажів обробили наші морські порти за перше півріччя ${CUR}-го — ${pc ? `на ${Math.abs(pc)}% ${pc > 0 ? 'більше' : 'менше'}, ніж` : 'стільки ж, як і'} торік, попри атаки в середньому раз на ${P.attacksEveryDays} днів.`,
       src: 'АМПУ',

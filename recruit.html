@@ -65,7 +65,7 @@ main { --c: var(--lime); }
       </article>
       <article class="card anim">
         <div class="ch"><span id="cnt-h"></span></div>
-        <h3>До плану не дотягують навіть офіційні цифри</h3>
+        <h3>За словами міністра план майже виконано, за бюджетами — ні</h3>
         <div id="counts" style="margin-top:12px"></div>
         <div class="aha" id="ahaB"></div>
         <details class="more"><summary>Хто як рахує</summary><div id="moreB"></div></details>
@@ -220,8 +220,9 @@ NZ.chart('#c-fed', el => {
 $('#cnt-h').textContent = `Набір ${CUR}-го з 1 січня за п’ятьма джерелами`;
 const mxC = Math.max(...R.counts2026.map(c => c.v));
 $('#counts').innerHTML = R.counts2026.map(c => `<div class="cnt${c.plan ? ' plan' : ''}"><div class="cnt-h"><span>${esc(c.who)} ${tag(c.kind)}</span><b>${th(c.v)}</b></div><div class="track"><div class="fill" style="width:${c.v / mxC * 100}%"></div></div><div class="cnt-n">${esc(c.to)}</div></div>`).join('');
-$('#ahaB').innerHTML = plan ? `Щоб виконати план, треба <b>≈${th(needPerMonth)} на місяць</b>, а в ${LOC[NM - 1]} підписали ${th(K.oct[CUR])}.` : '';
-$('#moreB').innerHTML = `<p>Російські посадовці зазвичай називають цифри на 10–15% вищі, ніж видно з бюджетів, бо рахують і тих, хто не отримує бонус.${plan ? ` Але навіть за їхнім рахунком до плану ${th(plan)} за ${monthsLeft} ${plural(monthsLeft, ['місяць', 'місяці', 'місяців'])} лишається ${th(plan - rec[CUR])}.` : ''}</p>` + R.counts2026.map(c => `<p><b>${esc(c.who)}:</b> ${esc(c.note)}.</p>`).join('');
+$('#ahaB').innerHTML = plan ? `Щоб виконати план, треба <b>≈${th(needPerMonth)} на місяць</b>, а в ${LOC[NM - 1]} підписали ${th(K.lastMonth[CUR])}` : '';
+const off = R.counts2026.find(c => c.official);
+$('#moreB').innerHTML = `<p>Російські посадовці зазвичай називають цифри на 10–15% вищі, ніж видно з бюджетів, бо рахують і тих, хто не отримує бонус.${off ? ` За словами міністра, ${off.to} набрали вже понад ${th(off.v)}, тобто план майже виконано.` : ''}${plan ? ` За оцінкою Клюге, до плану ${th(plan)} за ${monthsLeft} ${plural(monthsLeft, ['місяць', 'місяці', 'місяців'])} лишається ${th(plan - rec[CUR])}` : ''}</p>` + R.counts2026.map(c => `<p><b>${esc(c.who)}:</b> ${esc(c.note)}.</p>`).join('');
 
 /* ================= Середній бонус ================= */
 $('#hC').textContent = `Бонус за рік +${Math.round(pctCh(bonusYearAgo, bonusNow))}%: людей перекуповують дорожче`;

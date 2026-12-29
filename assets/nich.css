@@ -316,7 +316,7 @@ footer.foot { margin-top: 112px; border-top: 1px solid var(--stroke); padding: 3
 .kinds { display: flex; gap: 8px 16px; flex-wrap: wrap; font-size: var(--f14); color: var(--ink2); margin-top: 24px; max-width: 64ch; }
 .kinds p { width: 100%; }
 .kinds p b { color: var(--ink); }
-/* смужки-рахунки (срекрутинг, Тил) */
+/* смужки-рахунки (срекрутинг, Наш тил) */
 .cnt { padding: 12px 0; border-bottom: 1px solid var(--stroke); }
 .cnt:last-child { border-bottom: 0; }
 .cnt-h { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; font-size: var(--f14); color: var(--ink2); }

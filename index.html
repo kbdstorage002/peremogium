@@ -271,7 +271,7 @@
 
   <!-- ТИЛ -->
   <section class="sec" id="tyl" style="--c:var(--pink)">
-    <div class="sh g12"><h2>Тил</h2><p class="lead" id="tyl-lead"></p></div>
+    <div class="sh g12"><h2>Наш тил</h2><p class="lead" id="tyl-lead"></p></div>
     <div class="g12 cards2 rows">
       <article class="card anim">
         <div class="ch"><span>Вироки ВАКС</span><a href="tyl.html">Детальніше →</a></div>
@@ -598,7 +598,7 @@ NZ.chart('#c-price', el => {
 });
 
 $('#terr-h').textContent = `Окупована площа · ${CUR}`;
-$('#terr-n').innerHTML = `${netCur >= 0 ? '+' : '−'}${nf(Math.abs(Math.round(netCur)))}<small>км² з початку ${CUR}-го</small>`;
+$('#terr-n').innerHTML = `${netCur >= 0 ? '' : '−'}${nf(Math.abs(Math.round(netCur)))}<small>км² з початку ${CUR}-го</small>`;
 $('#terr-d').innerHTML = `<b>у ${nf(slower, 1)} раза повільніше</b>, ніж торік, — захоплене мінус звільнене`;
 const lastT = terrMonths.at(-1);
 $('#terr-aha').className = 'aha' + (lastT.g - lastT.l < 0 ? ' win' : '');
@@ -622,9 +622,9 @@ NZ.chart('#c-terr', el => {
   s += `<g class="gt">`; terrMonths.forEach((o, i) => s += `<path d="${vbar(cx(i) - bw / 2, y(0), y(-o.l), bw)}" fill="${o.partial ? 'url(#hatchG)' : C.green}"/>`); s += `</g>`;
   s += poly(mav.map((m, i) => m == null ? null : [cx(i), y(m)]).filter(Boolean), C.ink, { w: 2 });
   const ln = net.at(-1);
-  if (ln < 0) s += note(cx(n - 1), y(-lastT.l), [`−${nf(Math.round(-ln))} км²`, lastT.partial ? `1–${+lastT.asOf.slice(8, 10)} ${GEN[lastT.m]}` : MONF[lastT.m]], { dx: -10, dy: 30, a: 'end', c: C.green, dot: false });
+  if (ln < 0) s += note(cx(n - 1), y(-lastT.l), [`+${nf(Math.round(-ln))} км² наші`, lastT.partial ? `1–${+lastT.asOf.slice(8, 10)} ${GEN[lastT.m]}` : MONF[lastT.m]], { dx: -10, dy: 30, a: 'end', c: C.green, dot: false });
   terrMonths.forEach((o, i) => { if (o.m % 6 === 0 || i === n - 1) s += T(cx(i), H - 16, MON[o.m], { a: 'middle', fs: 12 }); });
-  terrMonths.forEach((o, i) => s += hit(Lp + band * i, top - 10, band, ph + 10, tipH(`${MONF[o.m]} ${o.y}${o.partial ? `, до ${+o.asOf.slice(8, 10)}-го` : ''}`) + tipRow(C.blue, nf(o.g, 1) + ' км²', 'захопила рф') + tipRow(C.green, nf(o.l, 1) + ' км²', 'звільнили сили оборони') + `<div class="h">різниця: ${net[i] >= 0 ? '+' : '−'}${nf(Math.abs(net[i]), 1)} км²</div>`));
+  terrMonths.forEach((o, i) => s += hit(Lp + band * i, top - 10, band, ph + 10, tipH(`${MONF[o.m]} ${o.y}${o.partial ? `, до ${+o.asOf.slice(8, 10)}-го` : ''}`) + tipRow(C.blue, nf(o.g, 1) + ' км²', 'захопила рф') + tipRow(C.green, nf(o.l, 1) + ' км²', 'звільнили сили оборони') + `<div class="h">різниця: +${nf(Math.abs(net[i]), 1)} км²${net[i] < 0 ? ' на нашу користь' : ''}</div>`));
   el.innerHTML = s + '</svg>';
 });
 
@@ -718,7 +718,7 @@ NZ.chart('#c-fnb', el => {
   el.innerHTML = s + '</svg>';
 });
 
-/* ================= Тил ================= */
+/* ================= Наш тил ================= */
 $('#tyl-lead').innerHTML = `Скандал — це коли систему <b>ловлять</b>. І ловлять частіше: вироків ВАКС у I півріччі ${h1Keys[1]}-го ${ratio(h1b, h1a)}, ніж у I півріччі ${h1Keys[0]}-го.<span class="meta">антикорупційний лічильник · НБУ</span>`;
 $('#vaks-n').innerHTML = `${H.verdicts[vaksLastY].total}<small>вироків за ${vaksLastY}-й</small>`;
 $('#vaks-d').innerHTML = `<b>${ratio(H.verdicts[vaksLastY].total, H.verdicts[vaksFirstY].total)}</b>, ніж у ${vaksFirstY}-му`;

@@ -1,4 +1,4 @@
-// «Тил»: чи працює наш бік. Дані, які не тягнуться автоматично, оновлюються вручну.
+// «Наш тил»: чи працює наш бік. Дані, які не тягнуться автоматично, оновлюються вручну.
 // Курс, інфляція й резерви — автоматично з НБУ (data/nbu.js, scripts/update-nbu.mjs).
 //
 // Три види цифр, як і на інших сторінках:
@@ -13,7 +13,7 @@
 //   • порти — щомісяця, дані АМПУ;
 //   • Kiel — після кожного випуску Ukraine Support Tracker (раз на 1–2 місяці).
 window.TYL_DATA = {
-  asOf: '2026-12-07',
+  asOf: '2026-12-29',
   refresh: { every: 'раз на 1–2 місяці', maxDays: 75 },   // мітка свіжості на сторінці й нагадування в Actions
 
   // ================= Антикорупційний лічильник =================
@@ -26,6 +26,8 @@ window.TYL_DATA = {
     },
     // Перше півріччя: порівняння однакових періодів
     h1: { 2025: 52, 2026: 65, convicted2026: 82, acquitted2026: 8 },
+    // Поточний рік до публікації звіту ВАКС: підрахунок журналістів, тому окремо від verdicts
+    ytd: { year: 2026, total: 131, plea: 61, acquit: 7, asOf: '21 грудня', who: '«Главком»', kind: 'estimate' },
     // З вересня 2019 по вересень 2026
     sinceStart: { verdicts: 431, guilty: 398, acquit: 33, persons: 601, plea: 211, asOf: 'вересень 2026' },
     // Справи, що чекають розгляду (залишок на кінець періоду)
@@ -63,10 +65,10 @@ window.TYL_DATA = {
     { q: 'IV кв. 2025', v: 3.0 },
     { q: 'I кв. 2026', v: -0.6 },
     { q: 'II кв. 2026', v: 0.4 },
-    { q: 'III кв. 2026', v: -0.7 },
+    { q: 'III кв. 2026', v: -0.8 },
   ],
   gdpYear: { 2025: 1.8 },
-  gdpNote: 'III кв. 2026 — оперативна оцінка Держстату від 4 листопада 2026, у грудні її уточнять. II кв. 2026 у різних публікаціях 0,4% і 0,6%.',
+  gdpNote: 'III кв. 2026 — уточнена оцінка Держстату від 10 грудня 2026 (спершу було −0,7%). II кв. 2026 у різних публікаціях 0,4% і 0,6%.',
 
   // Морські порти (АМПУ)
   ports: {
@@ -96,7 +98,8 @@ window.TYL_DATA = {
     { title: 'Forbes.ua: ВВП України в IV кварталі 2025 зріс на 3,0% (Держстат)', url: 'https://forbes.ua/news/vvp-ukraini-u-chetvertomu-kvartali-2025-roku-zris-na-30-derzhstat-04022026-36064' },
     { title: 'Forbes.ua: ВВП у III кварталі 2025 зріс на 2,1% (Держстат)', url: 'https://forbes.ua/news/realniy-vvp-ukraini-zris-na-21-u-tretomu-kvartali-za-9-misyatsiv-na-13-10122025-34747' },
     { title: 'Інтерфакс-Україна: ВВП у II кварталі 2025 — 0,8%', url: 'https://interfax.com.ua/news/economic/1106055.html' },
-    { title: 'Forbes.ua: ВВП України в III кварталі 2026 скоротився на 0,7% (Держстат)', url: 'https://forbes.ua/news/vvp-ukrayini-v-tretyomu-kvartali-skorotivsia-na-07-derzstat-04112026-43507' },
+    { title: 'Інтерфакс-Україна: ВВП у III кварталі 2026 — уточнено до −0,8% (Держстат)', url: 'https://interfax.com.ua/news/economic/1250476.html' },
+    { title: 'Главком: 131 вирок ВАКС у 2026 році станом на 21 грудня', url: 'https://glavcom.ua/country/criminal/polovina-virokiv-za-uhodami-i-bez-realnikh-posadok-koho-i-jak-sudiv-antikoruptsijnij-sud-u-2026-rotsi-1164433.html' },
     { title: 'Forbes.ua: порти за пів року збільшили перевалку на 6% — 42,4 млн т (АМПУ)', url: 'https://forbes.ua/news/ukrainski-porti-za-piv-roku-zbilshili-obsyagi-obrobki-vantazhiv-na-6-do-424-mln-tonn-popri-ataki-rf-16072026-40493' },
     { title: 'Interfax-Україна: морським коридором з 2023 року перевезено 200 млн т', url: 'https://interfax.com.ua/news/economic/1173605.html' },
     { title: 'Kiel Institute: Ukraine Support Tracker', url: 'https://www.kielinstitut.de/research/topics/war-against-ukraine/ukraine-support-tracker/' },

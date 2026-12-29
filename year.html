@@ -298,7 +298,7 @@ const h = (tag, ttl, fig, text) => `<article class="card anim"><span class="tag"
 $('#honest').innerHTML = [
   h('Територія', 'Окупована площа все одно росте', `${sp(tC)} км²<small>у ${CUR}-му</small>`, `Повільніше, ніж торік (${sp(tP)} км² за ${YP}), але з початку ${CUR}-го це ${tC > 839 ? 'більше, ніж уся площа Києва (839 км²)' : `${Math.round(tC / 839 * 100)}% площі Києва (839 км²)`}.`),
   NF >= 1 && h('Інтенсивність', 'Штурми посилюються', `${sp(fullC[maxB])}<small>за ${MONF[maxB]}</small>`, 'Рекордні втрати рф означають і рекордний тиск на наших військових. Фронт тримається ціною величезних зусиль.'),
-  OIL_CUR && oil.lastMonthNote && h('Економіка рф', 'Нафта подорожчала', 'Urals > $100', oil.lastMonthNote),
+  OIL_CUR && oil.lastMonth?.changePct > 0 && h('Економіка рф', 'Восени нафта дала рф більше грошей', `+${oil.lastMonth.changePct}%<small>${oil.lastMonth.name} проти ${PREV}-го</small>`, oil.lastMonthNote),
   h('Дані', 'Свіжі місяці можуть зрости', '105 → 341<small>км²</small>', 'Ми рахуємо за картою DeepState. Частину просувань рф DeepState наносить на карту із запізненням: за липень–вересень 2026-го спершу було 105 км², після уточнення — 341.'),
 ].filter(Boolean).join('');
 $$('#honest > .card').forEach(c => c.style.gridColumn = 'span 6');
@@ -329,7 +329,7 @@ const a = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 $('#srcs').innerHTML = `
   <li><b>Втрати рф</b> — щоденні зведення ${a('https://www.facebook.com/GeneralStaff.ua', 'Генштабу ЗСУ')}, машиночитний архів ${a('https://russianwarship.rip/', 'russianwarship.rip')}. Дані на ${NZ.dateUA(D.personnel.asOf)}. Місяць — накопичений підсумок на 1-ше число наступного місяця мінус підсумок на 1-ше число цього. Це оцінка української сторони; методика однакова для обох років.</li>
   <li><b>Територія</b> — карта ${a('https://deepstatemap.live/', 'DeepState')}. Беремо знімок карти на 1-ше число кожного місяця й рахуємо площу окупованого (разом із Кримом і ОРДЛО); приріст за місяць — різниця двох знімків. Зараз окуповано ${sp(D.territory.occupiedNow)} км² (на ${NZ.dateUA(D.territory.asOf)}). Пізніші уточнення потрапляють у місяць, коли їх нанесли на карту — ${a('https://fakty.com.ua/ua/ukraine/20261008-skilky-terytoriyi-okupuvala-rosiya-u-veresni-2026-roku-statystyka-deepstate/', 'про уточнення DeepState')}.</li>
-  <li><b>Нафтогазові доходи рф</b> — дані Мінфіну рф через ${oil.sources.map(s => a(s.url, esc(s.title))).join(' і ')}. ${OIL_CUR ? `Значення ${PREV} року за той самий період розраховане з опублікованої зміни (${oil.changePct}%).` : 'Значення за повні роки.'} Оновлюється вручну.</li>`;
+  <li><b>Нафтогазові доходи рф</b> — дані Мінфіну рф через ${oil.sources.map(s => a(s.url, esc(s.title))).join(', ')}. ${OIL_CUR ? `Значення ${PREV} року за той самий період розраховане з опублікованої зміни (${oil.changePct}%).` : 'Значення за повні роки.'} Оновлюється вручну.</li>`;
 
 NZ.done({ asOf: NZ.dateUA(D.personnel.asOf) });
 })();

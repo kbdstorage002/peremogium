@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тил · Перемогіум</title>
+<title>Наш тил · Перемогіум</title>
 <meta name="description" content="Наш бік у цифрах: скільки корупціонерів засудив антикорупційний суд, як тримаються гривня, резерви й порти, скільки допомоги виділили партнери. І чесно — що не так добре.">
 <link rel="canonical" href="https://calmnessuniverse.art/peremogium/tyl.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Перемогіум">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:url" content="https://calmnessuniverse.art/peremogium/tyl.html">
-<meta property="og:title" content="Тил · Перемогіум">
+<meta property="og:title" content="Наш тил · Перемогіум">
 <meta property="og:description" content="Наш бік у цифрах: антикорупційний суд, гривня, резерви, порти й допомога партнерів.">
 <meta property="og:image" content="https://calmnessuniverse.art/peremogium/assets/og/tyl.png">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@ main { --c: var(--pink); }
   <section class="phead g12">
     <div class="t">
       <div class="eyebrow">Наш бік · чи працює те, що має працювати</div>
-      <h1>Тил</h1>
+      <h1>Наш тил</h1>
       <p class="lede">Скандал означає, що систему <b>ловлять</b>, а не що все пропало. Суди, гривня, резерви, порти й партнери — у цифрах.</p>
       <div class="kinds"><p>Курс, інфляція й резерви — щодня від НБУ, решта — зі звітів ВАКС, НАБУ, Держстату, АМПУ й Kiel Institute.</p><span><span class="tagk fact">факт</span> опубліковано як є</span><span><span class="tagk">оцінка</span> дослідників</span><span><span class="tagk der">розрахунок</span> наш, з чужих цифр</span></div>
     </div>
@@ -197,7 +197,7 @@ NZ.chart('#c-verd', el => {
   el.innerHTML = s + '</svg>';
 });
 const S = H.sinceStart;
-$('#ahaVerd').innerHTML = `За ${lastVY}-й — <b>${H.verdicts[lastVY].total} вироків</b>, найбільше за всю історію суду. Систему не просто «ловлять у новинах» — її доводять до вироку.`;
+$('#ahaVerd').innerHTML = `За ${lastVY}-й — <b>${H.verdicts[lastVY].total} вироків</b>, найбільше за всю історію суду. Систему не просто «ловлять у новинах» — її доводять до вироку.${H.ytd ? ` У ${H.ytd.year}-му на ${H.ytd.asOf} — уже <b>${H.ytd.total}</b> (підрахунок: ${H.ytd.who}), але ${H.ytd.plea} з них — за угодами.` : ''}`;
 $('#moreVerd').innerHTML = `<p>Від початку роботи суду (вересень 2019) — <b>${S.verdicts} ${plural(S.verdicts, ['вирок', 'вироки', 'вироків'])} щодо ${S.persons} ${plural(S.persons, ['особи', 'осіб', 'осіб'])}</b>: ${S.guilty} обвинувальних і ${S.acquit} виправдувальних (${esc(S.asOf)}).</p><p>Серед засуджених — ${H.topConvicted.slice(0, 4).map(esc).join(', ')}.</p>`;
 
 /* ================= Від розслідування до вироку ================= */
@@ -304,7 +304,7 @@ NZ.chart('#c-gdp', el => {
 const NOTES = [
   { t: 'Угоди замість тюрми', h: `Реальні строки — лише в ${H.realTermsInPleaCases} справах за угодами`, p: `${H.plea12m.shareNow}% обвинувальних вироків — угоди зі слідством. Часто це штраф чи внесок на ЗСУ, а не тюрма.` },
   { t: 'Черга і строки давності', h: `${H.backlog.at(-1).v} ${plural(H.backlog.at(-1).v, ['справа чекає', 'справи чекають', 'справ чекають'])} розгляду`, p: `Справу розглядають майже 4 роки, тож через строки давності за рік від відповідальності звільнили ${H.statuteFreed.now} ${plural(H.statuteFreed.now, ['особу', 'особи', 'осіб'])} (торік — ${H.statuteFreed.before}).` },
-  { t: 'Економіка', h: 'ВВП біля нуля, ціни прискорились', p: 'Тил тримається, але йому важко — і це варто знати.' },
+  { t: 'Економіка', h: 'ВВП біля нуля, ціни прискорились', p: 'Наш тил тримається, але йому важко — і це варто знати.' },
 ];
 $('#notes').innerHTML = NOTES.map(n => `<article class="card"><span class="tag">${n.t}</span><h3>${n.h}</h3><p>${n.p}</p></article>`).join('');
 

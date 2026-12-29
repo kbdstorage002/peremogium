@@ -12,7 +12,7 @@ import vm from 'node:vm';
 const FILES = [
   { file: 'data/manual.json', name: 'Нафтогазові доходи рф (головна, «Гаманець рф»)', how: 'Мінфін рф, 3–5 числа: oilGas у data/manual.json' },
   { file: 'data/wallet.js', name: '«Гаманець рф»: ФНБ, дефіцит, ставка, інфляція', how: 'Мінфін рф і ЦБ рф, 5–12 числа' },
-  { file: 'data/tyl.js', name: '«Тил»: ВАКС, НАБУ, ВВП, порти, Kiel', how: 'див. коментар на початку data/tyl.js' },
+  { file: 'data/tyl.js', name: '«Наш тил»: ВАКС, НАБУ, ВВП, порти, Kiel', how: 'див. коментар на початку data/tyl.js' },
   { file: 'data/recruit.js', name: '«срекрутинг»: оцінки Клюге й «Важных историй»', how: 'janiskluge.substack.com, istories.media' },
 ];
 

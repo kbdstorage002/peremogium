@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:19:34.930Z",
+  "generatedAt": "2026-12-29T17:31:55.695Z",
   "years": [
     2022,
     2023,
@@ -8305,7 +8305,30 @@
     "planOld": 8.92,
     "planNew": 7.58,
     "unit": "трлн руб.",
-    "lastMonthNote": "У листопаді 2026 нафтогазові доходи рф склали 768,6 млрд ₽ — найбільше за місяць у 2026 році. Але за 11 місяців вони на 10% менші, ніж за той самий період 2025-го: рубль міцніший, а нафтовикам доплатили 2 трлн ₽ демпфера.",
+    "lastMonthNote": "Urals подешевшала вдвічі: з ≈$101 за барель у середньому за жовтень до ≈$50 наприкінці грудня. Листопадові доходи рф (768,6 млрд ₽, на 45% більше, ніж у листопаді 2025-го) ще пораховані за жовтневою ціною, тож здешевлення бюджет відчує згодом. За 11 місяців доходи на 10% менші, ніж за той самий період 2025-го.",
+    "lastMonth": {
+      "name": "листопад",
+      "value": 768.6,
+      "changePct": 45
+    },
+    "urals": {
+      "before": 45,
+      "beforeWhen": "наприкінці лютого",
+      "month": 101,
+      "monthWhen": "у жовтні",
+      "now": 50,
+      "nowWhen": "наприкінці грудня"
+    },
+    "forecast": {
+      "value": 7.94,
+      "changePct": -6,
+      "who": "Reuters",
+      "lastMonth": {
+        "name": "грудень",
+        "value": 0.73,
+        "changePct": 63
+      }
+    },
     "sources": [
       {
         "title": "ПРАЙМ",
@@ -8314,6 +8337,22 @@
       {
         "title": "The Moscow Times",
         "url": "https://ru.themoscowtimes.com/2026/12/04/neftegazovye-dohody-rossiyskogo-byudzheta-za-noyabr-2026g-a813649"
+      },
+      {
+        "title": "Коммерсантъ (листопад, ціна Urals для податків)",
+        "url": "https://www.kommersant.ru/doc/9149168"
+      },
+      {
+        "title": "The Moscow Times (Urals ≈$50, дані Argus)",
+        "url": "https://ru.themoscowtimes.com/2026/12/29/cena-rossiyskoy-nefti-vpervye-za-polgoda-upala-nizhe-50-za-barrel-a815170"
+      },
+      {
+        "title": "The Moscow Times (розрахунок Reuters на грудень і весь рік)",
+        "url": "https://ru.themoscowtimes.com/2026/12/23/neftegazovye-dohody-byudzheta-rf-vyrastut-na-63-v-dek-26-25gg-snizyatsya-na-6-za-a814893"
+      },
+      {
+        "title": "The Insider (Urals до війни з Іраном, ≈$45)",
+        "url": "https://theins.ru/news/300999"
       }
     ]
   },

@@ -181,7 +181,7 @@ NZ.chart('#c-fnb', el => {
   LQ.forEach((p, i) => { if (i && i < LQ.length - 1) s += `<circle cx="${f1(pts[i][0])}" cy="${f1(pts[i][1])}" r="3" fill="${C.card}" stroke="${C.violet}" stroke-width="2"/>`; s += `<circle class="hit" cx="${f1(pts[i][0])}" cy="${f1(pts[i][1])}" r="14" data-tip="${esc(tipH('1 ' + p.label.replace('січ', 'січня').replace('жов', 'жовтня').replace('лис', 'листопада')) + tipRow(C.violet, dec(p.v, 2) + ' трлн ₽', 'ліквідний ФНБ'))}"/>`; });
   el.innerHTML = s + '</svg>';
 });
-$('#ahaA').innerHTML = `Якби покривати нинішній дефіцит лише з неї, вистачило б на <b>≈${Math.round(monthsCover)} ${plural(Math.round(monthsCover), ['місяць', 'місяці', 'місяців'])}</b> <span class="tagk der">розрахунок</span>. Тому рф позичає й піднімає податки.`;
+$('#ahaA').innerHTML = `Якби покривати нинішній дефіцит лише з неї, вистачило б на <b>≈${Math.round(monthsCover)} ${plural(Math.round(monthsCover), ['місяць', 'місяці', 'місяців'])}</b> <span class="tagk der">розрахунок</span>. Тому рф позичає й піднімає податки.${F.expected ? ` Чесно: ${F.expected.who} ${F.expected.said} пообіцяв, що ${F.expected.when} «подушка» ${F.expected.v > lN.v ? 'виросте' : 'зменшиться'} до ${dec(F.expected.v)} трлн ₽.` : ''}`;
 $('#moreA').innerHTML = `<p>ФНБ — заначка з нафтових грошей. Ліквідна частина (юані, золото, рублі на рахунках у ЦБ) — те, що можна швидко витратити на дефіцит; решту (акції, облігації, депозити) — ні. Увесь ФНБ — ${dec(F.total, 2)} трлн ₽ (${dec(F.totalPctGdp)}% ВВП). Дефіцит зараз ≈${dec(defMonth, 2)} трлн ₽ на місяць.</p>`;
 
 /* ================= Нафтогаз ================= */
@@ -189,7 +189,7 @@ if (oilRows.length) {
   const nowV = oilRows.at(-1).v;
   $('#hB').textContent = `Нафта й газ дають на ${Math.round((1 - nowV / oilTop.v) * 100)}% менше, ніж у ${oilTop.y}-му`;
   $('#ahaB').innerHTML = `Зараз — <b>${dec(nowV, 2)} трлн ₽ на місяць</b>: міцний рубль, доплати нафтовикам, санкції й знижки на російську нафту.`;
-  $('#moreB').innerHTML = `<p>${CUR} — за ${OG.period}, тому стовпчик заштрихований. ${esc(OG.lastMonthNote || '')}</p>`;
+  $('#moreB').innerHTML = `<p>${CUR} — за ${OG.period}, тому стовпчик заштрихований. ${esc(OG.lastMonthNote || '')}</p>` + (OG.forecast ? `<p>За розрахунком ${esc(OG.forecast.who)}, за весь ${OG.year}-й вийде ≈${dec(OG.forecast.value, 2)} трлн ₽: на ${Math.abs(OG.forecast.changePct)}% ${OG.forecast.changePct < 0 ? 'менше' : 'більше'}, ніж за ${OG.year - 1}-й${OG.forecast.value > OG.planNew ? ', але більше за урізаний план' : ''}.${OG.forecast.lastMonth ? ` Сам ${OG.forecast.lastMonth.name} має дати ≈${dec(OG.forecast.lastMonth.value, 2)} трлн ₽, на ${Math.abs(OG.forecast.lastMonth.changePct)}% ${OG.forecast.lastMonth.changePct < 0 ? 'менше' : 'більше'}, ніж торік. Офіційний підсумок Мінфін рф опублікує в січні.` : ''}</p>` : '');
   NZ.chart('#c-oil', el => {
     const Wd = el.clientWidth, Hh = 240, top = 28, B = 28, ph = Hh - top - B, n = oilRows.length, band = Wd / n, bw = Math.min(64, band * .58), max = ticks(oilTop.v * 1.12, 3).max, y = v => top + ph - v / max * ph, cx = i => band * i + band / 2;
     let s = open(Wd, Hh, 'Нафтогазові доходи рф, трлн рублів на місяць: ' + oilRows.map(r => `${r.y}${r.part ? ` (${OG.period})` : ''} — ${dec(r.v, 2)}`).join('; ')) + `<defs><pattern id="hatchO" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${mix(C.violet, C.card, .35)}"/><rect width="3" height="6" fill="${C.violet}"/></pattern></defs>`;
@@ -258,7 +258,7 @@ NZ.chart('#c-infl', el => {
 /* ================= Як читати ================= */
 const NOTES = [
   { t: 'Грошей поки вистачає', h: 'Банкрутства завтра не буде', p: 'Держборг рф — ≈16% ВВП (2025, Мінфін рф), тож позичати вона може ще довго. Це не про «скоро все», а про те, що війна щороку дорожча.' },
-  { t: 'Нафта може подорожчати', h: 'Один місяць може змінити картину', p: 'Коли нафта дорожчає, доходи рф швидко відновлюються. Тому дивимось на рік, а не на місяць.' },
+  { t: 'Ціна нафти стрибає', h: 'Один місяць може змінити картину', p: (OG?.urals ? `${cap(OG.urals.beforeWhen)} ${OG.year}-го Urals коштувала ≈$${OG.urals.before} за барель, ${OG.urals.monthWhen} — ≈$${OG.urals.month}, ${OG.urals.nowWhen} — ≈$${OG.urals.now}. ` : '') + 'Коли нафта дорожчає, доходи рф швидко відновлюються. Тому дивимось на рік, а не на місяць.' },
   { t: 'Це їхні цифри', h: 'Мінфін і Росстат рф', p: 'Незалежної статистики немає, а реальна інфляція, на думку частини економістів, вища. Беремо офіційні цифри навмисно: якщо навіть вони показують проблеми, проблеми справжні.' },
 ];
 $('#notes').innerHTML = NOTES.map(n => `<article class="card"><span class="tag">${n.t}</span><h3>${n.h}</h3><p>${n.p}</p></article>`).join('');
