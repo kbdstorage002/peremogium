@@ -26,6 +26,7 @@
 <script src="data/data.js"></script>
 <script src="assets/years.js"></script>
 <link rel="stylesheet" href="assets/nich.css">
+<link rel="stylesheet" href="assets/ink.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <style>
@@ -55,6 +56,15 @@ main { --c: var(--orange); }
 .dot.rec { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--ink); }
 .boom { position: absolute; z-index: 6; transform: translate(-50%, -50%); font-size: clamp(16px, 2.2vw, 24px); line-height: 1; pointer-events: none; animation: pop .4s .3s both cubic-bezier(.2,1.6,.4,1); }
 @keyframes pop { from { transform: translate(-50%, -50%) scale(0); } to { transform: translate(-50%, -50%) scale(1); } }
+/* плакат тушшю */
+#view.paper { background: none; }
+#view.paper .panel { border: 0; border-radius: 0; }
+#view.paper .month-layout { align-items: stretch; }
+#view.paper .dot:not(.rec) { box-shadow: 0 0 0 1.5px var(--card); }
+#view.paper .month-layout .dot, #view.paper .mini .cal { filter: url(#ink-soft); }
+#view.paper .mini { border-radius: 0; background: none; border-color: transparent; }
+#view.paper .mini.best { border: 2px solid var(--ink); box-shadow: none; }
+#view.paper .side .aha { margin-top: 24px; }
 /* роки поруч */
 .rgrid { gap: 4px; }
 .rgrid .cell { border-radius: 10px; }
@@ -111,7 +121,7 @@ main { --c: var(--orange); }
     <div class="t">
       <div class="eyebrow">Фронт · календар</div>
       <h1>Календар втрат рф</h1>
-      <p class="lede">Кожен день — коло: що більше й яскравіше, то більше втрат. Місяць, рік або той самий місяць в усі роки війни поруч.</p>
+      <p class="lede">Кожен день — коло: що воно більше, то більше втрат. Місяць, рік або той самий місяць в усі роки війни поруч.</p>
     </div>
     <div class="k"><div class="kcard"><div class="kl">Рекорд війни за добу</div><div class="kn" id="k-n" data-count></div><p id="k-p"></p></div></div>
   </section>
@@ -137,6 +147,7 @@ main { --c: var(--orange); }
 <div class="ctip" id="ctip" role="tooltip"></div>
 
 <script src="assets/nich.js"></script>
+<script src="assets/ink.js"></script>
 <script>
 (() => {
 const D = window.PEREMOGIUM_DATA;
@@ -169,7 +180,8 @@ const YEARS = [...new Set([...byDate.keys()].map(k => +k.slice(0, 4)))];
 // Колір за величиною втрат: блідий помаранчевий (мінімум за весь період) → яскравий (рекорд). Кольори — з теми.
 const C = NZ.C; NZ.readC();
 const MIN = Math.min(...VALS);
-const heat = v => NZ.mix(C.orange, C.card2, .18 + .82 * Math.max(0, Math.min(1, (v - MIN) / (MAX - MIN))) ** 1.2);
+// На плакаті кола майже однаково чорні (щоб число читалося), величину показує розмір.
+const heat = v => NZ.mix(C.orange, C.card2, .75 + .25 * Math.max(0, Math.min(1, (v - MIN) / (MAX - MIN))));
 const sp = n => Math.round(n).toLocaleString('en-US').replace(/,/g, ' ');
 const pad = n => String(n).padStart(2, '0');
 const key = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
@@ -248,7 +260,7 @@ function calGrid(y, m, { labels = true, animate = true, interactive = true, best
     if (x.v == null) { h += `<div class="cell future"><span class="n">${x.d}</span></div>`; continue; }
     const s = diam(x.v);
     h += `<div class="cell has"><${tag} class="dot${x.k === recordDate ? ' rec' : ''}" data-k="${x.k}"${interactive ? ` aria-label="${x.d} ${MGEN[m]}: ${people(x.v)}"` : ''}
-      style="--c:${heat(x.v)};width:${s}%;height:${s}%;${animate ? '--s:0' : ''}"></${tag}><span class="n">${x.d}</span>${x.k === best
+      style="--c:${heat(x.v)};width:${s}%;height:${s}%;${animate ? '--s:0' : ''}"></${tag}><span class="n" style="color:${C.on}">${x.d}</span>${x.k === best
         ? `<span class="boom" aria-hidden="true" style="left:calc(50% + ${(s * .36).toFixed(1)}%);top:calc(50% - ${(s * .36).toFixed(1)}%)">🤯</span>` : ''}</div>`;
   }
   // доповнюємо останній тиждень, щоб підписи стали окремим рядком
@@ -429,8 +441,16 @@ function render() {
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === state.view));
   hideTip();
   const lg = document.getElementById('legend');
+  // місяць і рік — чорні кола на помаранчевому плакаті; «роки поруч» лишаються темними, бо там колір позначає рік
+  NZ.readC(); view.removeAttribute('style'); view.classList.remove('paper');
   if (state.view === 'years') { lg.innerHTML = RYEARS.map(y => `<span><i class="c" style="width:12px;height:12px;background:${ycol(y)}"></i>${y}</span>`).join(''); renderYears(); }
-  else { lg.innerHTML = LEGEND(); state.view === 'year' ? renderYear() : renderMonth(); }
+  else {
+    lg.innerHTML = LEGEND();
+    INK.paper(view, 'orange', false); NZ.readC(view);
+    state.view === 'year' ? renderYear() : renderMonth();
+    const side = view.querySelector('.side'); if (side) INK.paper(side, 'orange', true);
+    NZ.readC();
+  }
 }
 
 // Події підказки (делегування — працює і для миші, і для дотику)
@@ -452,7 +472,7 @@ const legendVals = [1000, 2000, Math.round(MAX / 10) * 10];
 const LEGEND = () => legendVals.map(v => {
   const s = Math.round(28 * Math.sqrt(v / MAX));
   return `<span><i class="c" style="width:${s}px;height:${s}px;background:${heat(v)}"></i>${sp(v)}</span>`;
-}).join('') + `<span>менше<i class="ramp" style="background:linear-gradient(90deg, ${heat(MIN)}, ${heat((MIN + MAX) / 2)}, ${heat(MAX)})"></i>більше</span>`
+}).join('')
   + `<span>🤯 найбільше втрат за місяць</span><span>🔥 найбільше втрат за рік</span>`;
 addEventListener('nz-theme', () => render());
 

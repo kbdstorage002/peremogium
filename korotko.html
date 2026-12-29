@@ -30,6 +30,7 @@
 <script src="data/wallet.js"></script>
 <script src="assets/years.js"></script>
 <link rel="stylesheet" href="assets/nich.css">
+<link rel="stylesheet" href="assets/ink.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <!--
@@ -59,9 +60,9 @@
 .shift { color: var(--ink); font-weight: 600; }
 .fig { margin-top: 32px; }
 .hd > .d2 { grid-column: 1 / span 6; } .hd > .sub { grid-column: 7 / span 6; margin-top: 0; }
-.turn { background: var(--green); color: var(--on); border-radius: var(--r); padding: 40px; }
+.turn { padding: 40px; }
 .turn .sub, .turn .sub b { color: inherit; }
-.turn .fig { color: var(--on); }
+
 @media (max-width: 900px) {
   .q h1 { font-size: var(--f28); } .q .g12 > .lead1 { font-size: var(--f16); } .q .g12 { row-gap: 16px; }
   .turn { padding: 24px 20px; }
@@ -159,19 +160,19 @@
       </div>
     </aside>
     <p class="lead1" id="lead"></p><div class="side1"><p class="shift" id="shift"></p><p style="margin-top:8px">Дата зсувається разом із картою. Нові дані — щоранку о 8:00.</p></div></div>
-    <div class="fig" id="road"></div>
+    <div class="fig" data-paper="blue" data-night><div id="road"></div></div>
   </section>
 
   <section class="blk" id="run-s"><div class="g12 hd"><h2 class="d2" id="run-h"></h2><p class="sub" id="run"></p></div>
-    <div class="fig" id="run-c"></div><p class="src">Рік, у якому рф окупувала б усю Україну, якби щоразу тримала темп попередніх 12 місяців. Розрахунок за даними DeepState.</p></section>
+    <div class="fig" data-paper="blue" data-day><div id="run-c"></div></div><p class="src">Рік, у якому рф окупувала б усю Україну, якби щоразу тримала темп попередніх 12 місяців. Розрахунок за даними DeepState.</p></section>
 
   <section class="blk"><div class="g12 hd"><h2 class="d2" id="path-h"></h2><p class="sub" id="path"></p></div>
-    <div class="fig" id="path-c"></div><p class="src">Окупована площа від травня 2022-го, тис. км², разом із Кримом і частинами Донеччини й Луганщини, окупованими з 2014-го. Перших двох місяців вторгнення в цих даних немає. DeepState.</p></section>
+    <div class="fig" data-paper="blue" data-night><div id="path-c"></div></div><p class="src">Окупована площа від травня 2022-го, тис. км², разом із Кримом і частинами Донеччини й Луганщини, окупованими з 2014-го. Перших двох місяців вторгнення в цих даних немає. DeepState.</p></section>
 
   <section class="blk"><div class="g12 hd"><h2 class="d2" id="ppl-h"></h2><p class="sub" id="ppl"></p></div>
-    <div class="fig" id="ppl-c"></div><p class="src">Убиті й поранені рф ÷ захоплена площа × решта території. Частина поранених повертається на фронт. Генштаб ЗСУ, DeepState; населення рф — <a href="https://www.interfax.ru/russia/942105">Росстат</a>, 2024 рік, до нього Росстат зараховує й окупований Крим.</p></section>
+    <div class="fig" data-paper="orange" data-day><div id="ppl-c"></div></div><p class="src">Убиті й поранені рф ÷ захоплена площа × решта території. Частина поранених повертається на фронт. Генштаб ЗСУ, DeepState; населення рф — <a href="https://www.interfax.ru/russia/942105">Росстат</a>, 2024 рік, до нього Росстат зараховує й окупований Крим.</p></section>
 
-  <section class="blk turn" id="turn" hidden><h2 class="d1" id="turn-h"></h2><p class="sub" id="turn-p"></p><div class="fig" id="turn-c"></div></section>
+  <section class="blk turn" id="turn" data-paper="green" data-day hidden><h2 class="d1" id="turn-h"></h2><p class="sub" id="turn-p"></p><div class="fig" id="turn-c"></div></section>
 
   <section class="blk g12"><div style="grid-column:1/span 7"><h2 class="d2">Це арифметика, а не прогноз</h2><p class="sub">Фронт не рухається за лінійкою: темп може і впасти, і зрости. І за кожним кілометром — чиїсь домівки. Але коли здається, що завтра вони будуть усюди, ця дата показує справжній масштаб.</p>
     <p style="margin-top:24px"><a class="btn" href="year.html">Уся статистика фронту</a></p></div></section>
@@ -217,6 +218,7 @@
 <footer class="foot"></footer>
 
 <script src="assets/nich.js"></script>
+<script src="assets/ink.js"></script>
 <script>
 /* ================= Історія ================= */
 (() => {
@@ -249,7 +251,7 @@ $('#shift').textContent = last && last.d < TR.asOf
 
 /* ---- дорога: стільки ж назад, скільки вперед ---- */
 const EV = [[1240, 'монголи беруть Київ'], [1362, 'битва на Синіх Водах'], [1492, 'перша згадка про козаків'], [1648, 'повстання Хмельницького'], [1798, 'перше видання «Енеїди»'], [1918, 'незалежність УНР'], [1991, 'незалежність України']];
-if (never || left < 40 || left > 1100) $('#road').hidden = true; else NZ.chart('#road', el => {
+if (never || left < 40 || left > 1100) $('#road').parentElement.hidden = true; else NZ.chart('#road', el => {
   const W = el.clientWidth, sm = W < 640, h = 128, y = 64, a = NOW - left, x = v => 6 + (v - a) / (2 * left) * (W - 12);
   const ev = EV.filter(e => e[0] >= a && x(e[0]) < W / 2 - 40), show = sm ? ev.slice(0, 1) : ev.filter((e, i) => { const nx = ev[i + 1]; return !nx || x(nx[0]) - x(e[0]) > 24; });
   let s = open(W, h, `Стрічка часу: до ${Y} року лишається стільки ж, скільки минуло від ${Math.round(a)}-го`);
@@ -316,7 +318,7 @@ if (lb > g) {
   $('#turn-p').innerHTML = `За ${range} сили оборони звільнили ${nf(lb)} км², а рф захопила ${nf(g)}.` + (n && !(n.y === CUR && n.m === MO - 1) ? ` Якщо так і закінчиться, це буде перший місяць від ${GEN[n.m]} ${n.y}-го, коли окупована площа зменшилась.` : '');
   NZ.chart('#turn-c', el => {
     const W = el.clientWidth, bh = 40, max = Math.max(g, lb), bw = W - 80; let s = open(W, 152, `Звільнено ${nf(lb)} км², захоплено ${nf(g)} км²`);
-    [['Звільнили сили оборони', lb, 1], ['Захопила рф', g, .45]].forEach(([t, v, op], i) => { const y = i * 76, w = v / max * bw; s += T(0, y + 14, t, { fs: 14, fw: 600, fill: C.on }) + `<path d="${hbar(0, y + 24, w, bh, 5)}" fill="${C.on}" opacity="${op}"/>` + T(w + 10, y + 50, nf(v), { fs: 16, fw: 700, fill: C.on }); });
+    [['Звільнили сили оборони', lb, 1], ['Захопила рф', g, .45]].forEach(([t, v, op], i) => { const y = i * 76, w = v / max * bw; s += T(0, y + 14, t, { fs: 14, fw: 600, fill: C.ink }) + `<g class="gl"><path d="${hbar(0, y + 24, w, bh, 0)}" fill="${mix(C.ink, C.card, op)}"/></g>` + T(w + 10, y + 50, nf(v), { fs: 16, fw: 700, fill: C.ink }); });
     el.innerHTML = s + '</svg>';
   });
 }
@@ -397,7 +399,7 @@ NZ.chart('#c-loss', el => {
   tk.list.forEach(t => s += L(Lp, y(t), W - R, y(t), t ? C.grid : C.axis) + T(Lp - 8, y(t) + 4, t ? nf(t / 1000, t % 1000 ? 1 : 0) + ' тис.' : '0', { a: 'end', fs: 12, fill: C.ink3 }));
   s += `<g class="gb">`; loss.forEach((v, i) => s += `<path d="${vbar(Lp + band * i + (band - bw) / 2, y(0), y(v), bw)}" fill="${i === si ? C.orange : mix(C.orange, C.card, .42)}"/>`); s += `</g>`;
   s += poly(loss25.map((v, i) => [Lp + band * i + band / 2, y(v)]), C.ink3, { w: 1.5 });
-  s += `<g class="fade">` + L(Lp, y(av), W - R, y(av), C.ink, { dash: '4 4', op: .8 }) + T(si > n / 2 ? Lp + 4 : W - R, y(av) - 6, 'середнє ' + nf(Math.round(av)), { a: si > n / 2 ? 'start' : 'end', fs: 12, fw: 600, fill: C.ink, halo: C.card }) + `</g>`;
+  s += `<g class="fade">` + L(Lp, y(av), W - R, y(av), C.ink, { dash: '4 4', op: .8 }) + `</g>`;
   top3.forEach((i, k) => s += T(Lp + band * i + band / 2, y(loss[i]) - 8, ['🥇', '🥈', '🥉'][k], { a: 'middle', fs: 14, cls: 'fade' }));
   if (!top3.includes(si)) s += T(Lp + band * si + band / 2, y(loss[si]) - 8, nf(loss[si]), { a: 'middle', fs: 12, fw: 700, fill: C.ink, halo: C.card, cls: 'fade' });
   dates.forEach((d, i) => { if ((i % 7 === 0 && n - 1 - i >= 4) || i === n - 1) { const dd = new Date(d); s += T(Lp + band * i + band / 2, H - 8, `${dd.getUTCDate()}.${String(dd.getUTCMonth() + 1).padStart(2, '0')}`, { a: i === n - 1 ? 'end' : 'middle', fs: 12 }); } });
@@ -412,7 +414,7 @@ function tech() {
   $('#tech').innerHTML = `<div class="hd"><span></span><span>Що</span><span>${dates.length} днів</span><span>За добу</span><span>До середнього</span></div>` + rows.map(o =>
     `<div class="row ${o.r >= .15 ? 'up' : ''}"><svg class="ic"><use href="#${o.ic}" fill="currentColor"/></svg><span>${o.name}</span><div class="spark" data-k="${o.k}"></div><b>${nf(o.v)}</b><span class="bd ${o.r >= .15 ? 'up' : ''}">${o.r >= 0 ? '+' : '−'}${Math.abs(Math.round(o.r * 100))}%</span></div>`).join('');
   drawTech = () => $$('#tech .spark').forEach(el => {
-    NZ.readC();
+    NZ.readC(el);
     const o = rows.find(r => r.k === el.dataset.k), W = el.clientWidth, Hh = 32, n = o.a.length, band = W / n, bw = Math.max(1.5, band * .62), mx = Math.max(...o.a, ...o.tr, 1) * 1.05, y = v => Hh - v / mx * Hh;
     let s = open(W, Hh, o.name + ` за ${n} днів`) + `<g class="gb">`;
     o.a.forEach((v, i) => s += `<rect x="${f1(band * i + (band - bw) / 2)}" y="${f1(y(v))}" width="${f1(bw)}" height="${f1(Hh - y(v))}" rx="1" fill="${i === si ? C.orange : C.ink3}" opacity="${i === si ? 1 : .45}"/>`);

@@ -28,6 +28,7 @@
 <script src="data/borders.js"></script>
 <script src="assets/years.js"></script>
 <link rel="stylesheet" href="assets/nich.css">
+<link rel="stylesheet" href="assets/ink.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <style>
@@ -179,6 +180,7 @@ main { --c: var(--yellow); }
 <footer class="foot"></footer>
 
 <script src="assets/nich.js"></script>
+<script src="assets/ink.js"></script>
 <script>
 (() => {
 const N = window.NPZ_DATA, { $, nf, esc, plural, dateUA, dateShort, ratio, MON, MONF, GEN, LOC, C, mix, f1, open, T, L: LN, vbar, hbar, poly, note, hit, tipRow, tipH, ticks, ma, sum, mean } = NZ;
@@ -260,11 +262,14 @@ NZ.chart('[data-viz]', el => {
     s += `<g class="gb">`; YEARS.forEach((yr, i) => s += `<path d="${vbar(band * i + (band - bw) / 2, y(0), y(yearCount[yr]), bw, 3)}" fill="${yr === CUR ? acc : soft}"/>`); s += `</g>`;
     YEARS.forEach((yr, i) => s += t(band * i + band / 2, y(yearCount[yr]) - 6, String(yearCount[yr]), { a: 'middle', fw: 700, fill: yr === CUR ? C.ink : C.ink2, cls: 'fade' }) + t(band * i + band / 2, H - 2, String(yr).slice(2) === String(CUR).slice(2) ? String(yr) : '’' + String(yr).slice(2), { a: 'middle', fw: yr === CUR ? 700 : 500, fill: yr === CUR ? C.ink : C.ink2 }));
   } else if (k === 'pace') {
-    const top = 16, ph = H - top - 20, x = i => 4 + i * (W - 8) / 11, mx = Math.max(yearCount[PREV], ...cCur.filter(v => v != null)) * 1.08, y = v => top + ph - v / mx * ph;
-    s += LN(0, y(0), W, y(0), C.axis) + `<g class="fade">` + LN(0, y(yearCount[PREV]), W, y(yearCount[PREV]), C.ink3, { dash: '3 3' }) + t(0, y(yearCount[PREV]) - 6, `весь ${PREV}-й: ${yearCount[PREV]}`, { halo: C.card }) + `</g>`;
-    s += poly(cPrev.map((v, i) => [x(i), y(v)]), C.ink3, { w: 1.5 }) + poly(cCur.map((v, i) => v == null ? null : [x(i), y(v)]).filter(Boolean), acc, { w: 2.5 });
-    if (passM >= 0) s += `<circle class="fade" cx="${f1(x(passM))}" cy="${f1(y(cCur[passM]))}" r="4" fill="${acc}" stroke="${C.card}" stroke-width="2"/>`;
-    s += t(0, H - 2, 'січ') + (passM >= 0 ? t(x(passM), H - 2, MON[passM], { a: 'middle', fw: 700, fill: C.ink }) : '') + t(W, H - 2, 'гру', { a: 'end' });
+    // той самий малюнок, що в плитці на головній: дим із труби росте разом з ударами, точне значення — темна лінія в ньому
+    H = 132;
+    const art = Object.fromEntries(Object.entries(INK.ART).map(([n, f]) => [n, (...a) => f(acc, C.card, ...a)])), z = .72, now = cCur.findLast(v => v != null) ?? 0, all = yearCount[PREV];
+    const l = 44 * z, r = 46, top = 24 * z, base = H - 20, x = i => l + (i + 1) / 12 * (W - l - r), mx = Math.max(all, now, 1), y = v => base - v / mx * (base - top);
+    const A = [[l, base], ...cCur.filter(v => v != null).map((v, i) => [x(i), y(v)])], S = A.length > 1 ? art.smoke(A, z) : { still: '', live: '' }, e = A.at(-1), y2 = y(all), near = Math.abs(y2 - e[1]) < 20 && Math.abs(x(11) - e[0]) < 60;
+    s += LN(0, base, W, base, C.axis) + `<g class="fade">${S.live}</g>` + poly([[l, base], ...cPrev.map((v, i) => [x(i), y(v)])], C.ink3, { w: 1.5 }) + `<g class="gb">${S.still}${art.refinery(0, base, z)}</g>` + poly(A, C.card, { w: 1.5 }) + `<g class="fade">${art.flame(30 * z, base - 20 * z, .8 * z)}${art.drone(W * .24, top + 14 * z, z * .8)}</g>`;
+    s += t(W, e[1] + 5, String(now), { a: 'end', fs: 14, fw: 700, fill: C.ink }) + t(W, near ? e[1] + (y2 < e[1] ? -16 : 22) : y2 + 5, String(all), { a: 'end', fs: 14, fw: 600 });
+    s += t(x(0), H - 2, 'січ', { a: 'middle' }) + (passM >= 0 ? t(x(passM), H - 2, MON[passM], { a: 'middle', fw: 700, fill: C.ink }) : '') + (passM < 9 ? t(x(11), H - 2, 'гру', { a: 'middle' }) : '');
   } else if (k === 'top') {
     const lw = Math.min(110, W * .42), bh = 12, gap = 6, mx = top5[0].n; H = top5.length * (bh + gap) - gap + 4;
     s += `<g class="gl">`; top5.forEach((r, i) => s += `<path d="${hbar(lw, i * (bh + gap), (W - lw - 28) * r.n / mx, bh, 3)}" fill="${i ? soft : acc}"/>`); s += `</g>`;
@@ -310,7 +315,7 @@ NZ.chart('#c-cum', el => {
 
 /* теплова карта: роки × місяці */
 const hmax = Math.max(...months.map(o => o.n), 1);
-const heatC = v => v ? mix(C.yellow, C.card2, .18 + .82 * Math.min(1, v / hmax)) : C.card2;
+const heatK = v => .18 + .82 * Math.min(1, v / hmax), heatC = v => v ? mix(C.yellow, C.card2, NZ.tone(heatK(v))) : C.card2;
 $('#heat-h').innerHTML = `З поодиноких — до ${peak.n} ${udar(peak.n)} на місяць`;
 NZ.chart('#c-heat', el => {
   const W = Math.max(el.parentElement.clientWidth, 300), nar = W < 460, lw = nar ? 34 : 44, rw = nar ? 28 : 40, cw = (W - lw - rw) / 12, chh = Math.min(36, Math.max(cw, 22)), gap = nar ? 2 : 3, top = 20, H = top + YEARS.length * (chh + gap);
@@ -323,7 +328,7 @@ NZ.chart('#c-heat', el => {
     for (let m = 0; m < 12; m++) {
       const o = months.find(x => x.y === yr && x.m === m), x = lw + cw * m;
       if (!o) { s += `<rect x="${f1(x + gap / 2)}" y="${f1(y)}" width="${f1(cw - gap)}" height="${f1(chh)}" rx="5" fill="none" stroke="${C.stroke}" stroke-dasharray="2 3"/>`; continue; }
-      const fill = heatC(o.n), dark = o.n / hmax > .45;
+      const fill = heatC(o.n), dark = heatK(o.n) > .5;
       s += `<rect x="${f1(x + gap / 2)}" y="${f1(y)}" width="${f1(cw - gap)}" height="${f1(chh)}" rx="5" fill="${fill}"${o.partial ? ` stroke="${C.ink}" stroke-dasharray="3 2"` : ''}/>`;
       if (o.n) s += T(x + cw / 2, y + chh / 2 + 4, String(o.n), { a: 'middle', fs: nar ? 11 : 12, fw: 700, fill: dark ? C.on : C.ink });
       s += hit(x, y, cw, chh, tipH(`${MONF[m]} ${yr}${o.partial ? `, до ${ad}-го` : ''}`) + tipRow(C.yellow, o.n, udar(o.n)) + (o.ids.length ? `<div class="h">${o.ids.length} ${zavod(o.ids.length)}</div>` : ''));
@@ -332,7 +337,7 @@ NZ.chart('#c-heat', el => {
   });
   el.innerHTML = s + '</svg>';
 });
-$('#heat-leg').innerHTML = `<span>0</span><span style="display:inline-block;width:120px;height:10px;border-radius:3px;vertical-align:-1px;background:linear-gradient(90deg,${mix(getComputedStyle(document.documentElement).getPropertyValue('--yellow'), getComputedStyle(document.documentElement).getPropertyValue('--card2'), .18)},var(--yellow))"></span><span>${hmax} ${udar(hmax)} за місяць</span>`;
+$('#heat-leg').innerHTML = `<span>0</span><span style="display:inline-block;width:120px;height:10px;border-radius:3px;vertical-align:-1px;background:linear-gradient(90deg,color-mix(in srgb,var(--yellow) 18%,var(--card2)),var(--yellow))"></span><span>${hmax} ${udar(hmax)} за місяць</span>`;
 
 /* частка переробки під ударом */
 const capMA = ma(months.map(o => o.cap), 3, i => months[i].partial);

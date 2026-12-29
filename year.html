@@ -24,6 +24,7 @@
 <script src="data/data.js"></script>
 <script src="assets/years.js"></script>
 <link rel="stylesheet" href="assets/nich.css">
+<link rel="stylesheet" href="assets/ink.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <style>
@@ -106,6 +107,7 @@ main { --c: var(--blue); }
 <footer class="foot"></footer>
 
 <script src="assets/nich.js"></script>
+<script src="assets/ink.js"></script>
 <script>
 (() => {
 const { $, $$, nf, esc, sum, plural, ratio, MON, MONF, GEN, LOC, C, mix, f1, open, T, L, vbar, poly, note, hit, tipRow, tipH, ticks, linreg } = NZ;
@@ -233,14 +235,14 @@ NZ.chart('#c-terr', el => {
   };
   if (show(PREV)) { s += line(PREV, pdP, mode === PREV ? C.blue : C.ink3, 2); if (trends) s += trendLine(rAP, pdP.length, x, y, mode === PREV ? C.blue : C.ink3); }
   if (show(CUR)) { s += line(CUR, pdC, C.blue, 2.5); if (trends) s += trendLine(rAC, pdC.length, x, y, C.blue); }
-  MON.slice(0, NM).forEach((m, i) => s += T(x(i), H - 8, m + (isP(CUR, i) ? '*' : ''), { a: 'middle', fs: 12 }));
+  MON.slice(0, NM).forEach((m, i) => s += T(x(i), H - 8, (W < 420 ? m[0] : m) + (isP(CUR, i) ? '*' : ''), { a: 'middle', fs: 12 }));
   for (let i = 0; i < NM; i++) s += hit(Lp + step * i, top, step, ph, tipH(cap(MONF[i])) +
     (pdP[i] != null ? tipRow(C.ink3, dec(pdP[i], 2) + ' км²/добу', `${PREV} · ${sp(terrM[PREV][i])} км² за місяць`) : '') +
     (pdC[i] != null ? tipRow(C.blue, dec(pdC[i], 2) + ' км²/добу', `${CUR} · ${sp(terrM[CUR][i])} км² за ${isP(CUR, i) ? daysW(tDaysP) : 'місяць'}`) : ''));
   el.innerHTML = s + '</svg>';
 });
 
-$('#hB').textContent = rBC && rBC.k > 0 ? `Втрати рф у ${CUR}-му ростуть` : `Втрати рф у ${CUR}-му знижуються`;
+$('#hB').textContent = !rBC ? `Втрати рф у ${CUR}-му` : rBC.k > 0 ? `Втрати рф у ${CUR}-му ростуть` : `Втрати рф у ${CUR}-му знижуються`;
 $('#legB').innerHTML = `<span><i style="background:var(--prev)"></i>${PREV}</span><span><i style="background:var(--orange)"></i>${CUR}</span><span><i class="dash" style="color:var(--ink2)"></i>тренд</span>`;
 const recordAll = NF && Math.max(...fullC) >= Math.max(...fullP);
 $('#ahaB').innerHTML = !NF ? `Повних місяців ${CUR}-го ще немає.` : `Пік ${CUR}-го — ${MONF[maxB]}: <b>${sp(fullC[maxB])}</b> убитих і поранених за місяць${recordAll ? `, більше, ніж будь-коли у ${PREV}-му` : ''}. ` + (rBC && rBC.k > 0
@@ -261,7 +263,7 @@ NZ.chart('#c-pers', el => {
   if (show(CUR)) ppC.forEach((v, i) => s += `<path d="${vbar(xb(i, CUR), y(0), y(v), bw, 2)}" fill="${isP(CUR, i) ? 'url(#hatchO)' : C.orange}"/>`);
   s += '</g>';
   if (trends) { if (show(PREV)) s += trendLine(rBP, ppP.length, xc, y, both ? C.ink2 : C.orange); if (show(CUR)) s += trendLine(rBC, ppC.length, xc, y, C.orange); }
-  MON.slice(0, NM).forEach((m, i) => s += T(xc(i), H - 8, m + (isP(CUR, i) ? '*' : ''), { a: 'middle', fs: 12 }));
+  MON.slice(0, NM).forEach((m, i) => s += T(xc(i), H - 8, (W < 420 ? m[0] : m) + (isP(CUR, i) ? '*' : ''), { a: 'middle', fs: 12 }));
   for (let i = 0; i < NM; i++) s += hit(Lp + step * i, top, step, ph, tipH(cap(MONF[i])) +
     (ppP[i] != null ? tipRow(C.prev, sp(ppP[i]) + ' на добу', `${PREV} · ${sp(persM[PREV][i])} за місяць`) : '') +
     (ppC[i] != null ? tipRow(C.orange, sp(ppC[i]) + ' на добу', `${CUR} · ${sp(persM[CUR][i])} за ${isP(CUR, i) ? daysW(pDaysP) : 'місяць'}`) : ''));

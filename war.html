@@ -24,6 +24,7 @@
 <script src="data/data.js"></script>
 <script src="assets/years.js"></script>
 <link rel="stylesheet" href="assets/nich.css">
+<link rel="stylesheet" href="assets/ink.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <style>
@@ -91,6 +92,7 @@ td .lib { color: var(--green); }
 <footer class="foot"></footer>
 
 <script src="assets/nich.js"></script>
+<script src="assets/ink.js"></script>
 <script>
 (() => {
 const { $, $$, nf, esc, sum, plural, MON, MONF, GEN, LOC, C, mix, f1, open, T, L, hbar, poly, note, hit, tipRow, tipH, tw, ticks } = NZ;
@@ -213,7 +215,7 @@ let worst = null, lMax = 0; const cells = {};
 for (const y of YEARS) Y[y].pm.forEach((v, m) => { if (v == null || !Y[y].pdays[m]) return; const r = v / Y[y].pdays[m]; cells[y + '-' + m] = r; lMax = Math.max(lMax, r); if (!worst || r > worst.r) worst = { y, m, r }; });
 $('#hB').textContent = persRank === 1 ? `${CUR}-й — найкривавіший для рф рік` : `${CUR}-й — ${persRank}-й за втратами рф рік`;
 $('#ahaB').innerHTML = `Найважче рф було у ${LOC[worst.m]} ${worst.y}-го${worst.y === CUR && HAS_P && worst.m === NF ? ' (місяць ще триває)' : ''}: <b>${sp(worst.r)} на добу</b>. У 2022-му в середньому було ${sp(Y[2022].pr)}.`;
-const heatCol = v => { const k = Math.min(1, v / lMax); return mix(C.orange, C.card2, .12 + .88 * k ** 1.3); };
+const heatK = v => .12 + .88 * Math.min(1, v / lMax) ** 1.3, heatCol = v => mix(C.orange, C.card2, NZ.tone(heatK(v)));
 $('#heat-leg').innerHTML = `<span>менше</span><span style="display:inline-block;width:120px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--card2),var(--orange))"></span><span>${sp(lMax)} на добу</span>`;
 NZ.chart('#c-heat', el => {
   const W = Math.max(el.parentElement.clientWidth, 300), nar = W < 480, lw = nar ? 30 : 44, rw = nar ? 34 : 64, cw = (W - lw - rw) / 12, chh = Math.max(24, Math.min(36, cw)), gap = 2;
@@ -227,7 +229,7 @@ NZ.chart('#c-heat', el => {
     for (let m = 0; m < 12; m++) {
       const v = cells[yr + '-' + m], x = lw + cw * m, part = yr === CUR && HAS_P && m === NF;
       if (v == null) { s += `<rect x="${f1(x + 1)}" y="${f1(y)}" width="${f1(cw - gap)}" height="${f1(chh)}" rx="4" fill="none" stroke="${C.stroke}"/>`; continue; }
-      const fill = heatCol(v), dark = v / lMax > .55;
+      const fill = heatCol(v), dark = heatK(v) > .5;
       s += `<rect class="fade" x="${f1(x + 1)}" y="${f1(y)}" width="${f1(cw - gap)}" height="${f1(chh)}" rx="4" fill="${fill}"${part ? ` stroke="${C.ink}" stroke-dasharray="3 2"` : ''}/>`;
       if (cw >= 26) s += T(x + cw / 2, y + chh / 2 + 4, v >= 1000 ? nf(v / 1000, 1) : String(Math.round(v)), { a: 'middle', fs: nar ? 10 : 11, fw: 700, fill: dark ? C.on : C.ink2 });
       s += hit(x, y, cw, chh, tipH(`${MONF[m]} ${yr}${part ? `, до ${ppVals.length}-го` : ''}`) + tipRow(fill, sp(v), 'на добу') + `<div class="h">${sp(Y[yr].pm[m])} за ${part ? ppVals.length + ' дн.' : 'місяць'}</div>`);

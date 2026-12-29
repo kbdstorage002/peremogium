@@ -110,16 +110,21 @@
     });
   }
 
+  // Ручні ряди (НПЗ, набір, бюджет, ВАКС, порти) у січні ще показують минулий рік: рік беремо з самих даних.
+  // «торік» — лише коли порівнюємо з роком перед поточним, інакше пишемо рік числом.
+  const than = y => y === CUR - 1 ? 'торік' : `у ${y}-му`;
+
   // ================= НПЗдець =================
   if (NPZ?.strikes?.length) {
-    const asOf = NPZ.asOf, s26 = NPZ.strikes.filter(s => s.date.startsWith(CUR + '-') && s.date <= asOf);
-    const s25 = NPZ.strikes.filter(s => s.date.startsWith(PREV + '-') && s.date <= asOf.replace(/^\d{4}/, PREV));
+    const NY = Math.max(...NPZ.strikes.map(s => +s.date.slice(0, 4))), asOf = NPZ.asOf.startsWith(String(NY)) ? NPZ.asOf : `${NY}-12-31`;
+    const s26 = NPZ.strikes.filter(s => s.date.startsWith(NY + '-') && s.date <= asOf);
+    const s25 = NPZ.strikes.filter(s => s.date.startsWith(NY - 1 + '-') && s.date <= asOf.replace(/^\d{4}/, NY - 1));
     const plants = new Set(s26.map(s => s.id)).size;
     if (s26.length) add({
       id: 'npz', section: 'НПЗдець', href: 'npz.html', color: C.npz, tone: 'good',
-      say: s25.length && s26.length / s25.length >= 1.2 ? `Цього року дрони влучають по НПЗ рф ${times(s26.length / s25.length)} частіше, ніж торік.` : null,
-      big: String(s26.length), unit: `${plural(s26.length, ['влучання', 'влучання', 'влучань'])} по НПЗ рф у ${CUR}`,
-      text: `${plants} ${plural(plants, ['завод', 'заводи', 'заводів'])} уражено цього року${s25.length && s26.length > s25.length ? `, а влучань ${times(s26.length / s25.length)} більше, ніж за той самий час торік` : ''}.`,
+      say: s25.length && s26.length / s25.length >= 1.2 ? `${NY === CUR ? 'Цього року дрони влучають' : `У ${NY}-му дрони влучали`} по НПЗ рф ${times(s26.length / s25.length)} частіше, ніж ${than(NY - 1)}.` : null,
+      big: String(s26.length), unit: `${plural(s26.length, ['влучання', 'влучання', 'влучань'])} по НПЗ рф у ${NY}`,
+      text: `${plants} ${plural(plants, ['завод', 'заводи', 'заводів'])} уражено ${NY === CUR ? 'цього року' : `у ${NY}-му`}${s25.length && s26.length > s25.length ? `, а влучань ${times(s26.length / s25.length)} більше, ніж за той самий час ${NY === CUR ? 'торік' : `${NY - 1}-го`}` : ''}.`,
       src: 'Вікіпедія, відкриті джерела',
     });
   }
@@ -133,7 +138,7 @@
       id: 'recruit', section: 'срекрутинг', href: 'recruit.html', color: C.rec, tone: cov(c) < cov(p) ? 'good' : 'honest',
       say: cov(c) < 90 && cov(c) < cov(p) ? `Набір в армію рф покриває лише ${Math.round(cov(c))}% її втрат.` : null,
       big: Math.round(cov(c)) + '%', unit: 'втрат покриває набір',
-      text: `За ${K.period} ${c}-го рф набрала в армію ${sp(K['y' + c] / 1000)} тис., а втратила ${sp(loss(c) / 1000)} тис. Торік набір покривав ${Math.round(cov(p))}%.`,
+      text: `За ${K.period} ${c}-го рф набрала в армію ${sp(K['y' + c] / 1000)} тис., а втратила ${sp(loss(c) / 1000)} тис. ${p === CUR - 1 ? 'Торік' : `У ${p}-му`} набір покривав ${Math.round(cov(p))}%.`,
       src: 'оцінка Я. Клюге, Генштаб ЗСУ',
     });
   }
@@ -151,9 +156,9 @@
     const df = WL.deficit, dr = df.ytd[WL.cur] / df.ytd[WL.prev], dpct = Math.round(Math.abs(dr - 1) * 100);
     add({
       id: 'deficit', section: 'Гаманець рф', href: 'wallet.html', color: C.wallet, tone: dr >= 1 ? 'good' : 'honest',
-      say: dr >= 1.1 ? `Діра в бюджеті рф на ${dpct}% більша, ніж торік.` : null,
+      say: dr >= 1.1 ? `Діра в бюджеті рф на ${dpct}% більша, ніж ${than(WL.prev)}.` : null,
       big: dec(df.ytd[WL.cur], 1), unit: 'трлн ₽ дефіциту',
-      text: `Діра в бюджеті рф за ${df.period} ${WL.cur}-го — ${dpct === 0 ? 'приблизно така сама, як' : `на ${dpct}% ${dr >= 1 ? 'більша' : 'менша'}, ніж`} торік (${dec(df.ytd[WL.prev], 1)} трлн). А 2025-й рф закінчила з дефіцитом ${dec(df.year2025.v, 1)} трлн, хоча планувала ${dec(df.year2025.planOriginal, 1)}.`,
+      text: `Діра в бюджеті рф за ${df.period} ${WL.cur}-го — ${dpct === 0 ? 'приблизно така сама, як' : `на ${dpct}% ${dr >= 1 ? 'більша' : 'менша'}, ніж`} ${than(WL.prev)} (${dec(df.ytd[WL.prev], 1)} трлн). А 2025-й рф закінчила з дефіцитом ${dec(df.year2025.v, 1)} трлн, хоча планувала ${dec(df.year2025.planOriginal, 1)}.`,
       src: 'Мінфін рф',
     });
   }
@@ -161,10 +166,10 @@
   // ================= Наш тил =================
   if (TY) {
     const H = TY.hacc, yrs = Object.keys(H.verdicts).map(Number).sort(), ly = yrs.at(-1);
-    const hr = H.h1[CUR] / H.h1[PREV], hpct = Math.round(Math.abs(hr - 1) * 100);
+    const hy = Math.max(...Object.keys(H.h1).filter(k => /^\d+$/.test(k)).map(Number)), hr = H.h1[hy] / H.h1[hy - 1], hpct = Math.round(Math.abs(hr - 1) * 100);
     const h1Txt = !(hr > 0) ? '' : hr >= 1
-      ? ` У першому півріччі ${CUR}-го — ${hpct ? `ще на ${hpct}% більше` : 'стільки ж'}, ніж торік: ${H.h1[CUR]} проти ${H.h1[PREV]}.`
-      : ` У першому півріччі ${CUR}-го — ${H.h1[CUR]} проти ${H.h1[PREV]} торік.`;
+      ? ` У першому півріччі ${hy}-го — ${hpct ? `ще на ${hpct}% більше` : 'стільки ж'}, ніж ${than(hy - 1)}: ${H.h1[hy]} проти ${H.h1[hy - 1]}.`
+      : ` У першому півріччі ${hy}-го — ${H.h1[hy]} проти ${H.h1[hy - 1]} ${than(hy - 1)}.`;
     add({
       id: 'hacc', section: 'Наш тил', href: 'tyl.html', color: C.tyl, tone: 'good',
       big: String(H.verdicts[ly].total), unit: `вироків ВАКС за ${ly}`,
@@ -175,7 +180,7 @@
     add({
       id: 'aid', section: 'Наш тил', href: 'tyl.html#aid', color: C.aid, tone: 'good',
       big: `≈€${A.total}`, unit: 'млрд допомоги',
-      text: `Стільки партнери виділили Україні з 2022 року, з них €${A.military} млрд — військова. У вересні–жовтні ${CUR}-го виділення були приблизно на дві третини більші, ніж рік тому.`,
+      text: `Стільки партнери виділили Україні з 2022 року, з них €${A.military} млрд — військова. У вересні–жовтні 2026-го виділення були приблизно на дві третини більші, ніж рік тому.`,
       src: 'Kiel Institute',
     });
   }
@@ -192,11 +197,11 @@
     });
   }
   if (TY?.ports) {
-    const P = TY.ports, pc = P.h1.changePct;
+    const P = TY.ports, pc = P.h1.changePct, py = Math.max(...Object.keys(P.h1).filter(k => /^\d+$/.test(k)).map(Number));
     add({
       id: 'ports', section: 'Наш тил', href: 'tyl.html#economy', color: C.tyl, tone: pc >= 0 ? 'good' : 'honest',
-      big: dec(P.h1[CUR], 1), unit: 'млн т через порти',
-      text: `Стільки вантажів обробили наші морські порти за перше півріччя ${CUR}-го — ${pc ? `на ${Math.abs(pc)}% ${pc > 0 ? 'більше' : 'менше'}, ніж` : 'стільки ж, як і'} торік, попри атаки в середньому раз на ${P.attacksEveryDays} днів.`,
+      big: dec(P.h1[py], 1), unit: 'млн т через порти',
+      text: `Стільки вантажів обробили наші морські порти за перше півріччя ${py}-го — ${pc ? `на ${Math.abs(pc)}% ${pc > 0 ? 'більше' : 'менше'}, ніж` : 'стільки ж, як'} ${than(py - 1)}, попри атаки в середньому раз на ${P.attacksEveryDays} днів.`,
       src: 'АМПУ',
     });
   }

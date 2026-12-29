@@ -26,11 +26,13 @@
 <script src="data/nbu.js"></script>
 <script src="assets/years.js"></script>
 <link rel="stylesheet" href="assets/nich.css">
+<link rel="stylesheet" href="assets/ink.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <style>
 main { --c: var(--pink); }
 .stackbar { display: flex; height: 48px; border-radius: 8px; overflow: hidden; gap: 2px; margin-top: 24px; }
+.paper .stackbar { border-radius: 0; overflow: visible; } .paper .stackbar div { filter: url(#ink-soft); } .paper .stackbar div + div { background: none !important; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
 .stackbar div { display: flex; align-items: center; padding: 0 16px; font-size: var(--f14); font-weight: 700; color: var(--on); white-space: nowrap; overflow: hidden; }
 .aid-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gut); align-items: end; }
 .aid-row .num { grid-column: span 5; margin-top: 0; }
@@ -141,6 +143,7 @@ main { --c: var(--pink); }
 <footer class="foot"></footer>
 
 <script src="assets/nich.js"></script>
+<script src="assets/ink.js"></script>
 <script>
 (() => {
 const { $, $$, nf, esc, sum, plural, MON, MONF, GEN, LOC, C, mix, f1, open, T, L: LN, vbar, hbar, poly, note, hit, tipRow, tipH, ticks, ratio } = NZ;
@@ -257,7 +260,7 @@ if (N) {
   const years = [...new Set(cm.map(k => k.slice(0, 4)))], [cy, cmm] = cLast.split('-').map(Number);
   $('#hCpi').textContent = CP[cLast] > 8 ? `Ціни знову прискорились: ${dec(CP[cLast])}% за рік` : `Ціни ростуть повільніше: ${dec(CP[cLast])}% за рік`;
   $('#ahaCpi').innerHTML = `Найгірше було <b>${dec(CP[cMax])}%</b> (${MONF[+cMax.slice(5) - 1]} ${cMax.slice(0, 4)}), у ${LOC[cmm - 1]} ${cy}-го — <b>${dec(CP[cLast])}%</b>. Ціль НБУ — 5%. Як із цінами в рф — у <a href="wallet.html">«Гаманці рф»</a>.`;
-  const heat = v => v <= 5 ? mix(C.pink, C.card2, .18) : mix(C.pink, C.card2, Math.min(1, .25 + (v - 5) / 22 * .75));
+  const heatK = v => v <= 5 ? .18 : Math.min(1, .25 + (v - 5) / 22 * .75), heat = v => mix(C.pink, C.card2, NZ.tone(heatK(v)));
   NZ.chart('#c-cpi', el => {
     $('#cpiKey').innerHTML = [['≤5%', 4], ['10%', 10], ['15%', 15], ['20%+', 22]].map(([l, v]) => `<span><i style="background:${heat(v)}"></i>${l}</span>`).join('') + '<span>ціль НБУ — 5%</span>';
     const W = el.clientWidth, nar = W < 520, lw = nar ? 30 : 44, top = 22, gap = 3, cw = (W - lw) / 12, ch = nar ? 26 : 32, Hh = top + years.length * (ch + gap);
@@ -269,7 +272,7 @@ if (N) {
       for (let m = 0; m < 12; m++) {
         const k = `${yr}-${String(m + 1).padStart(2, '0')}`, v = CP[k];
         if (v == null) continue;
-        const bg = heat(v), x0 = lw + m * cw, light = v > 12;
+        const bg = heat(v), x0 = lw + m * cw, light = heatK(v) > .5;
         s += `<rect class="fade" x="${f1(x0 + 1)}" y="${f1(y0)}" width="${f1(cw - gap)}" height="${ch}" rx="4" fill="${bg}"${k === cLast ? ` stroke="${C.ink}" stroke-width="1.5"` : ''}/>`;
         if (!nar || cw > 26) s += T(x0 + cw / 2, y0 + ch / 2 + 4, dec(v, v >= 10 ? 0 : 1), { a: 'middle', fs: nar ? 11 : 12, fw: 600, fill: light ? C.on : C.ink2 });
         s += hit(x0, y0, cw, ch, tipH(`${MONF[m]} ${yr}`) + tipRow(bg, dec(v) + '%', 'до того самого місяця торік'));

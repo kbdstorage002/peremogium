@@ -27,8 +27,8 @@
   const C = {};
   const rgb = s => { s = s.trim(); if (s[0] === '#') { let h = s.slice(1); if (h.length === 3) h = [...h].map(c => c + c).join(''); return h.match(/../g).map(x => parseInt(x, 16)); } return (s.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number); };
   const mix = (a, b, k) => '#' + rgb(a).map((v, i) => Math.round(v * k + rgb(b)[i] * (1 - k)).toString(16).padStart(2, '0')).join('');
-  function readC() {
-    const cs = getComputedStyle(root), g = n => cs.getPropertyValue('--' + n).trim();
+  function readC(el = root) {
+    const cs = getComputedStyle(el), g = n => cs.getPropertyValue('--' + n).trim();
     ['ink', 'ink2', 'ink3', 'grid', 'axis', 'card', 'card2', 'stroke', 'stroke2', 'prev', 'blue', 'orange', 'lime', 'yellow', 'pink', 'violet', 'green', 'red', 'bg', 'on'].forEach(k => C[k] = g(k));
   }
 
@@ -44,7 +44,7 @@
     return `M${f1(x)},${f1(yb)}V${f1(ye + s * r)}Q${f1(x)},${f1(ye)} ${f1(x + r)},${f1(ye)}H${f1(x + w - r)}Q${f1(x + w)},${f1(ye)} ${f1(x + w)},${f1(ye + s * r)}V${f1(yb)}Z`;
   }
   function hbar(x, y, w, h, r = 4) { if (w < .5) return ''; r = Math.min(r, w, h / 2); return `M${f1(x)},${f1(y)}H${f1(x + w - r)}Q${f1(x + w)},${f1(y)} ${f1(x + w)},${f1(y + r)}V${f1(y + h - r)}Q${f1(x + w)},${f1(y + h)} ${f1(x + w - r)},${f1(y + h)}H${f1(x)}Z`; }
-  const poly = (pts, c, o = {}) => pts.length < 2 ? '' : `<path class="${o.cls ?? 'ln'}" pathLength="1" d="M${pts.map(p => f1(p[0]) + ',' + f1(p[1])).join('L')}" fill="none" stroke="${c}" stroke-width="${o.w || 2}" stroke-linejoin="round" stroke-linecap="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;
+  const poly = (pts, c, o = {}) => pts.length < 2 ? '' : `<path class="${o.cls ?? (o.dash ? 'fade' : 'ln')}"${o.dash ? '' : ' pathLength="1"'} d="M${pts.map(p => f1(p[0]) + ',' + f1(p[1])).join('L')}" fill="none" stroke="${c}" stroke-width="${o.w || 2}" stroke-linejoin="round" stroke-linecap="round"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.op ? ` opacity="${o.op}"` : ''}/>`;
   /* підпис-виноска: крапка на значенні, коротка лінія, текст з «ореолом» кольору картки */
   function note(x, y, lines, o = {}) {
     const dx = o.dx ?? 0, dy = o.dy ?? -28, a = o.a || 'middle', c = o.c || C.ink;
@@ -55,6 +55,8 @@
     return s + '</g>';
   }
   const hit = (x, y, w, h, html) => `<rect class="hit" x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(1, w))}" height="${f1(h)}" rx="4" data-tip="${esc(html)}"/>`;
+  /* частка фарби в клітинці теплокарти: без середини, де ні темний, ні світлий підпис не читається */
+  const tone = k => k > .5 ? .66 + (k - .5) * .68 : k * .56;
   const tw = (s, fs) => String(s).length * fs * .56;
   const tipRow = (c, v, name, line) => `<div><span class="k" style="background:${c};${line ? 'height:2px;width:12px;vertical-align:3px' : ''}"></span><b>${v}</b> ${name}</div>`;
   const tipH = s => `<div class="h">${esc(s)}</div>`;
@@ -138,11 +140,13 @@
   document.addEventListener('scroll', () => tip.style.opacity = 0, { passive: true });
 
   /* ================= Графіки: реєстр і перемальовування ================= */
-  const charts = [];
+  const charts = [], hooks = { before: [], after: [] };   // before — сторінка вже все записала; after(el) — графік щойно намальовано
   const chart = (sel, fn) => charts.push([sel, fn]);
   function renderCharts() {
     readC();
-    charts.forEach(([sel, fn]) => $$(sel).forEach(el => { if (el.clientWidth) fn(el); }));
+    // кольори беремо з самого елемента: на плакаті (assets/ink.js) вони інші, ніж на сторінці
+    charts.forEach(([sel, fn]) => $$(sel).forEach(el => { if (el.clientWidth) { readC(el); fn(el); hooks.after.forEach(f => f(el)); } }));
+    readC();
   }
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderCharts, 120); });
 
@@ -215,6 +219,7 @@
     renderFoot(o);
     freshness(o);
     typograph();
+    hooks.before.forEach(f => f());
     renderCharts();
     observeAnim(); observeCount(); facts();
     document.fonts && document.fonts.ready.then(renderCharts);
@@ -232,5 +237,5 @@
     return s + '</svg>';
   }
 
-  window.NZ = { pair, $, $$, MON, MONF, GEN, LOC, nf, esc, sum, mean, plural, dateUA, dateShort, ratio, C, readC, mix, f1, open, T, L, vbar, hbar, poly, note, hit, tw, tipRow, tipH, ticks, ma, linreg, chart, renderCharts, observeAnim, observeCount, typograph, done, liveNow, page };
+  window.NZ = { hooks, pair, $, $$, MON, MONF, GEN, LOC, nf, esc, sum, mean, plural, dateUA, dateShort, ratio, C, readC, mix, f1, open, T, L, vbar, hbar, poly, note, hit, tw, tipRow, tipH, ticks, ma, tone, linreg, chart, renderCharts, observeAnim, observeCount, typograph, done, liveNow, page };
 })();

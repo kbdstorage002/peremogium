@@ -104,3 +104,17 @@ test('автодані: накопичені втрати сходяться з 
   assert.ok(Math.abs(D.personnel.totalSinceInvasion - sumDaily) < 3000, `сума добових ${sumDaily} ≠ ${D.personnel.totalSinceInvasion}`);
   assert.ok(D.personnel.daily.values.every(v => v >= 0), 'відʼємні добові втрати');
 });
+
+test('початок нового року: ручні ряди ще за минулий рік, а тексти цілі й нічого не падає', () => {
+  const H = headlines(w => {
+    const D = w.PEREMOGIUM_DATA, P = D.personnel, T = D.territory, y = Math.max(...D.years), n = y + 1;
+    while (new Date(Date.parse(P.daily.start) + (P.daily.values.length - 1) * 864e5).getUTCFullYear() < n || P.daily.values.length % 5) P.daily.values.push(1500);
+    D.years.push(n);
+    P.monthly[y][11] ??= 50000; P.monthly[n] = []; P.partial = { [n]: { month: 1, value: 7500, asOf: `${n}-01-06` } }; P.asOf = `${n}-01-06`;
+    for (const k of ['monthly', 'gained', 'liberated']) { T[k][y][11] ??= 50; T[k][n] = []; }
+    for (const k of ['partial', 'partialGained', 'partialLiberated']) T[k] = { [n]: { month: 1, value: 10, asOf: `${n}-01-05` } };
+    w.PEREMOGIUM_YEARS = undefined;
+  });
+  for (const id of ['npz', 'recruit', 'deficit', 'hacc', 'ports']) assert.ok(H.byId[id], `немає цифри «${id}»`);
+  assertClean(H);
+});

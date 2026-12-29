@@ -1,0 +1,84 @@
+:root { --page: var(--bg); }
+/* «Туш»: плакати на суцільному кольорі з намальованими графіками й підписом, як під карикатурою.
+   Розмітку й малюнки робить assets/ink.js (window.INK). Кольори плаката не залежать від теми: --pb тло, --pi туш. */
+.posters { row-gap: var(--gut); }
+.poster { grid-column: span 6; background: var(--pb); color: var(--pi); padding: 24px 28px 28px; display: flex; flex-direction: column; min-width: 0; }
+.poster.wide { grid-column: 1 / -1; }
+.poster .ph { display: flex; justify-content: space-between; gap: 16px; font-size: var(--f14); font-weight: 600; margin-bottom: 16px; }
+.poster .ph a { color: inherit; text-decoration: none; white-space: nowrap; }
+.poster .ph a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.poster .ph a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.poster svg { display: block; overflow: visible; }
+.poster .cap { padding-top: 28px; text-align: center; font-size: var(--f28); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.poster .fact { margin: 12px auto 0; text-align: center; font-size: var(--f16); line-height: 1.45; max-width: 52ch; text-wrap: pretty; }
+.poster .fact b { font-weight: 700; }
+.poster .psrc { margin-top: 12px; text-align: center; font-size: var(--f12); }
+/* малюнок проступає зліва направо, як під пером */
+.poster .draw { clip-path: inset(-24px -24px -24px -24px); transition: clip-path 1.2s cubic-bezier(.4,0,.2,1); }
+.poster.anim:not(.in) .draw { clip-path: inset(-24px 100% -24px -24px); }
+@media (max-width: 900px) { .poster { grid-column: 1 / -1; padding: 20px 16px 24px; } .poster .cap { font-size: var(--f20); } .poster .fact { font-size: var(--f14); } }
+
+/* стовпчики під тушшю: та сама нерівна лінія */
+.inked .gb, .inked .gl, .inked .gt, .paper .gb, .paper .gl, .paper .gt { filter: url(#ink-soft); }
+.tile.inked .gb path, .tile.inked .gl path { stroke: currentColor; stroke-width: 1.5; }
+
+/* картка-плакат: ті самі показники, графік і джерело, але на суцільному кольорі (змінні кольорів ставить ink.js) */
+.paper { background: var(--card); color: var(--ink); }
+.card.paper { border: 0; border-radius: 0; padding: 24px 28px 28px; }
+.paper .ch, .paper .ch a { color: var(--ink); }
+.paper h3 { font-weight: 600; }
+.paper .aha { background: none; box-shadow: none; border-radius: 0; padding: 0; margin-left: auto; margin-right: auto; max-width: 56ch; text-align: center; font-size: var(--f16); text-wrap: pretty; }
+.paper .src { text-align: center; }
+.paper .leg i.ln { border-radius: 0; height: 3px; }
+.paper .hit:hover { fill: color-mix(in srgb, var(--ink) 9%, transparent); }
+.tip .k { box-shadow: 0 0 0 1px rgba(255,255,255,.45); }
+/* підпис під малюнком — колишній заголовок картки */
+.paper .cap { margin: 28px auto 0; text-align: center; font-size: var(--f28); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; max-width: 26ch; }
+.paper .cap + .aha { margin-top: 12px; }
+/* сусідня картка вища — малюнок стає посередині, а не лишає порожнечу знизу */
+.paper > .chart, .paper > .heatw { margin-top: auto; padding-top: 24px; }
+.card.paper > :last-child { margin-bottom: auto; }
+.paper details.more { text-align: center; }
+.paper details.more > div { max-width: 60ch; margin-left: auto; margin-right: auto; }
+/* смужки-рахунки: звичайні — штрих, головна — суцільна */
+.paper .cnt .track { height: 14px; background: none; border-radius: 0; overflow: visible; }
+.paper .cnt .fill { border-radius: 0; filter: url(#ink-soft); box-shadow: inset 0 0 0 2px var(--ink); background: repeating-linear-gradient(128deg, var(--ink) 0 2px, transparent 0 6px); }
+.paper .cnt.plan .fill { background: none; }
+.paper .cnt.hl .fill { background: var(--ink); }
+/* картка з головною цифрою сторінки: на верхньому краї хтось сидить */
+.kcard.paper { position: relative; border: 0; border-radius: 0; }
+.perch { position: absolute; right: 16px; bottom: calc(100% - 3px); color: var(--perch); pointer-events: none; max-width: 60%; }
+@media (max-width: 900px) { .phead .k:has(.perch) { margin-top: 72px; } }
+/* малюнок не в картці, а просто в розповіді («Коротко») */
+.fig[data-paper] { padding: 28px; }
+@media (max-width: 640px) { .fig[data-paper] { padding: 20px 16px; } .paper .cap { font-size: var(--f20); } }
+@media (max-width: 640px) { .card.paper { padding: 20px 16px 24px; } .paper .aha { font-size: var(--f14); } }
+
+/* живі деталі: рух кроками, кілька кадрів на секунду, як у мальованій анімації */
+[class^="lv-"] { transform-box: fill-box; transform-origin: 50% 100%; animation: 1s step-end infinite; }
+.lv-flame { animation-name: lv-flame; }
+.lv-flag { animation-name: lv-flag; transform-origin: 100% 50%; }
+.lv-shout { animation-name: lv-shout; animation-duration: 1.6s; }
+.lv-puff { animation-name: lv-puff; animation-duration: 2s; }
+.lv-drone { animation-name: lv-drone; animation-duration: 1.6s; }
+.lv-bird { animation-name: lv-bird; }
+.lv-blink { animation-name: lv-blink; animation-duration: 4.2s; transform-origin: 50% 50%; }
+.lv-crawl { animation-name: lv-crawl; animation-duration: 2.4s; }
+.lv-gavel { animation-name: lv-gavel; animation-duration: 2.4s; transform-origin: 100% 60%; }
+.lv-snip { animation-name: lv-snip; transform-origin: 50% 50%; }
+.lv-coin { animation-name: lv-coin; animation-duration: 1.2s; transform-origin: 50% 50%; }
+.lv-drip { animation: lv-drip 2.4s steps(9) infinite; }
+.still [class^="lv-"] { animation-play-state: paused; }
+@keyframes lv-flame { 33% { transform: scale(.88, 1.14) skewX(5deg); } 66% { transform: scale(1.08, .9) skewX(-6deg); } }
+@keyframes lv-flag { 33% { transform: scaleX(.86) skewY(7deg); } 66% { transform: scaleX(.94) skewY(-6deg); } }
+@keyframes lv-shout { 50% { opacity: 0; } }
+@keyframes lv-puff { 25% { transform: translate(2px, -3px); } 50% { transform: translate(-1px, -5px); } 75% { transform: translate(-3px, -2px); } }
+@keyframes lv-drone { 25% { transform: translate(-2px, 2px); } 50% { transform: translate(-4px, 1px); } 75% { transform: translate(-2px, -1px); } }
+@keyframes lv-bird { 50% { transform: scaleY(.4); } }
+@keyframes lv-blink { 90% { transform: scaleY(.1); } 94% { transform: none; } }
+@keyframes lv-crawl { 25% { transform: translateX(1.5px) scaleX(1.03); } 50% { transform: translateX(3px); } 75% { transform: translateX(1.5px) scaleX(.98); } }
+@keyframes lv-gavel { 60% { transform: rotate(16deg); } 72% { transform: rotate(22deg); } 84% { transform: none; } }
+@keyframes lv-snip { 40% { transform: scaleY(.55); } 70% { transform: scaleY(.8); } }
+@keyframes lv-coin { 25% { transform: scaleX(.6); } 50% { transform: scaleX(.15); } 75% { transform: scaleX(.6); } }
+@keyframes lv-drip { 70%, 100% { transform: translateY(var(--d)); } }
+@media (prefers-reduced-motion: reduce) { [class^="lv-"] { animation: none !important; } }

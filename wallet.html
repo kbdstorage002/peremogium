@@ -25,6 +25,7 @@
 <script src="data/wallet.js"></script>
 <script src="assets/years.js"></script>
 <link rel="stylesheet" href="assets/nich.css">
+<link rel="stylesheet" href="assets/ink.css">
 <script src="/analytics.js" defer></script>
 <script src="/home.js" defer></script>
 <style>
@@ -32,6 +33,7 @@ main { --c: var(--violet); }
 main { --c: var(--violet); }
 .batt { position: relative; height: 56px; border-radius: 10px; box-shadow: inset 0 0 0 2px var(--stroke2); margin: 24px 12px 8px 0; }
 .batt::after { content: ""; position: absolute; right: -10px; top: 16px; width: 6px; height: 24px; border-radius: 0 4px 4px 0; background: var(--stroke2); }
+.paper .batt, .paper .batt i { border-radius: 0; filter: url(#ink-soft); box-shadow: inset 0 0 0 2px var(--ink); }
 .batt i { position: absolute; left: 4px; top: 4px; bottom: 4px; border-radius: 7px; background: var(--violet); }
 .batt b { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: var(--f16); font-weight: 800; color: var(--on); white-space: nowrap; }
 .batt-x { display: flex; justify-content: space-between; font-size: var(--f12); color: var(--ink3); margin-right: 12px; }
@@ -131,6 +133,7 @@ main { --c: var(--violet); }
 <footer class="foot"></footer>
 
 <script src="assets/nich.js"></script>
+<script src="assets/ink.js"></script>
 <script>
 (() => {
 const { $, nf, esc, plural, GEN, C, mix, f1, open, T, L: LN, vbar, hbar, poly, note, hit, tipRow, tipH, ticks, ratio } = NZ;
@@ -176,7 +179,7 @@ NZ.chart('#c-fnb', el => {
   let s = open(Wd, Hh, 'Ліквідний ФНБ рф, трлн рублів: ' + LQ.map(p => `${p.label} — ${dec(p.v, 2)}`).join('; ')) + LN(Lp, y(0), Wd - Rr, y(0), C.axis);
   [2022, 2023, 2024, 2025, 2026].forEach(yr => { const xx = x(`${yr}-01-01`); if (xx <= Wd - Rr + 1) s += LN(xx, y(0), xx, y(0) + 4, C.axis) + T(xx, Hh - 6, String(yr), { a: yr === 2022 ? 'start' : 'middle', fs: 12 }); });
   s += `<path class="fade" d="M${f1(pts[0][0])},${f1(y(0))}L${pts.map(p => f1(p[0]) + ',' + f1(p[1])).join('L')}L${f1(pts.at(-1)[0])},${f1(y(0))}Z" fill="${C.violet}" opacity=".12"/>` + poly(pts, C.violet, { w: 2.5 });
-  s += note(pts[0][0], pts[0][1], [dec(l0.v, 2) + ' трлн', l0.label], { dx: 12, dy: 4, a: 'start', c: C.violet });
+  s += note(pts[0][0], pts[0][1], [dec(l0.v, 2) + ' трлн', l0.label], { dx: 12, dy: -8, a: 'start', c: C.violet });
   s += note(pts.at(-1)[0], pts.at(-1)[1], [dec(lN.v, 2), lN.label], { dx: 0, dy: -30, a: 'end', c: C.violet });
   LQ.forEach((p, i) => { if (i && i < LQ.length - 1) s += `<circle cx="${f1(pts[i][0])}" cy="${f1(pts[i][1])}" r="3" fill="${C.card}" stroke="${C.violet}" stroke-width="2"/>`; s += `<circle class="hit" cx="${f1(pts[i][0])}" cy="${f1(pts[i][1])}" r="14" data-tip="${esc(tipH('1 ' + p.label.replace('січ', 'січня').replace('жов', 'жовтня').replace('лис', 'листопада')) + tipRow(C.violet, dec(p.v, 2) + ' трлн ₽', 'ліквідний ФНБ'))}"/>`; });
   el.innerHTML = s + '</svg>';
@@ -189,12 +192,12 @@ if (oilRows.length) {
   const nowV = oilRows.at(-1).v;
   $('#hB').textContent = `Нафта й газ дають на ${Math.round((1 - nowV / oilTop.v) * 100)}% менше, ніж у ${oilTop.y}-му`;
   $('#ahaB').innerHTML = `Зараз — <b>${dec(nowV, 2)} трлн ₽ на місяць</b>: міцний рубль, доплати нафтовикам, санкції й знижки на російську нафту.`;
-  $('#moreB').innerHTML = `<p>${CUR} — за ${OG.period}, тому стовпчик заштрихований. ${esc(OG.lastMonthNote || '')}</p>` + (OG.forecast ? `<p>За розрахунком ${esc(OG.forecast.who)}, за весь ${OG.year}-й вийде ≈${dec(OG.forecast.value, 2)} трлн ₽: на ${Math.abs(OG.forecast.changePct)}% ${OG.forecast.changePct < 0 ? 'менше' : 'більше'}, ніж за ${OG.year - 1}-й${OG.forecast.value > OG.planNew ? ', але більше за урізаний план' : ''}.${OG.forecast.lastMonth ? ` Сам ${OG.forecast.lastMonth.name} має дати ≈${dec(OG.forecast.lastMonth.value, 2)} трлн ₽, на ${Math.abs(OG.forecast.lastMonth.changePct)}% ${OG.forecast.lastMonth.changePct < 0 ? 'менше' : 'більше'}, ніж торік. Офіційний підсумок Мінфін рф опублікує в січні.` : ''}</p>` : '');
+  $('#moreB').innerHTML = `<p>${CUR} — за ${OG.period}, тому стовпчик позначено зірочкою. ${esc(OG.lastMonthNote || '')}</p>` + (OG.forecast ? `<p>За розрахунком ${esc(OG.forecast.who)}, за весь ${OG.year}-й вийде ≈${dec(OG.forecast.value, 2)} трлн ₽: на ${Math.abs(OG.forecast.changePct)}% ${OG.forecast.changePct < 0 ? 'менше' : 'більше'}, ніж за ${OG.year - 1}-й${OG.forecast.value > OG.planNew ? ', але більше за урізаний план' : ''}.${OG.forecast.lastMonth ? ` Сам ${OG.forecast.lastMonth.name} має дати ≈${dec(OG.forecast.lastMonth.value, 2)} трлн ₽, на ${Math.abs(OG.forecast.lastMonth.changePct)}% ${OG.forecast.lastMonth.changePct < 0 ? 'менше' : 'більше'}, ніж торік. Офіційний підсумок Мінфін рф опублікує в січні.` : ''}</p>` : '');
   NZ.chart('#c-oil', el => {
     const Wd = el.clientWidth, Hh = 240, top = 28, B = 28, ph = Hh - top - B, n = oilRows.length, band = Wd / n, bw = Math.min(64, band * .58), max = ticks(oilTop.v * 1.12, 3).max, y = v => top + ph - v / max * ph, cx = i => band * i + band / 2;
     let s = open(Wd, Hh, 'Нафтогазові доходи рф, трлн рублів на місяць: ' + oilRows.map(r => `${r.y}${r.part ? ` (${OG.period})` : ''} — ${dec(r.v, 2)}`).join('; ')) + `<defs><pattern id="hatchO" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${mix(C.violet, C.card, .35)}"/><rect width="3" height="6" fill="${C.violet}"/></pattern></defs>`;
     s += LN(0, y(0), Wd, y(0), C.axis) + '<g class="gb">';
-    oilRows.forEach((r, i) => s += `<path d="${vbar(cx(i) - bw / 2, y(0), y(r.v), bw, 4)}" fill="${r.part ? 'url(#hatchO)' : r.y === oilTop.y ? C.violet : C.prev}"/>`);
+    oilRows.forEach((r, i) => s += `<path d="${vbar(cx(i) - bw / 2, y(0), y(r.v), bw, 4)}" fill="${r.part ? C.violet : C.prev}"/>`);
     s += '</g>';
     oilRows.forEach((r, i) => s += T(cx(i), y(r.v) - 8, dec(r.v, 2), { a: 'middle', fs: 13, fw: 700, fill: C.ink, cls: 'fade' }) + T(cx(i), Hh - 8, r.part ? `${r.y}*` : String(r.y), { a: 'middle', fs: 12, fw: r.part ? 700 : 500, fill: r.part ? C.ink : C.ink2 }) + hit(cx(i) - band / 2, top, band, ph, tipH(r.part ? `${r.y}, ${OG.period}` : String(r.y)) + tipRow(C.violet, dec(r.v, 2) + ' трлн ₽', 'на місяць')));
     el.innerHTML = s + '</svg>';
